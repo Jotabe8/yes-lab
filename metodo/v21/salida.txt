@@ -1,0 +1,79 @@
+
+===== H1: principales ['CL', 'BZ', 'HO', 'RB', 'NG'] =====
+OK  frecuencia                   285 ops/año (mín 40)
+OK  coste en R                   0.007 R/op (máx 0.1)
+NO  bruto vs coste               bruto -0.016 R = -2.1× coste
+NO  supera placebo p95           bruto -0.016 vs p95 -0.009
+OK  motor en paseo aleatorio     R bruta en paseo aleatorio +0.004 (t 1.97, 123600 ops, 0.5× coste; debe ser ≈ 0)
+NO  neto ajuste > 0              -0.015 R/op, t -1.16 (por op -1.90)
+NO  coste ×2 > 0                 -0.031 R/op
+NO  años positivos               8/26 años
+NO  fuera de muestra             -0.067 R/op, n 1175, t -2.14
+ojo t total corregido            t -1.95 (por op -3.21) vs 2.13 (3 pruebas); aviso, lo decide la EV recortada
+ojo PSR / ops mínimas            PSR 0.1%; Sharpe ≤ 0
+NO  EV/cuota 2-Step recortada    +224 € con -0.027 R/op (p pasar 17%) vs control sin edge +2174 €, DD p95 204.1 R
+VEREDICTO: DESCARTAR
+
+Por mercado (ajuste 2001-22 | fuera 2023-26), R/op:
+  CL: n 1315 bruto -0.008 coste 0.009 neto -0.017 t -1.03 | n 235 neto -0.073
+  BZ: n 921 bruto +0.011 coste 0.009 neto +0.002 t 0.10 | n 235 neto -0.085
+  HO: n 1315 bruto -0.013 coste 0.005 neto -0.018 t -1.04 | n 235 neto -0.088
+  RB: n 1314 bruto -0.010 coste 0.006 neto -0.016 t -0.99 | n 235 neto -0.099
+  NG: n 1315 bruto -0.012 coste 0.010 neto -0.022 t -1.38 | n 235 neto +0.011
+  GC (réplica): n 1315 bruto +0.004 coste 0.035 neto -0.032 t -1.01 | n 235 neto -0.052
+  SI (réplica): n 1310 bruto +0.060 coste 0.114 neto -0.053 t -1.49 | n 235 neto -0.041
+  HG (réplica): n 1315 bruto +0.019 coste 0.030 neto -0.011 t -0.53 | n 235 neto -0.035
+  ZC (réplica): n 1315 bruto -0.024 coste 0.273 neto -0.297 t -4.38 | n 234 neto -0.032
+  ZS (réplica): n 1315 bruto -0.040 coste 0.077 neto -0.117 t -3.65 | n 235 neto -0.026
+  KE (réplica): n 1315 bruto +0.021 coste 0.085 neto -0.065 t -2.52 | n 231 neto +0.002
+  LE (réplica): n 1128 bruto +0.032 coste 0.069 neto -0.038 t -1.55 | n 235 neto -0.052
+  HE (réplica): n 1310 bruto +0.041 coste 0.575 neto -0.534 t -2.68 | n 234 neto -0.091
+
+Sesiones de la regla (ajuste) bruto -0.007 vs resto -0.017; fuera -0.061 vs +0.003
+
+===== H2: principales ['ZC', 'ZS', 'ZM', 'ZL'] =====
+OK  frecuencia                   154 ops/año (mín 40)
+OK  coste en R                   0.076 R/op (máx 0.1)
+NO  bruto vs coste               bruto +0.066 R = 0.9× coste
+OK  supera placebo p95           bruto +0.066 vs p95 +0.034
+NO  motor en paseo aleatorio     R bruta en paseo aleatorio +0.060 (t 13.87, 65760 ops, 0.8× coste; debe ser ≈ 0)
+NO  neto ajuste > 0              -0.007 R/op, t -0.22 (por op -0.35)
+NO  coste ×2 > 0                 -0.086 R/op
+NO  años positivos               11/26 años
+NO  fuera de muestra             -0.028 R/op, n 586, t -0.56
+ojo t total corregido            t -0.36 (por op -0.58) vs 2.13 (3 pruebas); aviso, lo decide la EV recortada
+ojo PSR / ops mínimas            PSR 28.2%; Sharpe ≤ 0
+NO  EV/cuota 2-Step recortada    +417 € con -0.019 R/op (p pasar 17%) vs control sin edge +876 €, DD p95 130.9 R
+VEREDICTO: DESCARTAR
+
+Por mercado (ajuste 2001-22 | fuera 2023-26), R/op:
+  ZC: n 795 bruto +0.014 coste 0.110 neto -0.095 t -2.57 | n 144 neto -0.073
+  ZS: n 862 bruto +0.020 coste 0.057 neto -0.037 t -0.90 | n 158 neto -0.034
+  ZM: n 812 bruto +0.168 coste 0.079 neto +0.089 t 1.46 | n 135 neto -0.046
+  ZL: n 819 bruto +0.103 coste 0.089 neto +0.014 t 0.31 | n 149 neto +0.039
+  KE (réplica): n 796 bruto -0.046 coste 0.071 neto -0.117 t -4.49 | n 154 neto -0.041
+
+Sesiones de la regla (ajuste) bruto +0.076 vs resto -0.008; fuera +0.010 vs +0.028
+
+===== H3: principales ['RB', 'HO', 'CL', 'BZ'] =====
+OK  frecuencia                   169 ops/año (mín 40)
+OK  coste en R                   0.007 R/op (máx 0.1)
+OK  bruto vs coste               bruto +0.051 R = 7.8× coste
+OK  supera placebo p95           bruto +0.051 vs p95 -0.013
+OK  motor en paseo aleatorio     R bruta en paseo aleatorio +0.003 (t 1.37, 73040 ops, 0.5× coste; debe ser ≈ 0)
+OK  neto ajuste > 0              +0.050 R/op, t 2.74 (por op 4.69)
+OK  coste ×2 > 0                 +0.038 R/op
+OK  años positivos               17/26 años
+NO  fuera de muestra             +0.017 R/op, n 709, t 0.35
+OK  t total corregido            t 2.59 (por op 4.50) vs 2.13 (3 pruebas); aviso, lo decide la EV recortada
+OK  PSR / ops mínimas            PSR 100.0%; hacen falta 1709 ops (121 meses) para fiarse
+OK  EV/cuota 2-Step recortada    +7984 € con +0.036 R/op (p pasar 48%) vs control sin edge +2247 €, DD p95 28.1 R
+VEREDICTO: DESCARTAR
+
+Por mercado (ajuste 2001-22 | fuera 2023-26), R/op:
+  RB: n 989 bruto +0.092 coste 0.005 neto +0.087 t 4.21 | n 177 neto +0.011
+  HO: n 976 bruto +0.091 coste 0.005 neto +0.086 t 4.00 | n 179 neto +0.004
+  CL: n 995 bruto +0.022 coste 0.009 neto +0.013 t 0.68 | n 176 neto +0.034
+  BZ: n 692 bruto +0.007 coste 0.009 neto -0.001 t -0.06 | n 177 neto +0.020
+
+Sesiones de la regla (ajuste) bruto +0.057 vs resto -0.028; fuera +0.022 vs +0.007
