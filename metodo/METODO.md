@@ -189,6 +189,8 @@ Lo que faltaba es el lado de la hipótesis. Herramientas en `metodo/hipotesis.py
 2. **Monotonía en lugar de umbrales** (`hipotesis.monotonia(x, r, grupos=semanas)`, prueba MR de Patton y
    Timmermann 2010). Si la predicción es de dosis, se ordena por quintiles de la variable y el efecto debe crecer en
    todos los saltos (p ≤ 0,05). No se busca "el mejor umbral", porque eso suma pruebas.
+   Preregistrar el rango donde debe crecer: muchos mecanismos predicen "crece y luego se aplana" (revisión de los
+   vivos, `revision_vivos/RESULTADOS.md`: la reversión DZ cae de +0,35 a 0 en 3 quintiles de IBS y la MR estricta la tumba en la zona plana).
 3. **Previa según el origen** (`origen=`, Harvey 2017). Posterior = previa × factor de Bayes mínimo exp(−t²/2), con
    el t agrupado de toda la muestra. Previas del registro: publicada con mecanismo 5 % (3 de ~60), propia 2 % (0 de
    ~45, Laplace). P4 exige ≥ 80 %: t 2,94 si es publicada, 3,25 si es propia. Casos: ORB en juego 91 %, reversión DZ
