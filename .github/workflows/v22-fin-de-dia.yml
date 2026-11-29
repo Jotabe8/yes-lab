@@ -36,8 +36,8 @@ jobs:
           HASTA=$((Y+1))-01-02; [ $Y = 2026 ] && HASTA=2026-11-28
           mkdir -p velas salida && cd velas
           npm init -y >/dev/null && npm i dukascopy-node@1 >/dev/null 2>&1
-          for P in bid ask; do npx dukascopy-node -i $INS -from $((Y-1))-11-01 -to $HASTA -t m1 -p $P -v -f csv -dir . -r 5 -bs 20 -bp 300 -fr >/dev/null 2>&1 || echo falla $P; done
-          ls | head
+          for P in bid ask; do npx dukascopy-node -i $INS -from $((Y-1))-11-01 -to $HASTA -t m1 -p $P -v -f csv -dir . -r 5 -bs 20 -bp 300 -fr 2>&1 | tail -5 || echo falla $P; done
+          ls -la *.csv
           cd .. && pip install -q pandas numpy && python metodo/v22/fin_de_dia.py $SIM velas $Y salida/${SIM}_$Y.csv || echo sin datos
       - uses: actions/upload-artifact@v4
         with:
@@ -59,7 +59,7 @@ jobs:
           python-version: "3.12"
       - name: Guardar y analizar
         run: |
-          mkdir -p metodo/v22/datos
+          mkdir -p metodo/v22/datos art
           find art -name '*.csv' -exec cp {} metodo/v22/datos/ \;
           pip install -q pandas numpy
           python metodo/v22/analizar.py > metodo/v22/salida.txt 2>&1 || true
