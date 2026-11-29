@@ -1,0 +1,18 @@
+Horquilla XAUUSD por hora NY (pb del precio, mediana / p90), 2012-26 y 2023-26
+  14:00   1.96 /  2.83   2023-26  1.59 /  2.13  n=3757
+  15:00   1.97 /  2.78   2023-26  1.56 /  1.93  n=3725
+  16:00   2.00 /  2.93   2023-26  1.53 /  1.92  n=3726
+  17:00   3.94 /  7.62   2023-26   nan /   nan  n=426
+  18:00   5.89 / 10.67   2023-26  6.23 / 10.46  n=3806
+  19:00   2.54 /  4.27   2023-26  2.24 /  3.63  n=3833
+  20:00   2.09 /  3.03   2023-26  1.69 /  2.03  n=3836
+Horquilla normal 9-11 NY: 1.97 pb
+
+Rendimiento medio del precio medio (pb) y t:
+  hora 15:00 NY  media -0.02 pb  t -0.05  n=3725   (horquilla de entrada 1.97)
+  hora 16:00 NY  media +0.58 pb  t +3.06  n=3726   (horquilla de entrada 2.00)
+  hora 18:00 NY  media +1.22 pb  t +3.80  n=3806   (horquilla de entrada 5.89)
+  hora 19:00 NY  media +0.54 pb  t +2.34  n=3833   (horquilla de entrada 2.54)
+
+Reversión 18:00 contra la sesión: +0.64 pb t +2.87 n=3806; 2023-26 +0.33 pb
+Coste de ida y vuelta a las 18:00 ≈ 5.89 pb vs bruto |0.64|
