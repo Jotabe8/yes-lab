@@ -1,0 +1,6 @@
+base (US100 +0,07/+0,15)                   3 a la vez           P(+)   66% | mediana   1572 | p10   -930 | p1  -1303 | p90   9442 | bolsillo maximo p50  372 p90  930
+base (US100 +0,07/+0,15)                   escalonado 0/10/21   P(+)   67% | mediana   1363 | p10   -806 | p1  -1302 | p90   8425 | bolsillo maximo p50  372 p90  868
+pesimista (US100 +0,04/+0,10, V2 -0,05)    3 a la vez           P(+)   58% | mediana    748 | p10   -930 | p1  -1488 | p90   7742 | bolsillo maximo p50  558 p90 1116
+pesimista (US100 +0,04/+0,10, V2 -0,05)    escalonado 0/10/21   P(+)   59% | mediana    646 | p10   -868 | p1  -1364 | p90   6839 | bolsillo maximo p50  459 p90  930
+sin ventaja (US100 0, V2 0)                3 a la vez           P(+)   45% | mediana   -257 | p10  -1116 | p1  -1674 | p90   5021 | bolsillo maximo p50  558 p90 1116
+sin ventaja (US100 0, V2 0)                escalonado 0/10/21   P(+)   46% | mediana   -201 | p10  -1054 | p1  -1488 | p90   4284 | bolsillo maximo p50  558 p90 1054

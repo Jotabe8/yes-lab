@@ -1,0 +1,19 @@
+                                   caso                                       escenario  P_neto_pos  media    p1   p10  mediana  p90   p99
+               base (US100 +0,07/+0,15)             a) 3 cuentas US100 + V2 (lo actual)          66   3066 -1303  -930     1572 9442 17503
+               base (US100 +0,07/+0,15) b) 2 cuentas solo US100 + 1 solo V2 (1,5 %/1 %)          68   2094 -1054  -682     1058 6528 12613
+               base (US100 +0,07/+0,15)                         c) 3 cuentas solo US100          62   2528 -1302  -930     1061 8259 16163
+               base (US100 +0,07/+0,15)                           (solo la 1-Step real)          46    704     0     0        0 2379  4660
+pesimista (US100 +0,04/+0,10, V2 -0,05)             a) 3 cuentas US100 + V2 (lo actual)          58   2232 -1488  -930      748 7742 15366
+pesimista (US100 +0,04/+0,10, V2 -0,05) b) 2 cuentas solo US100 + 1 solo V2 (1,5 %/1 %)          61   1566 -1116  -744      579 5405 11239
+pesimista (US100 +0,04/+0,10, V2 -0,05)                         c) 3 cuentas solo US100          56   1903 -1488  -930      418 7005 14392
+pesimista (US100 +0,04/+0,10, V2 -0,05)                           (solo la 1-Step real)          41    550     0     0        0 1939  4239
+            sin ventaja (US100 0, V2 0)             a) 3 cuentas US100 + V2 (lo actual)          45   1029 -1674 -1116     -257 5021 11949
+            sin ventaja (US100 0, V2 0) b) 2 cuentas solo US100 + 1 solo V2 (1,5 %/1 %)          48    741 -1178  -868      -89 3558  8806
+            sin ventaja (US100 0, V2 0)                         c) 3 cuentas solo US100          43    928 -1488 -1116     -325 4736 11572
+            sin ventaja (US100 0, V2 0)                           (solo la 1-Step real)          31    335     0     0        0 1293  3492
+
+1-Step real: media +0.160 R | sd historica 1.82 | IC95 -0.80 a +1.12
+  P(media de 14 >= +0.16 | ventaja real +0.070) = 0.43
+  P(media de 14 >= +0.16 | ventaja real +0.175) = 0.51
+  P(media de 14 >= +0.16 | ventaja real +0.000) = 0.37
+  bootstrap (ventaja +0,07, R reales del tester): P = 0.41

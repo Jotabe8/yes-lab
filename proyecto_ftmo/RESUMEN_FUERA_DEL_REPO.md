@@ -35,23 +35,26 @@ Regla de parada acordada el 13-10 (memoria importada): si hay que pagar la 8.ª 
 
 Ordenadas por lo que pueden costar.
 
-1. **Los valores por defecto de la v019 deshacen la decisión del 25-10 sobre la fondeada.** En
-   `ea/v019/ORB_US100_AGR_v019.mq5`: `InpTrailFunded = true` e `InpFundedBreakevenR = 0`. La v018 corregida
-   (`ea/historico/v018_original/` y `ea/v018_cuentas_nuevas/`) tiene `false` y `2`. Parece que la v019 se hizo sobre
-   una v018 anterior a la corrección. **Afecta cuando la 10K pase a fondeada:** si el .set de la cuenta real no fija
-   esos dos inputs, la fondeada irá con trailing (≈ −7.700 €/año en la simulación de la 100K). Hay que mirar el .set
-   `ORB_US100_AGR_v019_FTMO_1Step_10K_cuenta_real.set` del PC o corregir los valores por defecto.
-2. **Hay dos "v019" y una "v020" que no está en ningún sitio.** `metodo/pruebas/orb_v019/INFORME.md` ya avisa: la v019
-   buena es la del tope de 21 días; la otra (`probar_mt5\`) era v018 + nº de cuenta en el CSV. La memoria habla de una
-   **v020** para las cuentas nuevas, pero ni el repo ni la carpeta del proyecto la tienen. Lo que hay para las cuentas
-   nuevas es `ea/v018_cuentas_nuevas/ORB_US100_AGR_v018.mq5`, **que no tiene el tope de 21 días**. En una cuenta
-   nueva con el filtro bloqueando (como del 09-11 al 27-11) se podría llegar a los 30 días sin operar. Falta una sola
-   versión = v019 (tope) + CSV por cuenta + valores de fondeada corregidos. Si la v020 existe en el PC, hay que subirla.
-3. **Qué cuentas se compran ha cambiado sin quedar escrito en la carpeta del proyecto.** El plan del 25-10 (y el
-   análisis del Black Friday del 25-11) es **una 2-Step Swing 100K**. El repo (14-11, `ea/v018_cuentas_nuevas/LEEME.md`
-   e `informes/lucid_mnq/`) prepara **FTMO 2-Step Swing 10K** para el Black Friday y **The5ers High Stakes 10K en
-   enero**, además de Lucid 50K y Darwinex Zero. No hay ningún documento que diga qué se compró al final ni por qué
-   se pasó de 100K a 10K.
+> **Revisado el 29-11 por la tarde con los archivos del PC.** Los puntos 1 a 3 se han corregido: la v020 a v023 y el
+> plan del Black Friday sí existían, pero solo en el PC. Ya están en `ea/` y en `proyecto_ftmo/plan/`.
+
+1. **Todos los EAs desde la v019 traen por defecto la fondeada antigua** (`InpTrailFunded = true`,
+   `InpFundedBreakevenR = 0`; la v023 también). Lo decidido el 25-10 es `false` y `2`.
+   - **Cuentas nuevas A/B/C:** sin problema. Los .set de la v023 (fase 1, fase 2 y fondeada) llevan `false` y `2`. Los
+     tres MT5 tienen esos mismos .set en `MQL5\Presets`. Solo hay que cargar siempre el .set.
+   - **1-Step 10K real:** el gráfico va con la v019 y lleva `InpTrailFunded = true` con `InpFundedBreakevenR = 2`. Al
+     fondear haría las dos cosas: stop a entrada a +2 R y trailing de 3 R / 1 R. Además, `InpRiskFundedPct` = 1,5 %, y
+     el 08-11 se propuso un 0,75 % para la fondeada 1-Step. Hay que decidirlo antes de fondear.
+2. **Versiones del EA (resuelto).** v020 = v019 + CSV por cuenta. v021 = + tope de lotes por margen libre
+   (`InpMarginUsePct` 95). v022 = + filtro de volatilidad que falla cerrado y avisos. v023 = + regla de noticias de la
+   fondeada Standard (`InpStandardNews`) y la fecha FOMC de 2027 corregida. Todas tienen el tope de 21 días.
+   `ea/v018_cuentas_nuevas/` queda como histórico.
+3. **Cuentas compradas (resuelto, estaba en el PC).** El 25-11 Jorge eligió **3 × FTMO 2-Step Standard 10K a 62 €**
+   (no Swing ni 100K). Cada una lleva dos EAs: ORB US100 v023 al 2 % / 1,5 % y la **V2 ORB_EnJuego v005** al 0,5 % en
+   GER40, UK100, JP225 y XAUUSD. Instalado en `MT5_FTMO_10K_A/B/C` el 29-11, pero a las 8:15 de ese día los tres
+   terminales seguían sin cuenta conectada. Plan en `proyecto_ftmo/plan/` (PLAN_6_MESES, LISTA_BLACK_FRIDAY) y
+   revisión del 29-11 en `analisis/2026-11-29-revision/`. Queda una contradicción: la memoria y el análisis del
+   Black Friday daban el GER40 por descartado, y la V2 vuelve a operarlo (es otra regla, el ORB "en juego").
 4. **The5ers frente a FundingPips como segunda firma.** La carpeta del proyecto (25-10 y 26-10) ve The5ers
    "arriesgada" (prohíbe la coordinación entre operadores y pide aprobar el EA) y deja FundingPips como protección. El
    repo (14-11) elige The5ers (78 $, reglas casi iguales a FTMO, +2.840 €/año frente a +2.280 € de FundingPips). No
