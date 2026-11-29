@@ -62,17 +62,11 @@ def t_para_posterior(origen: str, objetivo: float = MIN_POSTERIOR) -> float:
     return float(np.sqrt(2 * np.log(momios)))
 
 
-def _remuestreo(grupos, rng):
-    u = np.unique(grupos)
-    elegidos = rng.choice(u, size=len(u), replace=True)
-    pos = {g: np.flatnonzero(grupos == g) for g in u}
-    return np.concatenate([pos[g] for g in elegidos])
-
-
 def monotonia(x, r, n_grupos: int = 5, grupos=None, reps: int = 1000, semilla: int = 0,
               creciente: bool = True) -> dict:
     """Prueba MR (Patton-Timmermann 2010): H0 'no es estrictamente monótono' contra H1 'la R media crece en
-    todos los saltos entre cuantiles de x'. Estadístico J = mín de las diferencias entre cuantiles vecinos;
+    todos los saltos entre cuantiles de x'. Ojo: incluye la zona donde el
+    mecanismo predice efecto nulo; si la predicción es 'crece y luego se aplana', preregistrar el rango. Estadístico J = mín de las diferencias entre cuantiles vecinos;
     p por bootstrap centrado, remuestreando `grupos` (p. ej. semanas) para respetar la dependencia.
     Devuelve medias por cuantil, J y p (p ≤ 0,05: monótono)."""
     x, r = np.asarray(x, float), np.asarray(r, float)
@@ -81,23 +75,29 @@ def monotonia(x, r, n_grupos: int = 5, grupos=None, reps: int = 1000, semilla: i
     grupos = np.arange(len(r)) if grupos is None else np.asarray(grupos)
     cortes = np.quantile(x, np.linspace(0, 1, n_grupos + 1)[1:-1])
     q = np.searchsorted(cortes, x, side="right")
-
-    def medias(idx):
-        m = np.array([r[idx][q[idx] == k].mean() if np.any(q[idx] == k) else np.nan for k in range(n_grupos)])
-        return m
-
-    m = medias(np.arange(len(r)))
+    # sumas y cuentas por (grupo, cuantil): el bootstrap remuestrea grupos enteros sin tocar las filas
+    _, g = np.unique(grupos, return_inverse=True)
+    G = g.max() + 1
+    suma = np.zeros((G, n_grupos))
+    cuenta = np.zeros((G, n_grupos))
+    np.add.at(suma, (g, q), r)
+    np.add.at(cuenta, (g, q), 1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        m = suma.sum(0) / cuenta.sum(0)
     d = np.diff(m)
     J = float(np.min(d))
     rng = np.random.default_rng(semilla)
-    Js = []
-    for _ in range(reps):
-        db = np.diff(medias(_remuestreo(grupos, rng)))
-        if np.all(np.isfinite(db)):
-            Js.append(np.min(db - d))
-    p = float(np.mean(np.array(Js) >= J)) if Js else 1.0
+    w = rng.multinomial(G, np.full(G, 1 / G), size=reps)          # veces que sale cada grupo
+    with np.errstate(invalid="ignore", divide="ignore"):
+        mb = (w @ suma) / (w @ cuenta)
+    db = np.diff(mb, axis=1)
+    ok = np.all(np.isfinite(db), axis=1)
+    Js = np.min(db[ok] - d, axis=1)
+    p = float(np.mean(Js >= J)) if ok.any() else 1.0
     signo = 1 if creciente else -1
-    return {"medias": (signo * m).round(4).tolist(), "J": signo * J, "p": p, "monotono": J > 0 and p <= 0.05}
+    # J se da en la dirección probada (> 0 = todos los saltos van en el sentido predicho). Con J ≤ 0 no hay
+    # monotonía aunque p sea bajo: p mide lo lejos que está J del peor caso del nulo, no su signo.
+    return {"medias": (signo * m).round(4).tolist(), "J": J, "p": p, "monotono": J > 0 and p <= 0.05}
 
 
 def esperado_tras_publicar(efecto_publicado: float, factor: float = FACTOR_PUBLICACION) -> float:
