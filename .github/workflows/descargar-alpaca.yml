@@ -1,0 +1,121 @@
+name: Descargar datos Alpaca (acciones EE. UU., gratis)
+
+# Alpaca bloquea al contenedor de Claude: la descarga corre aquí, como las de Yahoo, FRED, CFTC y Dukascopy.
+# Necesita los secretos del repo ALPACA_KEY_ID y ALPACA_SECRET (cuenta de papel gratuita).
+# Uso: Actions → "Descargar datos Alpaca" → Run workflow, rellenar el formulario. Guía: metodo/DATOS_GRATUITOS.md
+# Al empujar cambios del script en ramas claude/** se lanza una prueba corta de todos los modos (solo artefacto).
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "barras | trades | quotes | subastas | activos"
+        default: barras
+        type: choice
+        options: [barras, trades, quotes, subastas, activos]
+      simbolos:
+        description: "Símbolos separados por comas (p. ej. SPY,QQQ,IWM)"
+        default: "SPY,QQQ"
+      desde:
+        description: "Desde (AAAA-MM-DD, el SIP empieza en 2016-01-01)"
+        default: "2016-01-01"
+      hasta:
+        description: "Hasta (excluido; vacío = hoy)"
+        default: ""
+      marco:
+        description: "Solo barras: 1Min | 5Min | 15Min | 1Hour | 1Day"
+        default: 1Min
+      sesion:
+        description: "Solo barras intradía: regular (09:30-16:00 ET) | extendida"
+        default: regular
+      ventana:
+        description: "Solo trades/quotes: ventana diaria HH:MM-HH:MM hora de Nueva York"
+        default: "09:30-09:40"
+      ajuste:
+        description: "raw (sin ajustar, como un CFD) | split | dividend | all"
+        default: raw
+      guardar:
+        description: "repo (commit en datos_alpaca/ de la rama) | artefacto (solo descarga, 30 días)"
+        default: repo
+        type: choice
+        options: [repo, artefacto]
+  push:
+    branches: ["claude/**"]
+    paths:
+      - .github/workflows/descargar-alpaca.yml
+      - metodo/fuentes/alpaca.py
+
+concurrency:
+  group: alpaca-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+      ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar claves
+        run: |
+          if [ -z "$ALPACA_KEY_ID" ] || [ -z "$ALPACA_SECRET" ]; then
+            echo "::error::Faltan los secretos ALPACA_KEY_ID y ALPACA_SECRET (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          echo "Claves presentes."
+      - run: pip install -q "pandas>=2.1"
+      - name: Prueba corta de todos los modos (push)
+        if: github.event_name == 'push'
+        run: |
+          python -m metodo.fuentes.alpaca barras --simbolos SPY,QQQ --desde 2024-01-02 --hasta 2024-01-06
+          python -m metodo.fuentes.alpaca barras --simbolos QQQ --desde 2016-01-01 --hasta 2016-01-08 --marco 1Day
+          python -m metodo.fuentes.alpaca subastas --simbolos QQQ,SPY --desde 2024-01-02 --hasta 2024-01-06
+          python -m metodo.fuentes.alpaca trades --simbolos QQQ --desde 2024-01-02 --hasta 2024-01-03 --ventana 09:30-09:31
+          python -m metodo.fuentes.alpaca quotes --simbolos QQQ --desde 2024-01-02 --hasta 2024-01-03 --ventana 09:30-09:31
+          python -m metodo.fuentes.alpaca activos
+          echo "--- muestras ---"
+          for f in $(find datos_alpaca -name '*.csv.gz' | sort); do echo "## $f"; zcat "$f" | head -3; done
+      - name: Descargar (formulario)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          MODO: ${{ inputs.modo }}
+          SIMBOLOS: ${{ inputs.simbolos }}
+          DESDE: ${{ inputs.desde }}
+          HASTA: ${{ inputs.hasta }}
+          MARCO: ${{ inputs.marco }}
+          SESION: ${{ inputs.sesion }}
+          VENTANA: ${{ inputs.ventana }}
+          AJUSTE: ${{ inputs.ajuste }}
+        run: |
+          [ -z "$HASTA" ] && HASTA=$(date -u +%F)
+          python -m metodo.fuentes.alpaca "$MODO" --simbolos "$SIMBOLOS" --desde "$DESDE" --hasta "$HASTA" \
+            --marco "$MARCO" --sesion "$SESION" --ventana "$VENTANA" --ajuste "$AJUSTE"
+          du -sh datos_alpaca
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpaca-${{ github.run_id }}
+          path: datos_alpaca/
+          retention-days: 30
+      - name: Guardar en el repo
+        if: github.event_name == 'workflow_dispatch' && inputs.guardar == 'repo'
+        env:
+          MODO: ${{ inputs.modo }}
+          SIMBOLOS: ${{ inputs.simbolos }}
+          DESDE: ${{ inputs.desde }}
+        run: |
+          # GitHub rechaza archivos > 100 MB; los ticks de muchos días van mejor como artefacto
+          find datos_alpaca -size +95M | while read -r f; do echo "::warning::$f pesa más de 95 MB: queda solo en el artefacto"; rm "$f"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos_alpaca
+          git diff --cached --quiet && { echo "nada nuevo"; exit 0; }
+          git commit -m "Datos Alpaca: $MODO $SIMBOLOS desde $DESDE"
+          git pull --rebase -q || true
+          git push
