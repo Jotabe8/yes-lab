@@ -149,6 +149,9 @@ VWAP, ORB fuera de US100/GER40, pares, BTC intradía, prima nocturna, Halloween,
 Bollinger en oro, Supertrend, pullback de Pons, NNFX D1, entrada aleatoria, scalping M1-M15 y
 EMA20 GER40.
 
+Datos gratuitos para investigar (Alpaca: acciones y ETF de EE. UU. con volumen real, trades, NBBO y
+subastas desde 2016; y otras fuentes sin añadir): `metodo/DATOS_GRATUITOS.md`.
+
 ## 7. Calibración (2026-10-26)
 
 El embudo se probó con dos casos de resultado conocido y una idea nueva
