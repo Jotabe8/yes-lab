@@ -37,11 +37,11 @@ y en la memoria (regla de Jorge: no se deja nada "en reserva").
 
 | Puerta | Tiempo máx. | Qué se hace | Se descarta si |
 | --- | --- | --- | --- |
-| **P0 Ficha** | 10 min | Hipótesis causal (quién pierde dinero y por qué), mercado, marco, ops/año esperadas, stop típico, **coste en R** = (spread + comisión) / stop con datos bid/ask. Mirar la lista de descartados de la memoria. | Ya está descartada; coste > 0,10 R; < 40 ops/año; o el efecto publicado es < 3 × coste. |
-| **P1 Prueba rápida** | 1 h | Regla fija, sin optimizar, salida simple (N velas o stop/objetivo fijos). Ajuste **2011-2022 en índices y 2003-2022 en forex** (con 2018-22 la potencia para una ventaja tipo ORB es la mitad, ver calibración del 17-11). **A la vez en 3-5 mercados parecidos.** Placebo con las mismas salidas (dirección o hora aleatoria, 200 réplicas). **El mismo backtest sobre velas de paseo aleatorio** (`sinteticos.velas_paseo`, 20 réplicas): debe dar R bruta ≈ 0. | Bruto < 3 × coste; no supera el p95 del placebo; funciona en un solo mercado; el motor saca ventaja (o pérdida) en el paseo aleatorio con \|t\| ≥ 2. |
-| **P2 Neto y estabilidad** | 2 h | Costes reales y al doble; años positivos; meseta de parámetros (vecinos ±20 % conservan la mitad del edge); si hay sospecha, prueba de ruido sobre los precios (no sobre las R). | Neto ×2 ≤ 0; < 60 % de años positivos; pico aislado de parámetros. |
-| **P3 Fuera de muestra** | 30 min | Se abre **una vez** 2023-2026. Si se miraron varias variantes, se pasa la matriz días × variantes (R netos de **todas**): **SPA** de Hansen (¿la mejor bate a no operar sabiendo que se miraron N?), **StepM** (cuáles) y **PBO** por CSCV. Sin matriz, t total contra el t corregido (tabla abajo) como aviso. Siempre: PSR y operaciones mínimas (MinTRL). | OOS ≤ 0 o t OOS < 1; PBO > 50 %. (SPA p > 0,05 solo es aviso.) |
-| **P4 Prop** | 30 min | EV/cuota 2-Step (Monte Carlo por días) con la media **recortada** en (t requerido − 1,64) errores estándar, frente a la misma serie con media 0; correlación diaria con el ORB US100. | EV recortada ≤ control; correlación > 0,3. |
+| **P0 Ficha** | 10 min | Hipótesis causal (quién pierde dinero y por qué), mercado, marco, ops/año esperadas, stop típico, **coste en R** = (spread + comisión) / stop con datos bid/ask. Mirar la lista de descartados de la memoria. **Origen** (`publicada` o `propia`) y **≥ 2 predicciones del mecanismo** además del dinero (§9). Si viene de un paper: replicar su cifra en su mercado y periodo (±25 %) antes de adaptar. | Ya está descartada; efecto publicado × 0,42 < 3 × coste; coste > 0,10 R; < 40 ops/año; o el efecto publicado es < 3 × coste. |
+| **P1 Prueba rápida** | 1 h | Regla fija, sin optimizar, salida simple (N velas o stop/objetivo fijos). Ajuste **2011-2022 en índices y 2003-2022 en forex** (con 2018-22 la potencia para una ventaja tipo ORB es la mitad, ver calibración del 17-11). **A la vez en 3-5 mercados parecidos.** Placebo con las mismas salidas (dirección o hora aleatoria, 200 réplicas). **El mismo backtest sobre velas de paseo aleatorio** (`sinteticos.velas_paseo`, 20 réplicas): debe dar R bruta ≈ 0. Predicciones del mecanismo (`implicaciones=`), con quintiles y prueba de monotonía cuando la predicción es de dosis. | Ninguna predicción del mecanismo con t ≥ 2; bruto < 3 × coste; no supera el p95 del placebo; funciona en un solo mercado; el motor saca ventaja (o pérdida) en el paseo aleatorio con \|t\| ≥ 2. |
+| **P2 Neto y estabilidad** | 2 h | Costes reales y al doble; años positivos; meseta de parámetros (vecinos ±20 % conservan la mitad del edge); si hay sospecha, prueba de ruido sobre los precios (no sobre las R). Explicaciones rivales de `hipotesis.RIVALES` (`rivales=`, aviso). | Neto ×2 ≤ 0; < 60 % de años positivos; pico aislado de parámetros. |
+| **P3 Fuera de muestra** | 30 min | Se abre **una vez** 2023-2026. Si se miraron varias variantes, se pasa la matriz días × variantes (R netos de **todas**): **SPA** de Hansen (¿la mejor bate a no operar sabiendo que se miraron N?), **StepM** (cuáles) y **PBO** por CSCV. Sin matriz, t total contra el t corregido (tabla abajo) como aviso. Siempre: PSR y operaciones mínimas (MinTRL). Si viene de un paper, resultado antes y después de su publicación (`fecha_publicacion=`, aviso). | OOS ≤ 0 o t OOS < 1; PBO > 50 %. (SPA p > 0,05 solo es aviso.) |
+| **P4 Prop** | 30 min | EV/cuota 2-Step (Monte Carlo por días) con la media **recortada** en (t requerido − 1,64) errores estándar, frente a la misma serie con media 0; correlación diaria con el ORB US100; **alfa de expansión** frente al índice comprado y los sistemas vivos (`factores=`); **probabilidad posterior por origen** (`origen=`). | EV recortada ≤ control; correlación > 0,3; alfa t < 1,64; posterior < 80 %. |
 | **P5 MQL5** | 2 h | EA desde `PlantillaPropEA.mq5`, solo con lo probado; un revisor que solo ve el preregistro y el código comprueba que dicen lo mismo **antes** del Strategy Tester. Strategy Tester con ticks reales de FTMO en el mismo periodo. **Comparación operación a operación** con `comparar_ops.py` (CSV del EA contra las ops de Python). | Menos del 90 % de ops emparejadas, R media a más de ±20 %, corr de R < 0,9 o < 90 % de pares con \|ΔR\| ≤ 0,1 (primero se busca el fallo en la lista de diferencias; si es del modelo, se descarta). |
 | **P6 Incubación** | 4-8 semanas | Demo o Free Trial de FTMO, sin tocar nada. Para **confirmar** edge en real hacen falta las ops mínimas (MinTRL) que da el embudo; 4-8 semanas solo detectan fallos de implementación. | Resultado fuera de la banda del Monte Carlo (p5-p95). |
 | **Real** | continuo | `python -m metodo.vigilancia real.csv replica.csv` (14-11-2026, sustituye "parar si R < 0 tras 100 ops", fallo 1 de la auditoría v4): (a) cruce diario real vs réplica (día, lado, R ±0,25); (b) SPRT de Wald H1 +0,12 R / H0 0, α 5 %, β 20 %, que equivale a parar si la suma de R ≤ −42,1 + 0,06·n. | Cruce: > 10 % de días distintos en los últimos 20 → revisar ejecución. SPRT "parar" → se para la estrategia. |
@@ -176,6 +176,35 @@ t fuera (sin deriva). El recorte del embudo solo cuadra si `n_pruebas` es TODO l
 (libro). Juzgar la familia por la media de sus variantes (aviso "media de la familia"), no por la mejor. Probadas y
 sin valor: prueba de ruido OHLC, Walk Forward Correlation, estabilidad por mitades, vol/DD como selector, BHY global
 (mata el control positivo). Meseta: mejora marginal, no puerta. PBO: redundante con el t.
+
+## 9. La hipótesis, como en los papers (29-11-2026)
+
+Informe: `/mnt/project-files/metodo-papers/INFORME.md`. En la parte estadística el embudo ya iguala a un buen paper.
+Lo que faltaba es el lado de la hipótesis. Herramientas en `metodo/hipotesis.py`, conectadas a `embudo()`:
+
+1. **Predicciones del mecanismo** (`implicaciones={nombre: t}`). El preregistro dice quién está obligado a operar y
+   saca de ahí ≥ 2 predicciones que no sean "gana dinero": dónde debe ser mayor (dosis-respuesta), en qué ventana
+   aparece y no en otra, qué mercado lo debe tener más fuerte y cuándo debe morir (cambio de norma o de horario).
+   P1 exige al menos una con t ≥ 2. Sin ellas, aviso.
+2. **Monotonía en lugar de umbrales** (`hipotesis.monotonia(x, r, grupos=semanas)`, prueba MR de Patton y
+   Timmermann 2010). Si la predicción es de dosis, se ordena por quintiles de la variable y el efecto debe crecer en
+   todos los saltos (p ≤ 0,05). No se busca "el mejor umbral", porque eso suma pruebas.
+3. **Previa según el origen** (`origen=`, Harvey 2017). Posterior = previa × factor de Bayes mínimo exp(−t²/2), con
+   el t agrupado de toda la muestra. Previas del registro: publicada con mecanismo 5 % (3 de ~60), propia 2 % (0 de
+   ~45, Laplace). P4 exige ≥ 80 %: t 2,94 si es publicada, 3,25 si es propia. Casos: ORB en juego 91 %, reversión DZ
+   ≈ 100 %, tendencia cripto v19 53 % (cayó en P5). Revisar `hipotesis.PREVIA` al cerrar cada ronda.
+4. **Replicar antes de adaptar y recortar por publicación** (McLean y Pontiff 2016: −26 % fuera de muestra y −58 %
+   tras publicarse). P0 usa como efecto esperado el publicado × 0,42 (`efecto_publicado=`). `fecha_publicacion=`
+   enseña en P3 la media antes y después; un ratio muy por debajo de 0,42 indica que ya está arbitrado.
+5. **Alfa de expansión** (`factores=` DataFrame diario con el índice comprado y los sistemas vivos; Newey-West).
+   La correlación < 0,3 no basta: un sistema puede estar poco correlado y no aportar nada que no den los demás.
+6. **Explicaciones rivales** (`rivales={...}`, lista en `hipotesis.RIVALES`): beta o deriva, timing de volatilidad,
+   rebote bid-ask o precio rancio, horario o DST, régimen único, lookahead y stop mal recorrido. Los 3 artefactos
+   del registro (clase E) eran de esta lista.
+
+Qué sobrevive a la publicación (para elegir qué adaptar): primas por asumir un riesgo que otros no quieren, flujos
+forzados que se repiten por norma o contrato, y efectos caros de arbitrar. Caen más los de t muy alto en el paper y
+los baratos de explotar (Hou, Xue y Zhang 2020; Chen y Velikov 2023: con costes y tras publicarse, casi cero).
 
 ## 6. Plantilla MQL5
 
