@@ -24,6 +24,8 @@ import pandas as pd
 
 from metodo.robustez import dsr, min_trl, pbo, psr, spa
 from metodo.sinteticos import prueba_motor
+from metodo.hipotesis import (FACTOR_PUBLICACION, MIN_POSTERIOR, MIN_T_ALFA, MIN_T_IMPLICACION, PREVIA, RIVALES,
+                              antes_despues, esperado_tras_publicar, expansion, posterior, t_para_posterior)
 
 # Umbrales de las puertas. Cambiarlos aquí, nunca a mitad de una prueba.
 MIN_OPS_AÑO = 40          # menos operaciones no sirven para pasar un reto en semanas
@@ -155,7 +157,10 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
            n_placebo: int = 200, riesgo: float = 0.01, cuota: float = 540.0,
            ev_control: float | None = None, variantes: pd.DataFrame | None = None,
            paseo=None, n_paseo: int = 20, agrupar: str | None = "W",
-           familia: str | None = None, regla: dict | None = None) -> Resultado:
+           familia: str | None = None, regla: dict | None = None,
+           origen: str | None = None, implicaciones: dict | None = None,
+           efecto_publicado: float | None = None, fecha_publicacion: str | None = None,
+           factores: pd.DataFrame | None = None, rivales: dict | None = None) -> Resultado:
     """Aplica las puertas P0-P4 de METODO.md y devuelve el veredicto.
 
     ops: columnas fecha (datetime), r_bruto (R antes de costes), coste_r (R por operación).
@@ -171,6 +176,15 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
     cartera de mercados correlacionados no cuenta como independientes sus operaciones del mismo día.
     familia/regla: si se pasa `familia`, la prueba se apunta en el libro de pruebas
     (metodo/libro_pruebas.py) y n_pruebas pasa a ser el máximo entre el dado y el del libro.
+
+    Hipótesis (29-11-2026, metodo/hipotesis.py, cómo investigan los papers):
+    origen: 'publicada' o 'propia'. P4 exige probabilidad posterior ≥ 80 % (Harvey 2017) con el t agrupado.
+    implicaciones: {nombre: t} de las predicciones del mecanismo preregistradas en P0 (dosis-respuesta,
+    ventana, mercado donde debe ser mayor...). P1 exige al menos una con t ≥ 2.
+    efecto_publicado: R/op del paper en su mercado. P0 exige efecto × 0,42 (McLean-Pontiff) ≥ 3 × coste.
+    fecha_publicacion: P3 añade (aviso) el resultado antes y después de publicarse.
+    factores: DataFrame diario (índice comprado, sistemas vivos). P4 exige alfa de expansión con t ≥ 1,64.
+    rivales: {explicación rival: True si se descartó}; claves de hipotesis.RIVALES. Aviso con las pendientes.
     """
     ops = ops.sort_values("fecha").reset_index(drop=True)
     ops["fecha"] = pd.to_datetime(ops["fecha"])
@@ -211,6 +225,11 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
     res.add("bruto vs coste", bruto >= MIN_BRUTO_VS_COSTE * coste,
             f"bruto {bruto:+.3f} R = {bruto / coste if coste else np.inf:.1f}× coste")
 
+    if efecto_publicado is not None:
+        esp = esperado_tras_publicar(efecto_publicado)
+        res.add("publicado tras recorte", esp >= MIN_BRUTO_VS_COSTE * coste,
+                f"{efecto_publicado:+.3f} × {FACTOR_PUBLICACION} = {esp:+.3f} R vs 3× coste {MIN_BRUTO_VS_COSTE * coste:.3f}")
+
     # P1: placebo con las mismas salidas
     if placebo is not None:
         medias = np.array([np.mean(placebo(s)) for s in range(n_placebo)])
@@ -222,6 +241,15 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
         pm = prueba_motor([paseo(s) for s in range(n_paseo)], coste_r=coste)
         res.add("motor en paseo aleatorio", pm["pasa"], pm["detalle"])
 
+    # P1: predicciones del mecanismo, además del dinero
+    if implicaciones:
+        mejor = max(implicaciones.items(), key=lambda kv: kv[1])
+        res.add("implicaciones del mecanismo", mejor[1] >= MIN_T_IMPLICACION,
+                ", ".join(f"{k} t {v:.2f}" for k, v in implicaciones.items()) + f" (mín una ≥ {MIN_T_IMPLICACION})")
+    else:
+        res.add("implicaciones del mecanismo", False, "sin implicaciones=: preregistrar ≥ 2 predicciones del "
+                "mecanismo además del dinero", bloquea=False)
+
     # P2: neto, costes al doble, estabilidad por años
     dentro = ops.fecha < pd.Timestamp(corte_oos)
     res.add("neto ajuste > 0", neto[dentro].mean() > 0,
@@ -231,6 +259,11 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
     frac = (por_año > 0).mean()
     res.add("años positivos", frac >= MIN_AÑOS_POSITIVOS,
             f"{(por_año > 0).sum()}/{len(por_año)} años")
+
+    hechas = rivales or {}
+    pend = [k for k in RIVALES if not hechas.get(k)]
+    res.add("explicaciones rivales", not pend, "pendientes: " + ", ".join(pend) if pend else "todas descartadas",
+            bloquea=False)
 
     # P3: fuera de muestra con t corregido por número de pruebas
     oos = neto[~dentro]
@@ -242,6 +275,13 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
     res.add("t total corregido", t_tot >= t_req,
             f"t {t_tot:.2f} (por op {t_op:.2f}) vs {t_req:.2f} ({n_pruebas} pruebas); aviso, lo decide la EV recortada",
             bloquea=False)
+
+    if fecha_publicacion is not None:
+        ad = antes_despues(ops.fecha, neto, fecha_publicacion)
+        res.add("antes / después de publicar", ad["n_despues"] > 30 and ad["despues"] > 0,
+                f"antes {ad['antes']:+.3f} R (n {ad['n_antes']}), después {ad['despues']:+.3f} R "
+                f"(n {ad['n_despues']}, t {ad['t_despues']:.2f}), ratio {ad['ratio']:.2f} vs {FACTOR_PUBLICACION} esperado",
+                bloquea=False)
 
     # P3 (robustez): PSR y operaciones mínimas siempre; SPA, PBO y DSR si hay matriz de variantes
     trl = min_trl(neto)
@@ -293,4 +333,24 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
     res.add("EV/cuota 2-Step recortada", ev["ev_cuota"] > umbral,
             f"{ev['ev_cuota']:+.0f} € con {neto.mean() - recorte:+.3f} R/op (p pasar {ev['p_pasar']:.0%})"
             f" vs control sin edge {ctl['ev_cuota']:+.0f} €, DD p95 {mc['dd_p95']:.1f} R")
+
+    # P4: lo que aporta frente a lo que ya tenemos (regresión de expansión, no solo correlación)
+    if factores is not None:
+        r_d = pd.Series(neto, index=ops.fecha.dt.normalize()).groupby(level=0).sum()
+        f = factores.copy()
+        f.index = pd.to_datetime(f.index).normalize()
+        f = f.reindex(r_d.index.union(f.index)).fillna(0.0)
+        ex = expansion(r_d.reindex(f.index).fillna(0.0), f)
+        res.add("alfa de expansión", ex["alfa"] > 0 and ex["t_alfa"] >= MIN_T_ALFA,
+                f"alfa {ex['alfa']:+.4f} R/día, t {ex['t_alfa']:.2f} (NW), betas {ex['betas']}, R² {ex['r2']:.2f}")
+
+    # P4: probabilidad posterior según el origen de la idea (Harvey 2017)
+    if origen is not None:
+        pp = posterior(t_tot, origen)
+        res.add("posterior por origen", pp >= MIN_POSTERIOR,
+                f"{pp:.0%} con t {t_tot:.2f} y previa {PREVIA[origen]:.0%} ({origen}); hace falta t "
+                f"{t_para_posterior(origen):.2f} para {MIN_POSTERIOR:.0%}")
+    else:
+        res.add("posterior por origen", False, "sin origen=: 'publicada' (previa 5 %) o 'propia' (2 %)",
+                bloquea=False)
     return res
