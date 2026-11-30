@@ -11,6 +11,7 @@ ajuste y 1 de prueba. El código está en `lab/estrategias.py`.
 
 | Fecha | Estrategia | Mercados | Veredicto |
 | --- | --- | --- | --- |
+| 2026-11-30 | Adelantarse al "Goldman roll" (Mou 2010): largo vto. 2 / corto vto. 1 del 1.er al 9.º día hábil, preregistrado (`darwinex/goldman_roll/`) | WTI y gas, EIA 1986-2024 (la EIA dejó de publicar en abril de 2024) | **No pasa (clase C)**: WTI 2000-24 neto +13,9 pb t 1,46 (Mou 2000-10 +20,2, 2011-24 +8,6 t 0,64); 1990-99 −10,4. Gas negativo (−18,8 pb, 2011-24 t −2,3) |
 | 2026-11-20 | Revisión del filtro de volatilidad p90 del ORB US100 (`metodo/filtro_vol/`), preregistrada, 3 pruebas, t por semana y placebo de racimos | US100 2012-26 | **Mantener filtro y tope de 21 días**: días bloqueados neto −0,010 R (t −0,09, 392 ops), pausas ≥ 10 días −0,02 R; el filtro no sube R/año (+0,3) pero baja el peor DD 48,5 → 37,6 R (más que el placebo p5) |
 | 2026-11-20 | v17 método (`metodo/v17/INFORME.md`): qué métrica del ajuste predice el fuera, en una cohorte de 4.284 reglas diarias reales (9 familias, 37 mercados, cortes 2015 y 2011); ideas de internet: meseta, WFC, ruido OHLC, EB, BHY, familia, PBO | 37 mercados diarios | Sirven: encogimiento (t ≥ 3 retiene 26 %; recorte cuadra solo con N real) y media de la familia (Spearman 0,40-0,60 vs 0,02-0,42); descartadas: ruido, WFC, estabilidad, vol/DD, BHY; meseta marginal; PBO redundante. Avisos nuevos en el embudo |
 | 2026-11-19 | Compras de fin de mes en bonos: auditoría, P4 en Darwinex Zero y réplica en el Bund, preregistrado (`darwinex/bonos_fin_de_mes/`) | ZN real (Yahoo, rolls limpios), Bund 10 a (Bundesbank) | **Descartada**: cifras del informe reproducidas y placebo completo limpio (fin de mes +24 pb vs resto ≤ +8,6), pero el ZN rinde el 70 % y 2019-26 t 1,93; DARWIN 1,72 → 1,90 con DD 20,6 → 22,1 R (criterio 2 falla), ventaja a la mitad 1,74; Bund neto t 1,76 y 2019-26 negativo |
@@ -41,6 +42,22 @@ ajuste y 1 de prueba. El código está en `lab/estrategias.py`.
 | 2026-10-01 | Cambio de mes | SPY, IBEX, SAN, BTC | Descartada: sin efecto medible en 2016-2026 |
 
 ---
+
+## 2026-11-30 · Adelantarse al "Goldman roll" en el crudo (preregistrada)
+
+- **Preregistro:** `darwinex/goldman_roll/PREREGISTRO.md`, en un commit anterior a la descarga de los datos (`.github/workflows/datos-roll.yml`, EIA RCLC1-3 y RNGC1-2 en `datos_roll/`).
+- **Hipótesis:** los fondos del S&P GSCI venden el primer vencimiento y compran el segundo entre los días hábiles 5.º y 9.º; quien se adelanta cobra la presión en el spread.
+- **Regla:** largo del vencimiento 2 y corto del 1, a igual nominal, del cierre del 1.er al del 9.º día hábil de cada mes; 3 pb (WTI) y 6 pb (gas) por operación.
+- **Comando:** `python -m darwinex.goldman_roll.prueba` (salida en `salida.txt`).
+- **Resultados WTI** (291 meses, 2000-01 → 2024-03):
+  - Neto +13,9 pb por operación, t 1,46. Costes ×2: +10,9 pb, t 1,15.
+  - Muestra de Mou (2000-2010): +20,2 pb, t 1,53. Fuera de ella (2011-2024): +8,6 pb, t 0,64.
+  - Casi todo sale de los días del roll (4→9: +11,6 pb, t 1,53); los días previos dan +1,5 pb.
+  - 1990-1999 (índices pequeños): −10,4 pb. El signo encaja con el mecanismo.
+  - Placebo (días 10→13): −8,1 pb por día, t −2,8. El spread cae a mitad de mes de forma sistemática; no se preregistró y no se persigue aquí.
+- **Gas (informativo):** −18,8 pb en 2000-24 y −36,6 pb en 2011-24 (t −2,3). No hay efecto roll.
+- **Veredicto: no pasa, clase C.** El efecto existe en el WTI con el signo correcto, es menor que en el artículo y se ha ido apagando desde su publicación.
+- **Límites:** la EIA dejó de publicar futuros en abril de 2024, así que falta 2024-2026. FTMO no tiene spreads de calendario; Darwinex Zero está por confirmar.
 
 ## 2026-11-16 · Compras de duración de fin de mes en bonos (preregistrada)
 
