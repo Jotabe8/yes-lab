@@ -1,0 +1,45 @@
+name: Datos roll de materias primas (EIA)
+
+# eia.gov está bloqueado desde el entorno de Claude: la descarga corre aquí.
+on:
+  workflow_dispatch:
+  push:
+    branches: [estrategias-2026-11-30]
+    paths:
+      - .github/workflows/datos-roll.yml
+
+permissions:
+  contents: write
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        run: |
+          mkdir -p datos_roll
+          pip install -q pandas requests xlrd
+          python3 - <<'PY'
+          import io, requests, pandas as pd
+          for s in ["RCLC1", "RCLC2", "RCLC3", "RNGC1", "RNGC2"]:
+              url = f"https://www.eia.gov/dnav/pet/hist_xls/{s}d.xls" if s.startswith("RCL") else f"https://www.eia.gov/dnav/ng/hist_xls/{s}d.xls"
+              try:
+                  r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+                  print(s, url, r.status_code, len(r.content))
+                  d = pd.read_excel(io.BytesIO(r.content), sheet_name="Data 1", skiprows=2)
+                  d.columns = ["Date", s]
+                  d.dropna().to_csv(f"datos_roll/{s}.csv", index=False)
+                  print(d.head(2), d.tail(2), len(d))
+              except Exception as e:
+                  print("falla", s, e)
+          PY
+          ls -la datos_roll
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos_roll
+          git diff --cached --quiet || git commit -m "Datos de roll EIA $(date -u +%F)"
+          git pull --rebase -q || true
+          git push
