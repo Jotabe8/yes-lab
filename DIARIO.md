@@ -165,3 +165,8 @@ pruebas con nulo por permutación: 52 celdas |t|≥3 frente a 27,7 del azar (36 
 4 candidatas preregistradas (commit 7f09137) → 0/4 pasan en 2023-26 (mejor: oro largo 06:30 si ayer
 cayó, +0,016 R t 1,42). Único patrón persistente: reloj horario EURUSD (Breedon-Ranaldo), 0,26× coste
 fuera. DESCARTADO todo. Informe: metodo/v16/INFORME.md.
+
+## 2026-12-01 — v23: ORB en juego (V2) en micro crudo MCL / micro oro MGC para props de futuros
+Preregistrado (metodo/v23_mcl/). Mismas operaciones que v13 con coste CME (2 $ + 2 ticks = 4 $/contrato). MCL solo: bruto
++0,27 R, coste 0,17 R (stop ~28 $/contrato), neto +0,11 t 0,83, ×2 < 0, 2023-26 −0,09. MCL+MGC: neto +0,10 t 1,11, ×2 < 0.
+Dosis no monótona. **DESCARTADO (clase B, coste)**; el MGC es más caro que el CFD FTMO: el oro del V2 sigue en CFD.
