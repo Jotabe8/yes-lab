@@ -1,0 +1,10 @@
+
+
+US100 salida 15:59
+  FOMC: 98 ops neto -0.465 R vs resto 3345 ops +0.157 → dif -0.622 (t -3.02)
+US100 salida 13:59 (cierre FOMC del EA)
+  FOMC: 98 ops neto -0.351 R vs resto 3345 ops +0.129 → dif -0.481 (t -3.79)
+US500 salida 15:59
+  FOMC: 97 ops neto -0.500 R vs resto 3149 ops +0.111 → dif -0.611 (t -3.54)
+US500 salida 13:59 (cierre FOMC del EA)
+  FOMC: 97 ops neto -0.405 R vs resto 3149 ops +0.089 → dif -0.494 (t -3.63)
