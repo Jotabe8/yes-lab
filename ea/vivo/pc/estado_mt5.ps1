@@ -20,6 +20,14 @@ $common = Join-Path $base 'Common\Files'
 # Terminales: los de AppData (origin.txt) y los portables (15-11-2026: MT5_FTMO_10K_A/B; 17-11-2026: C. Guardan todo en su carpeta).
 $terms = New-Object System.Collections.Generic.List[object]
 $avisosFTMO = New-Object System.Collections.Generic.List[string]   # 29-11-2026: reglas de inactividad de FTMO
+# 04-12-2026: inventario de yes-lab (ea/vivo): que EA, simbolo y fase lleva cada cuenta y la huella de cada .mq5
+$avisosInv = New-Object System.Collections.Generic.List[string]
+$dirInv = Join-Path $PSScriptRoot 'inventario'
+$inv = $null; $huellas = @{}
+if (Test-Path (Join-Path $dirInv 'cuentas.csv')) {
+    $inv = @(Import-Csv (Join-Path $dirInv 'cuentas.csv') -Delimiter ';')
+    Import-Csv (Join-Path $dirInv 'huellas.csv') -Delimiter ';' | ForEach-Object { $huellas[$_.archivo] = $_.sha256 }
+} else { $avisosInv.Add("falta inventario\cuentas.csv junto al script") }
 foreach ($d in Get-ChildItem $base -Directory) {
     $orig = Join-Path $d.FullName 'origin.txt'
     if (-not (Test-Path $orig)) { continue }
@@ -101,6 +109,31 @@ foreach ($t in $terms) {
     if (-not $opHoy) { $opHoy = 'sin decision todavia (se decide a las 16:40 servidor, 15:40 Madrid)' }
     $L.Add(("CUENTA {0} ({1}) | fase: {2} | balance {3} | suelo {4} | CSV {5}" -f $login, $server, $fase, $bal, $suelo, $(if ($csvC) { Split-Path $csvC -Leaf } else { 'ninguno todavia' })))
     $L.Add("  operacion del dia: " + $opHoy)
+    # --- 04-12-2026: inventario. EAs cargados (ultimo loaded/removed de cada EA, simbolo y marco en los logs del
+    # terminal), huella del .mq5 del terminal y fase del log del EA, frente a inventario\cuentas.csv ---
+    if ($inv -and $abierto) {
+        $esp = @($inv | Where-Object { $_.login -eq $login })
+        if ($esp.Count -eq 0) { $avisosInv.Add("$login no esta en cuentas.csv"); $L.Add("  INVENTARIO: la cuenta no esta en cuentas.csv") }
+        else {
+            $estadoEA = @{}
+            Get-ChildItem (Join-Path $t.Data 'Logs') -Filter *.log | Where-Object { $_.Name -match '^\d{8}\.log$' } | Sort-Object Name | Select-Object -Last 30 | ForEach-Object {
+                Get-Content $_.FullName -Encoding Unicode | Select-String 'expert (\S+) \(([^,]+),(\w+)\) (loaded successfully|removed)' | ForEach-Object {
+                    $g = $_.Matches[0].Groups; $estadoEA[$g[1].Value + ' ' + $g[2].Value + ' ' + $g[3].Value] = ($g[4].Value -ne 'removed') } }
+            $cargados = @($estadoEA.Keys | Where-Object { $estadoEA[$_] } | ForEach-Object { ($_ -split ' ')[0..1] -join ' ' })
+            $quiero = @($esp | ForEach-Object { $_.ea + ' ' + $_.simbolo })
+            $mal = New-Object System.Collections.Generic.List[string]
+            foreach ($q in $quiero) { $n = @($cargados | Where-Object { $_ -eq $q }).Count; if ($n -eq 0) { $mal.Add("falta $q") } elseif ($n -gt 1) { $mal.Add("$q cargado en $n graficos") } }
+            foreach ($c in ($cargados | Select-Object -Unique)) { if ($quiero -notcontains $c) { $mal.Add("sobra $c") } }
+            foreach ($ea in ($esp.ea | Select-Object -Unique)) {
+                $fu = Get-ChildItem (Join-Path $t.Data 'MQL5\Experts') -Recurse -Filter ($ea + '.mq5') | Select-Object -First 1
+                if (-not $fu) { $L.Add("  inventario: $ea.mq5 no esta en MQL5\Experts (no se puede comprobar su huella)") }
+                elseif ((Get-FileHash $fu.FullName -Algorithm SHA256).Hash -ne $huellas["mq5/$ea.mq5"]) { $mal.Add("$ea.mq5 distinto del de yes-lab ($($fu.FullName))") }
+            }
+            foreach ($fl in ($esp | Where-Object { $_.fase_log } | Select-Object -First 1)) { if ($fase -ne '?' -and $fase -ne $fl.fase_log) { $mal.Add("fase del log '$fase', se esperaba '$($fl.fase_log)' (.set equivocado?)") } }
+            if ($mal.Count -eq 0) { $L.Add("  inventario: OK ($($quiero.Count) EAs como cuentas.csv, fuentes iguales a yes-lab)") }
+            foreach ($m in $mal) { $L.Add("  INVENTARIO: " + $m); $avisosInv.Add("$login " + $m) }
+        }
+    }
     # --- 29-11-2026: Terminos FTMO 13.2.3 (cuentas 10K) ---
     # (a) 30 dias naturales sin abrir ninguna operacion -> pueden cerrar la cuenta. Aviso desde 25 dias.
     # (b) perdida entre el 8 % y el 10 % del capital inicial durante mas de 30 dias -> pueden cerrarla. Aviso en cuanto entra.
@@ -192,6 +225,7 @@ if ($v2Todas.Count -gt 0) {
     if ($v2Todas.Count -ge 100 -and $mv -lt 0) { $estadoV2 = 'PARAR V2' }
     $L.Add(("  TOTAL V2 (todas las cuentas): {0} ops | R media {1} (bruta, sin costes) | esperado +0,10 a +0,16 neta -> {2}" -f $v2Todas.Count, $mv.ToString('+0.000;-0.000', $inv), $estadoV2))
 }
+if ($avisosInv.Count -gt 0) { $L.Add(""); $L.Add("== AVISOS INVENTARIO (cuentas.csv de yes-lab) =="); foreach ($a in $avisosInv) { $L.Add("  " + $a) } }
 if ($avisosFTMO.Count -gt 0) { $L.Add(""); $L.Add("== AVISOS REGLAS FTMO (inactividad) =="); foreach ($a in $avisosFTMO) { $L.Add("  " + $a) } }
 $L | Set-Content -Path $out -Encoding UTF8
 # copia de los CSV del EA para que Claude pueda comparar con lo esperado
@@ -220,6 +254,7 @@ if (-not $procs) { $fallos.Add('MT5 cerrado') }
 if ($estado -eq 'PARAR') { $fallos.Add('SPRT ORB US100: PARAR') }
 if ($estadoV2 -eq 'PARAR V2') { $fallos.Add('V2: R media < 0 tras 100 ops') }
 foreach ($a in $avisosFTMO) { $fallos.Add('FTMO: ' + $a) }
+foreach ($a in $avisosInv) { $fallos.Add('Inventario: ' + $a) }
 foreach ($t in $terms) {
     $tl = Get-ChildItem (Join-Path $t.Data 'Logs') -Filter *.log | Where-Object { $_.Name -match '^\d{8}\.log$' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($tl) {
