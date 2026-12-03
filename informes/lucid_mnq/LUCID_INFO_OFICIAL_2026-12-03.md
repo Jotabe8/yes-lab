@@ -74,7 +74,7 @@ No se ha comprado ni registrado nada.
 
 ## Puntos a vigilar con el ORB
 
-- **Inactividad (el único choque real):** el port ORB_MNQ_Lucid.cs está hecho sobre el v018 y tiene el filtro de volatilidad pero NO el tope de 21 días del v019 (comprobado en el código el 03-12). Una racha del filtro de más de 30 días naturales borraría la cuenta. Además, 21 días de mercado son unos 29-31 días naturales, así que ni el tope actual del MT5 da margen seguro. Opciones (pendiente de visto bueno de Jorge): versión nueva del port con tope en días naturales (p. ej. 25), o vigilarlo a mano y hacer una operación mínima si la racha se acerca a 30 días.
+- **Inactividad (el único choque real):** el port ORB_MNQ_Lucid.cs está hecho sobre el v018 y tiene el filtro de volatilidad pero NO el tope de 21 días del v019 (comprobado en el código el 03-12). Una racha del filtro de más de 30 días naturales borraría la cuenta. Sin tope, la réplica 2018-26 tiene 4 huecos de 30 días o más (máx. 49). RESUELTO el 03-12 con ORB_MNQ_Lucid_v2.cs: tope de 21 días naturales como el v019 de MT5 (hueco máximo 21 días; PR #77).
 - Los retiros bajan el beneficio y pueden bajar el escalón de contratos (de 40 a 20 micros); con riesgo 350 $ y stop típico el ORB usa pocos micros, así que no limita.
 - No abrir otra cuenta Lucid operando en sentido contrario o en ES/NQ opuestos: sería cobertura prohibida.
 - Festivos con cierre anticipado: el port ya no opera esos días (lista hasta 24-12-2027, comprobado en el código).
