@@ -1,0 +1,25 @@
+n_pruebas 6 → t requerido 2.39; datos hasta 2026-11-16
+
+=== P1 (2003-2022), B = cierre diario + stop 1 ATR ===
+ES: n=588 (29/año) días/op 2.4 | seguido +0.224 | A +0.210 | B bruto +0.105 coste 0.064 neto +0.041 | placebo media +0.062 p95 +0.125
+NQ: n=593 (30/año) días/op 2.4 | seguido +0.193 | A +0.178 | B bruto +0.064 coste 0.055 neto +0.010 | placebo media +0.060 p95 +0.119
+YM: n=572 (29/año) días/op 2.5 | seguido +0.149 | A +0.138 | B bruto +0.073 coste 0.054 neto +0.019 | placebo media +0.052 p95 +0.107
+RTY (informativo): n=185 (9/año) días/op 2.5 | seguido +0.103 | A +0.094 | B bruto +0.058 coste 0.237 neto -0.178 | placebo media +0.000 p95 +0.000
+B agregado: n=1753 bruto +0.081 R, coste 0.057 (×1.4), placebo media +0.058 p95 +0.090, mercados > 0: 3/3
+(a) sesión siguiente por quintil de IBS (bajo → alto): [0.0791, 0.0372, 0.0095, 0.025, 0.0017] | J +0.0155 p 0.224 → monótona: False
+    quintil bajo − alto: +0.0774 R, t 4.41
+(b) A (cierre diario, sin stop) +0.176 R vs seguido +0.189 R → conserva 93 % (umbral 80 %)
+P1 NO PASA
+
+=== P2 (2003-2022) ===
+neto +0.023 R t(semana) 0.66 | coste ×2 -0.034 R | años > 0 14/20
+    2003:+11.3 2004:+7.0 2005:-22.4 2006:-3.0 2007:+1.7 2008:-27.3 2009:+0.5 2010:+10.2 2011:-5.7 2012:+5.6 2013:+15.6 2014:+7.7 2015:+8.2 2016:+3.1 2017:+23.8 2018:-22.1 2019:+11.0 2020:+24.8 2021:+3.8 2022:-12.9
+P2 NO PASA
+
+=== P3 (2023-fin; la señal ya se vio en DZ, la adaptación no) ===
+ES: n=114 neto +0.123
+NQ: n=119 neto +0.125
+YM: n=117 neto +0.161
+2023-fin: n=350 neto +0.136 R t(semana) 1.89
+Total 2003-fin: neto +0.041 R t(semana) 1.29 vs requerido 2.39; posterior "publicada" 11 %
+P3 NO PASA
