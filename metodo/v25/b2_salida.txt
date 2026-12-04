@@ -1,0 +1,44 @@
+Patas (bruto en pb del precio y en R; neto en R; solo para leer):
+  T_pre   n  8306 bruto +0.18 pb (t +1.11) +0.0101 R  coste 0.0741 R  neto -0.0640 (t -10.67)  OOS neto -0.0745 | desplazada 3 h bruto -0.00 pb
+      EURUSD: bruto +0.00 pb  neto -0.0645 R
+      GBPUSD: bruto +0.34 pb  neto -0.0733 R
+      USDJPY: bruto +0.40 pb  neto -0.0461 R
+      XAUUSD: bruto -0.12 pb  neto -0.0764 R
+  T_post  n  9069 bruto +0.78 pb (t +4.04) +0.0337 R  coste 0.0603 R  neto -0.0267 (t -4.27)  OOS neto -0.0364 | desplazada 3 h bruto -0.15 pb
+      EURUSD: bruto +0.49 pb  neto -0.0317 R
+      GBPUSD: bruto +0.41 pb  neto -0.0497 R
+      USDJPY: bruto +0.79 pb  neto +0.0028 R
+      XAUUSD: bruto +1.42 pb  neto -0.0281 R
+  E_pre   n  9069 bruto +0.40 pb (t +1.95) +0.0231 R  coste 0.0574 R  neto -0.0343 (t -4.50)  OOS neto -0.0444 | desplazada 3 h bruto +0.02 pb
+      EURUSD: bruto +0.82 pb  neto -0.0126 R
+      GBPUSD: bruto +0.46 pb  neto -0.0427 R
+      USDJPY: bruto +0.33 pb  neto -0.0203 R
+      XAUUSD: bruto -0.03 pb  neto -0.0618 R
+  L_pre   n  9069 bruto +0.22 pb (t +0.67) +0.0157 R  coste 0.0560 R  neto -0.0404 (t -3.75)  OOS neto -0.0497 | desplazada 3 h bruto +0.15 pb
+      EURUSD: bruto +0.46 pb  neto -0.0268 R
+      GBPUSD: bruto -0.13 pb  neto -0.0707 R
+      USDJPY: bruto -0.04 pb  neto -0.0202 R
+      XAUUSD: bruto +0.58 pb  neto -0.0438 R
+  L_post  n  9043 bruto -0.21 pb (t -0.98) -0.0044 R  coste 0.0558 R  neto -0.0602 (t -7.84)  OOS neto -0.0543 | desplazada 3 h bruto -0.06 pb
+      EURUSD: bruto -0.16 pb  neto -0.0493 R
+      GBPUSD: bruto -0.01 pb  neto -0.0580 R
+      USDJPY: bruto -0.56 pb  neto -0.0749 R
+      XAUUSD: bruto -0.11 pb  neto -0.0584 R
+
+Implicación fix − desplazada 3 h: +0.27 − -0.01 pb, t +2.06
+
+OK  frecuencia                   5095 ops/año (mín 40)
+OK  coste en R                   0.061 R/op (máx 0.1)
+NO  bruto vs coste               bruto +0.016 R = 0.3× coste
+OK  supera placebo p95           bruto +0.016 vs p95 +0.009
+OK  implicaciones del mecanismo  fix − desplazada 3 h t 2.06 (mín una ≥ 2.0)
+NO  neto ajuste > 0              -0.040 R/op, t -5.30 (por op -8.26)
+NO  coste ×2 > 0                 -0.105 R/op
+NO  años positivos               0/9 años
+ojo explicaciones rivales        pendientes: beta o deriva, timing de volatilidad, rebote bid-ask o precio rancio, horario o DST, régimen único, lookahead, stop mal recorrido
+NO  fuera de muestra             -0.051 R/op, n 19384, t -6.59
+ojo t total corregido            t -8.25 (por op -12.66) vs 1.96 (2 pruebas); aviso, lo decide la EV recortada
+ojo PSR / ops mínimas            PSR 0.0%; Sharpe ≤ 0
+NO  EV/cuota 2-Step recortada    -537 € con -0.046 R/op (p pasar 0%) vs control sin edge +1862 €, DD p95 2024.9 R
+NO  posterior por origen         0% con t -8.25 y previa 5% (publicada); hace falta t 2.94 para 80%
+VEREDICTO: DESCARTAR
