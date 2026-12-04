@@ -1,0 +1,23 @@
+Momentum 15:31-15:59 bruto: días de flujo -0.0101 R (n 2321, t -0.46) | resto +0.0425 R (n 4675, t +3.11) | diferencia t -2.02
+
+Miembros (bruto / neto, solo para leer):
+  m1_us100_mom   n  1181  bruto -0.0114  coste 0.0873  neto -0.0987 (t -3.42)  OOS neto -0.1578
+  m2_us500_mom   n  1140  bruto -0.0087  coste 0.0960  neto -0.1047 (t -3.09)  OOS neto -0.1220
+  m3_us100_rev   n  1168  bruto +0.0284  coste 0.0252  neto +0.0032 (t +0.11)  OOS neto +0.0578
+  m4_us500_rev   n  1129  bruto +0.0210  coste 0.0277  neto -0.0067 (t -0.21)  OOS neto +0.0597
+
+OK  frecuencia                   329 ops/año (mín 40)
+OK  coste en R                   0.059 R/op (máx 0.1)
+NO  bruto vs coste               bruto +0.007 R = 0.1× coste
+NO  supera placebo p95           bruto +0.007 vs p95 +0.013
+NO  implicaciones del mecanismo  flujo − resto (momentum) t -2.02 (mín una ≥ 2.0)
+NO  neto ajuste > 0              -0.056 R/op, t -2.54 (por op -3.10)
+NO  coste ×2 > 0                 -0.111 R/op
+NO  años positivos               3/15 años
+ojo explicaciones rivales        pendientes: beta o deriva, timing de volatilidad, rebote bid-ask o precio rancio, horario o DST, régimen único, lookahead, stop mal recorrido
+NO  fuera de muestra             -0.041 R/op, n 1194, t -1.09
+ojo t total corregido            t -2.74 (por op -3.35) vs 1.96 (2 pruebas); aviso, lo decide la EV recortada
+ojo PSR / ops mínimas            PSR 0.1%; Sharpe ≤ 0
+NO  EV/cuota 2-Step recortada    -498 € con -0.057 R/op (p pasar 2%) vs control sin edge +629 €, DD p95 283.4 R
+NO  posterior por origen         0% con t -2.74 y previa 5% (publicada); hace falta t 2.94 para 80%
+VEREDICTO: DESCARTAR
