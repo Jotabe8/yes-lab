@@ -231,3 +231,39 @@ No está compilada en este entorno: compilar en MetaEditor y corregir avisos ant
 - Límite diario en un EA de prop: https://www.mql5.com/en/blogs/post/777235
 - Rebalanceo institucional: https://www.nber.org/papers/w33554 y https://quantreturns.substack.com/p/front-running-the-rebalancers
 - Deriva pre-FOMC: https://quantpedia.com/?p=4197
+
+## 10. Auditoría del embudo: tres caminos para ventajas pequeñas (04-12-2026)
+
+Informe: doc "¿Es realista el embudo?" y `/mnt/project-files/auditoria-embudo/`. El embudo no deja pasar falsos
+positivos y acierta al matar anomalías que murieron al publicarse (cambio de mes en el S&P 500: t 5,5 antes de 1987,
+≈ 0 en 2011-26), pero exige a cada idea sola un Sharpe neto de 0,8-1,3. Tres caminos nuevos, todos opcionales:
+
+1. **`origen="extension"`** (previa 15 %, t 2,50 para 80 %): la MISMA regla de un sistema que ya pasó P4, sin
+   cambiar parámetros, en otro mercado o sitio. Sale del registro: 1 de 10 extensiones llegó a F (Laplace ≈ 17 %).
+2. **Cesta preregistrada** (`metodo/cesta.py`): varios miembros fijados antes de mirar, entran todos, la cesta
+   toma la previa más baja y pasa el embudo entero como una sola estrategia (`riesgo` repartido).
+3. **`t_historia=`** (`hipotesis.t_tras_publicar`): t de la misma regla con historia diaria larga, solo después
+   de publicarse. La posterior usa el mayor de los dos t si aquí el neto es > 0 con t ≥ 1 (si no, bloquea).
+
+Calibración (`pruebas/calibrar_palancas.py`, 150 réplicas, n_pruebas 3, forma de ORB, coste 0,03 R):
+
+| Caso | Antes | Con la palanca |
+| --- | --- | --- |
+| Nulo (falsos positivos), las tres | 0-1 % | 0-1 % |
+| Extensión, +0,10 R, 80 / 250 ops/año | 11 % / 65 % | 17 % / 75 % |
+| Cesta de 4 × +0,10 R (80 ops/año cada una) | 37 % alguna suelta | 69 % la cesta |
+| Cesta de 4 × +0,05 R | 5 % | 15 % |
+| Cesta mixta +0,10 / +0,05 / 0 / 0 | 13 % | 4-7 % (los miembros vacíos diluyen: así debe ser) |
+| Sharpe 0,6, historia diaria 1960-2026 publicada en 2000 + 8 años intradía | 13-15 % | 25-35 % |
+
+Lectura: los falsos positivos no suben. La potencia sube, pero menos de lo esperado, porque además de la posterior
+siguen frenando el fuera de muestra 2023-26 (t ≥ 1 con solo 4 años) y el bruto ≥ 3 × coste; esas dos puertas no se
+han tocado.
+
+**Puertas de fuera de muestra y bruto ≥ 3× coste** (`pruebas/calibrar_puertas.py`, 150 réplicas; ahora configurables
+con `MIN_T_OOS` y `MIN_BRUTO_VS_COSTE`, valores sin cambiar). Bajar el bruto a 2× no cambia NADA en ningún caso
+(cuando el bruto está entre 2× y 3×, la posterior o el fuera de muestra ya lo paran). Pedir solo signo en el fuera de
+muestra sube la potencia 2-12 puntos (cesta 4 × +0,10 R: 69 → 81 %) y los falsos positivos de 0 a 0 sin ventaja, pero
+de 13 a 17 % si el coste real es 2,5× el medido. Ese escenario (coste mal medido) es el mayor riesgo de falso positivo
+con cualquier variante: la defensa es medir bien el coste (tabla de horquillas FTMO reales), no las puertas. Se dejan
+como están.

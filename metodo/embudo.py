@@ -30,9 +30,11 @@ from metodo.hipotesis import (FACTOR_PUBLICACION, MIN_POSTERIOR, MIN_T_ALFA, MIN
 # Umbrales de las puertas. Cambiarlos aquí, nunca a mitad de una prueba.
 MIN_OPS_AÑO = 40          # menos operaciones no sirven para pasar un reto en semanas
 MAX_COSTE_R = 0.10        # coste medio por operación en R
+MIN_T_CONFIRMA = 1.0      # con t_historia=, t mínimo de la propia serie para usar la historia larga (04-12-2026)
 MIN_BRUTO_VS_COSTE = 3.0  # el bruto debe ser al menos 3 veces el coste
 MIN_AÑOS_POSITIVOS = 0.6  # fracción de años con neto > 0
 MIN_DOBLE_COSTE = 0.0     # neto con costes al doble debe seguir > 0
+MIN_T_OOS = 1.0           # t mínimo del fuera de muestra (calibrado en pruebas/calibrar_puertas.py, 04-12-2026)
 MAX_P_SPA = 0.05          # p-valor SPA (solo aviso: calibrado 11-11-2026, el ORB real da p 0,09-0,12
                           # con 43 variantes; el SPA tiene poca potencia con muchas variantes malas)
 MAX_PBO = 0.5             # PBO por encima: elegir la mejor variante no sirve fuera de muestra
@@ -160,7 +162,8 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
            familia: str | None = None, regla: dict | None = None,
            origen: str | None = None, implicaciones: dict | None = None,
            efecto_publicado: float | None = None, fecha_publicacion: str | None = None,
-           factores: pd.DataFrame | None = None, rivales: dict | None = None) -> Resultado:
+           factores: pd.DataFrame | None = None, rivales: dict | None = None,
+           t_historia: float | None = None) -> Resultado:
     """Aplica las puertas P0-P4 de METODO.md y devuelve el veredicto.
 
     ops: columnas fecha (datetime), r_bruto (R antes de costes), coste_r (R por operación).
@@ -185,6 +188,12 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
     fecha_publicacion: P3 añade (aviso) el resultado antes y después de publicarse.
     factores: DataFrame diario (índice comprado, sistemas vivos). P4 exige alfa de expansión con t ≥ 1,64.
     rivales: {explicación rival: True si se descartó}; claves de hipotesis.RIVALES. Aviso con las pendientes.
+
+    Auditoría del embudo (04-12-2026):
+    origen='extension': la misma regla de un sistema que ya pasó P4, en otro mercado (previa 15 %, t 2,50).
+    t_historia: t de la misma regla con historia diaria larga TRAS publicarse (hipotesis.t_tras_publicar).
+    La posterior usa el mayor de t_historia y el t propio, solo si aquí el neto es > 0 con t ≥ 1.
+    Para cestas preregistradas de varias ventajas pequeñas, ver metodo/cesta.py.
     """
     ops = ops.sort_values("fecha").reset_index(drop=True)
     ops["fecha"] = pd.to_datetime(ops["fecha"])
@@ -270,7 +279,7 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
     t_oos = tg((~dentro).to_numpy()) if len(oos) > 1 else 0.0
     t_req = t_requerido(n_pruebas)
     t_tot, t_op = tg(), t_stat(neto)
-    res.add("fuera de muestra", len(oos) > 30 and oos.mean() > 0 and t_oos >= 1.0,
+    res.add("fuera de muestra", len(oos) > 30 and oos.mean() > 0 and t_oos >= MIN_T_OOS,
             f"{oos.mean() if len(oos) else 0:+.3f} R/op, n {len(oos)}, t {t_oos:.2f}")
     res.add("t total corregido", t_tot >= t_req,
             f"t {t_tot:.2f} (por op {t_op:.2f}) vs {t_req:.2f} ({n_pruebas} pruebas); aviso, lo decide la EV recortada",
@@ -346,11 +355,19 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
 
     # P4: probabilidad posterior según el origen de la idea (Harvey 2017)
     if origen is not None:
-        pp = posterior(t_tot, origen)
+        t_post, fuente = t_tot, "t"
+        if t_historia is not None:
+            confirma = neto.mean() > 0 and t_tot >= MIN_T_CONFIRMA
+            res.add("historia larga confirmada aquí", confirma,
+                    f"t historia {t_historia:.2f}; aquí neto {neto.mean():+.3f} R/op con t {t_tot:.2f} "
+                    f"(mín {MIN_T_CONFIRMA})")
+            if confirma and t_historia > t_tot:
+                t_post, fuente = t_historia, "t historia"
+        pp = posterior(t_post, origen)
         res.add("posterior por origen", pp >= MIN_POSTERIOR,
-                f"{pp:.0%} con t {t_tot:.2f} y previa {PREVIA[origen]:.0%} ({origen}); hace falta t "
+                f"{pp:.0%} con {fuente} {t_post:.2f} y previa {PREVIA[origen]:.0%} ({origen}); hace falta t "
                 f"{t_para_posterior(origen):.2f} para {MIN_POSTERIOR:.0%}")
     else:
-        res.add("posterior por origen", False, "sin origen=: 'publicada' (previa 5 %) o 'propia' (2 %)",
-                bloquea=False)
+        res.add("posterior por origen", False, "sin origen=: 'publicada' (previa 5 %), 'propia' (2 %) o "
+                "'extension' (15 %)", bloquea=False)
     return res

@@ -1,0 +1,29 @@
+Palancas de la auditoría, 150 réplicas por celda, n_pruebas 3, corte OOS 2023-01-01, coste 0.03 R. Con R 0 / Sharpe 0 las cifras son FALSOS POSITIVOS; si no, POTENCIA.
+
+                caso  publicada (5 %)  extension (15 %)
+ R +0.00, 80 ops/año             0.00              0.00
+R +0.00, 250 ops/año             0.00              0.00
+ R +0.05, 80 ops/año             0.02              0.03
+R +0.05, 250 ops/año             0.06              0.10
+ R +0.10, 80 ops/año             0.11              0.17
+R +0.10, 250 ops/año             0.65              0.75 
+
+                                          caso  alguna suelta pasa  la cesta pasa
+miembros R +0.00, +0.00, +0.00, +0.00, rho 0.0                0.01           0.00
+miembros R +0.05, +0.05, +0.05, +0.05, rho 0.0                0.05           0.15
+miembros R +0.10, +0.10, +0.10, +0.10, rho 0.0                0.37           0.69
+miembros R +0.10, +0.05, +0.00, +0.00, rho 0.0                0.13           0.07
+miembros R +0.00, +0.00, +0.00, +0.00, rho 0.3                0.00           0.00
+miembros R +0.05, +0.05, +0.05, +0.05, rho 0.3                0.10           0.13
+miembros R +0.10, +0.10, +0.10, +0.10, rho 0.3                0.51           0.69
+miembros R +0.10, +0.05, +0.00, +0.00, rho 0.3                0.18           0.04 
+
+               caso  solo intradía  con historia larga
+Sharpe 0.0, rho 0.0           0.01                0.01
+Sharpe 0.4, rho 0.0           0.04                0.09
+Sharpe 0.6, rho 0.0           0.15                0.35
+Sharpe 0.0, rho 0.5           0.00                0.00
+Sharpe 0.4, rho 0.5           0.03                0.11
+Sharpe 0.6, rho 0.5           0.13                0.25 
+
+Previas: {'publicada': 0.05, 'propia': 0.02, 'extension': 0.15}

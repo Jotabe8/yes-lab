@@ -24,7 +24,13 @@ import pandas as pd
 # publicadas con mecanismo (ORB US100, ORB en juego, reversión DZ) ≈ 5 %; 0 de ~45 propias (folklore, gurú,
 # minería, mecanismo propio, datos) → Laplace 1/47 ≈ 2 %. Se fijan a mano: la columna `origen` del registro no
 # separa bien (el ORB US100, adaptado de Zarattini y Aziz, figura como 'mecanismo'). Revisar al cerrar cada ronda.
-PREVIA = {"publicada": 0.05, "propia": 0.02}
+# 04-12-2026: tercera previa, "extension" = la MISMA regla de un sistema que ya pasó P4 (F), sin cambiar
+# parámetros, en otro mercado o sitio. Registro: 10 extensiones del ORB/reversión (ORB en 11 mercados, aperturas
+# ajenas, acciones en juego, GER40, cripto, Asia, en juego, reversión → Europa, ORB en 8 monedas, en juego en MCL):
+# 1 llegó a F (en juego) y ~6 tenían bruto real. Con la misma definición que las otras (llegar a F), Laplace
+# (1+1)/(10+2) ≈ 17 %;
+# se fija en 15 % por prudencia. Pide t 2,50 para 80 % (frente a 2,94 publicada).
+PREVIA = {"publicada": 0.05, "propia": 0.02, "extension": 0.15}
 MIN_POSTERIOR = 0.80      # antes de P5
 FACTOR_PUBLICACION = 0.42  # McLean y Pontiff (2016): −58 % tras publicarse
 TOL_REPLICA = 0.25         # la réplica del paper debe quedar a ±25 % de su cifra
@@ -98,6 +104,23 @@ def monotonia(x, r, n_grupos: int = 5, grupos=None, reps: int = 1000, semilla: i
     p = float(np.mean(np.array(Js) >= J)) if Js else 1.0
     signo = 1 if creciente else -1
     return {"medias": (signo * m).round(4).tolist(), "J": signo * J, "p": p, "monotono": J > 0 and p <= 0.05}
+
+
+def t_tras_publicar(fechas, r, fecha_publicacion: str | None = None, agrupar: str = "W") -> dict:
+    """Evidencia del mecanismo con historia diaria LARGA (04-12-2026, auditoría del embudo).
+
+    `r`: resultado diario de la misma regla aproximada con datos diarios de décadas (p. ej. cierre a cierre del
+    S&P 500 desde 1950). Solo cuenta lo posterior a `fecha_publicacion` (las anomalías de calendario daban t 5-7
+    antes de publicarse y ≈ 0 después). t con error de clúster por `agrupar`. Se pasa a embudo(t_historia=)."""
+    from metodo.embudo import t_agrupado
+    f = pd.to_datetime(pd.Series(fechas)).reset_index(drop=True)
+    r = np.asarray(r, float)
+    m = np.ones(len(r), bool) if fecha_publicacion is None else (f >= pd.Timestamp(fecha_publicacion)).to_numpy()
+    if m.sum() < 30:
+        return {"t": 0.0, "n": int(m.sum()), "años": 0.0}
+    g = f[m].dt.to_period(agrupar).astype(str).to_numpy()
+    años = (f[m].iloc[-1] - f[m].iloc[0]).days / 365.25
+    return {"t": float(t_agrupado(r[m], g)), "n": int(m.sum()), "años": float(años), "media": float(r[m].mean())}
 
 
 def esperado_tras_publicar(efecto_publicado: float, factor: float = FACTOR_PUBLICACION) -> float:
