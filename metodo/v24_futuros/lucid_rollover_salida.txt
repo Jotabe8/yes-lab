@@ -1,0 +1,24 @@
+A 2003-fin (ES+NQ+YM, micros): n=1881 neto +0.109 R t(semana) 2.47; 2018-fin +0.169; recorte 0.80 × e.e. = 0.036 R por op
+                             media  mediana  p_neg  caja_p10  cuentas  perdidas  aprobadas  retiros  perdidas_por_retiro  micros_medios
+riesgo_atr esc                                                                                                                         
+150        real             -82.06  -158.93  90.81   -238.39     1.81      0.81       0.32     0.11                 7.46           1.45
+           costes ×2        -97.01  -158.93  92.34   -238.39     1.85      0.85       0.28     0.09                 9.52           1.45
+           recortada        -97.45  -158.93  92.45   -238.39     1.85      0.85       0.28     0.09                 9.63           1.45
+           control media 0 -142.75  -158.93  97.00   -238.39     2.03      1.03       0.16     0.03                30.36           1.45
+200        real             156.88  -158.93  60.26   -317.86     2.75      1.75       0.81     0.59                 2.96           1.67
+           costes ×2         99.21  -158.93  64.33   -317.86     2.83      1.83       0.76     0.52                 3.54           1.67
+           recortada         88.60  -158.93  65.27   -317.86     2.84      1.84       0.75     0.50                 3.66           1.67
+           control media 0 -107.25  -238.39  81.92   -397.32     3.10      2.10       0.51     0.24                 8.92           1.67
+300        real             763.51   261.66  36.03   -556.25     5.41      4.38       1.70     1.42                 3.08           2.26
+           costes ×2        625.70   176.78  40.34   -556.25     5.61      4.58       1.64     1.29                 3.54           2.26
+           recortada        583.78   149.32  41.59   -556.25     5.60      4.58       1.62     1.25                 3.67           2.26
+           control media 0   79.58  -238.39  61.11   -635.71     6.03      5.03       1.27     0.74                 6.83           2.26
+400        real             896.05   278.37  39.95   -794.64     7.75      6.72       2.10     1.57                 4.28           2.93
+           costes ×2        737.82   171.14  43.35   -794.64     7.84      6.81       2.03     1.42                 4.79           2.93
+           recortada        690.98   136.35  44.39   -794.64     7.85      6.82       1.99     1.38                 4.95           2.93
+           control media 0   60.61  -317.86  63.35   -953.57     8.82      7.81       1.66     0.87                 9.01           2.93
+corr diaria con ORB MNQ (2018-26): -0.011
+300 media 2003-26 {'media': np.float64(476.23), 'mediana': np.float64(95.75), 'p_neg': np.float64(44.89), 'caja_p10': np.float64(-635.71), 'cuentas': np.float64(5.67), 'perdidas': np.float64(4.66), 'aprobadas': np.float64(1.56), 'retiros': np.float64(1.14), 'perdidas_por_retiro': np.float64(4.07)}
+300 media 2003-26 recortada {'media': np.float64(340.13), 'mediana': np.float64(5.87), 'p_neg': np.float64(49.7), 'caja_p10': np.float64(-635.71), 'cuentas': np.float64(5.79), 'perdidas': np.float64(4.77), 'aprobadas': np.float64(1.47), 'retiros': np.float64(1.01), 'perdidas_por_retiro': np.float64(4.73)}
+400 media 2003-26 {'media': np.float64(568.46), 'mediana': np.float64(62.22), 'p_neg': np.float64(47.55), 'caja_p10': np.float64(-874.11), 'cuentas': np.float64(7.93), 'perdidas': np.float64(6.91), 'aprobadas': np.float64(1.93), 'retiros': np.float64(1.28), 'perdidas_por_retiro': np.float64(5.41)}
+400 media 2003-26 recortada {'media': np.float64(394.1), 'mediana': np.float64(-66.49), 'p_neg': np.float64(52.7), 'caja_p10': np.float64(-874.11), 'cuentas': np.float64(8.09), 'perdidas': np.float64(7.07), 'aprobadas': np.float64(1.82), 'retiros': np.float64(1.13), 'perdidas_por_retiro': np.float64(6.25)}

@@ -45,3 +45,24 @@ sin CFD (v21), eventos (v9), y ahora sesión de 23 h sin swap. Para props de fut
 La reversión sigue su camino en Darwinex Zero (sin pérdida máxima, sin stop), que es donde encaja.
 
 Lo único no mirado sigue siendo el intradía con datos de futuros por minuto (Databento, de pago, rechazado el 15-11).
+
+## Pregunta de Jorge (04-12): ¿y si se acepta perder cuentas y se compra otra cada vez?
+
+`lucid_rollover.py` (salida en `lucid_rollover_salida.txt`): versión **sin stop** (A) en LucidFlex 50K, cuenta nueva
+(89 $) cada vez que se pierde, 1 año, 10.000 simulaciones, micros enteros (ES, NQ, YM), motor de `lucid_sim.py`.
+A no era la candidata: esto es solo P4 informativo sobre la ventaja ya validada en Darwinex (A 2003-26 neto +0,109 R,
+t 2,47; 2018-26 +0,169).
+
+| Tamaño (por ATR) | Escenario | Media €/año | Mediana | Años < 0 | Cuentas compradas/año | Perdidas por cada retiro |
+| --- | --- | --- | --- | --- | --- | --- |
+| 300 $ | 2018-26 tal cual | +764 | +262 | 36 % | 5,4 | 3,1 |
+| 300 $ | media 2003-26 | +476 | +96 | 45 % | 5,7 | 4,1 |
+| 300 $ | media 2003-26 recortada | +340 | +6 | 50 % | 5,8 | 4,7 |
+| 300 $ | control (sin ventaja) | +80 | −238 | 61 % | 6,0 | 6,8 |
+| 400 $ | 2018-26 tal cual | +896 | +278 | 40 % | 7,8 | 4,3 |
+| 400 $ | media 2003-26 recortada | +394 | −66 | 53 % | 8,1 | 6,3 |
+
+Lectura: sale positivo y por encima del control, pero poco: se pierden 3 a 6 cuentas por cada retiro, la mitad de
+los años salen negativos en el escenario prudente y la caja baja hasta −640/−870 € en el 10 % peor. El ORB MNQ en la
+misma cuenta Lucid da +2.500-2.900 €/año con ~2,5 cuentas. Correlación diaria con el ORB −0,01. No compensa ocupar
+con esto una plaza de Lucid (máx. 5 fondeadas por hogar) mientras quepa otra cuenta del ORB.
