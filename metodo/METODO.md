@@ -259,3 +259,11 @@ Calibración (`pruebas/calibrar_palancas.py`, 150 réplicas, n_pruebas 3, forma 
 Lectura: los falsos positivos no suben. La potencia sube, pero menos de lo esperado, porque además de la posterior
 siguen frenando el fuera de muestra 2023-26 (t ≥ 1 con solo 4 años) y el bruto ≥ 3 × coste; esas dos puertas no se
 han tocado.
+
+**Puertas de fuera de muestra y bruto ≥ 3× coste** (`pruebas/calibrar_puertas.py`, 150 réplicas; ahora configurables
+con `MIN_T_OOS` y `MIN_BRUTO_VS_COSTE`, valores sin cambiar). Bajar el bruto a 2× no cambia NADA en ningún caso
+(cuando el bruto está entre 2× y 3×, la posterior o el fuera de muestra ya lo paran). Pedir solo signo en el fuera de
+muestra sube la potencia 2-12 puntos (cesta 4 × +0,10 R: 69 → 81 %) y los falsos positivos de 0 a 0 sin ventaja, pero
+de 13 a 17 % si el coste real es 2,5× el medido. Ese escenario (coste mal medido) es el mayor riesgo de falso positivo
+con cualquier variante: la defensa es medir bien el coste (tabla de horquillas FTMO reales), no las puertas. Se dejan
+como están.

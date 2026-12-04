@@ -34,6 +34,7 @@ MIN_T_CONFIRMA = 1.0      # con t_historia=, t mínimo de la propia serie para u
 MIN_BRUTO_VS_COSTE = 3.0  # el bruto debe ser al menos 3 veces el coste
 MIN_AÑOS_POSITIVOS = 0.6  # fracción de años con neto > 0
 MIN_DOBLE_COSTE = 0.0     # neto con costes al doble debe seguir > 0
+MIN_T_OOS = 1.0           # t mínimo del fuera de muestra (calibrado en pruebas/calibrar_puertas.py, 04-12-2026)
 MAX_P_SPA = 0.05          # p-valor SPA (solo aviso: calibrado 11-11-2026, el ORB real da p 0,09-0,12
                           # con 43 variantes; el SPA tiene poca potencia con muchas variantes malas)
 MAX_PBO = 0.5             # PBO por encima: elegir la mejor variante no sirve fuera de muestra
@@ -278,7 +279,7 @@ def embudo(ops: pd.DataFrame, n_pruebas: int, corte_oos: str, placebo=None,
     t_oos = tg((~dentro).to_numpy()) if len(oos) > 1 else 0.0
     t_req = t_requerido(n_pruebas)
     t_tot, t_op = tg(), t_stat(neto)
-    res.add("fuera de muestra", len(oos) > 30 and oos.mean() > 0 and t_oos >= 1.0,
+    res.add("fuera de muestra", len(oos) > 30 and oos.mean() > 0 and t_oos >= MIN_T_OOS,
             f"{oos.mean() if len(oos) else 0:+.3f} R/op, n {len(oos)}, t {t_oos:.2f}")
     res.add("t total corregido", t_tot >= t_req,
             f"t {t_tot:.2f} (por op {t_op:.2f}) vs {t_req:.2f} ({n_pruebas} pruebas); aviso, lo decide la EV recortada",
