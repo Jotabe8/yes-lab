@@ -243,6 +243,25 @@ foreach ($t in $terms) {
         Get-Content $f -Encoding Unicode | Set-Content -Path $dest -Encoding UTF8
     }
 }
+# --- 04-12-2026 (pedido por Jorge): lineas del filtro de volatilidad del ORB US100 de hoy, por cuenta ---
+# Se guardan en filtro_vol\<yyyyMMdd>.txt para que Claude lea el dato del propio EA sin abrir MQL5\Logs.
+# El ORB decide a las 16:40 servidor (15:40 Madrid): antes de esa hora solo hay lineas de inicio/diagnostico.
+$dfv = Join-Path $PSScriptRoot 'filtro_vol'
+New-Item -ItemType Directory -Force -Path $dfv | Out-Null
+$patFV = 'volatilidad|percentil|ATR|hoy no opera|sin abrir operacion|DIAGNOSTICO|tope|filtro|bloquead'
+$fvL = New-Object System.Collections.Generic.List[string]
+$fvL.Add('generado: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' (hora local)')
+foreach ($t in $terms) {
+    if ($t.Inst -match 'MT5_Lab') { continue }
+    $fvL.Add('== ' + $t.Tag + ' (' + $t.Inst + ') ==')
+    $f = Join-Path $t.Data ("MQL5\Logs\" + $hoy + ".log")
+    if (Test-Path $f) {
+        $m = @(Get-Content $f -Encoding Unicode | Where-Object { $_ -match 'ORB_US100' -and $_ -match $patFV })
+        if ($m.Count -gt 0) { foreach ($x in $m) { $fvL.Add('  ' + $x) } }
+        else { $fvL.Add('  (sin lineas del filtro todavia: el ORB decide a las 15:40 Madrid)') }
+    } else { $fvL.Add('  (sin log de EAs hoy)') }
+}
+$fvL | Set-Content -Path (Join-Path $dfv ($hoy + '.txt')) -Encoding UTF8
 
 # --- Aviso al movil con ntfy (app ntfy, suscribirse al canal de $topic) ---
 # Avisa siempre que algo falle; si todo va bien, solo los lunes. Con -Prueba avisa siempre.
