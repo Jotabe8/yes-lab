@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 VIVO = Path(__file__).resolve().parent.parent / "ea" / "vivo"
-COLUMNAS = ["cuenta", "login", "desde", "ea", "simbolo", "set", "fase_log", "csv_real"]
+COLUMNAS = ["cuenta", "login", "desde", "ea", "simbolo", "set", "fase_log", "csv_real", "terminal"]
 
 
 def huella(ruta: Path) -> str:

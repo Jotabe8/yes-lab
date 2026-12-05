@@ -109,28 +109,21 @@ foreach ($t in $terms) {
     if (-not $opHoy) { $opHoy = 'sin decision todavia (se decide a las 16:40 servidor, 15:40 Madrid)' }
     $L.Add(("CUENTA {0} ({1}) | fase: {2} | balance {3} | suelo {4} | CSV {5}" -f $login, $server, $fase, $bal, $suelo, $(if ($csvC) { Split-Path $csvC -Leaf } else { 'ninguno todavia' })))
     $L.Add("  operacion del dia: " + $opHoy)
-    # --- 04-12-2026: inventario. EAs cargados (ultimo loaded/removed de cada EA, simbolo y marco en los logs del
-    # terminal), huella del .mq5 del terminal y fase del log del EA, frente a inventario\cuentas.csv ---
+    # --- 04-12-2026: inventario. Huella del .mq5 del terminal y fase del log del EA frente a inventario\cuentas.csv.
+    # (05-12: quitada la comprobacion de EAs cargados por los logs del terminal: daba falsos avisos. Que cada EA
+    # escriba su linea diaria lo revisa yes-lab metodo/revisar_reglas.py con las copias de logs\) ---
     if ($inv -and $abierto) {
         $esp = @($inv | Where-Object { $_.login -eq $login })
         if ($esp.Count -eq 0) { $avisosInv.Add("$login no esta en cuentas.csv"); $L.Add("  INVENTARIO: la cuenta no esta en cuentas.csv") }
         else {
-            $estadoEA = @{}
-            Get-ChildItem (Join-Path $t.Data 'Logs') -Filter *.log | Where-Object { $_.Name -match '^\d{8}\.log$' } | Sort-Object Name | Select-Object -Last 30 | ForEach-Object {
-                Get-Content $_.FullName -Encoding Unicode | Select-String 'expert (\S+) \(([^,]+),(\w+)\) (loaded successfully|removed)' | ForEach-Object {
-                    $g = $_.Matches[0].Groups; $estadoEA[$g[1].Value + ' ' + $g[2].Value + ' ' + $g[3].Value] = ($g[4].Value -ne 'removed') } }
-            $cargados = @($estadoEA.Keys | Where-Object { $estadoEA[$_] } | ForEach-Object { ($_ -split ' ')[0..1] -join ' ' })
-            $quiero = @($esp | ForEach-Object { $_.ea + ' ' + $_.simbolo })
             $mal = New-Object System.Collections.Generic.List[string]
-            foreach ($q in $quiero) { $n = @($cargados | Where-Object { $_ -eq $q }).Count; if ($n -eq 0) { $mal.Add("falta $q") } elseif ($n -gt 1) { $mal.Add("$q cargado en $n graficos") } }
-            foreach ($c in ($cargados | Select-Object -Unique)) { if ($quiero -notcontains $c) { $mal.Add("sobra $c") } }
             foreach ($ea in ($esp.ea | Select-Object -Unique)) {
                 $fu = Get-ChildItem (Join-Path $t.Data 'MQL5\Experts') -Recurse -Filter ($ea + '.mq5') | Select-Object -First 1
                 if (-not $fu) { $L.Add("  inventario: $ea.mq5 no esta en MQL5\Experts (no se puede comprobar su huella)") }
                 elseif ((Get-FileHash $fu.FullName -Algorithm SHA256).Hash -ne $huellas["mq5/$ea.mq5"]) { $mal.Add("$ea.mq5 distinto del de yes-lab ($($fu.FullName))") }
             }
             foreach ($fl in ($esp | Where-Object { $_.fase_log } | Select-Object -First 1)) { if ($fase -ne '?' -and $fase -ne $fl.fase_log) { $mal.Add("fase del log '$fase', se esperaba '$($fl.fase_log)' (.set equivocado?)") } }
-            if ($mal.Count -eq 0) { $L.Add("  inventario: OK ($($quiero.Count) EAs como cuentas.csv, fuentes iguales a yes-lab)") }
+            if ($mal.Count -eq 0) { $L.Add("  inventario: OK (fuentes iguales a yes-lab y fase correcta)") }
             foreach ($m in $mal) { $L.Add("  INVENTARIO: " + $m); $avisosInv.Add("$login " + $m) }
         }
     }
