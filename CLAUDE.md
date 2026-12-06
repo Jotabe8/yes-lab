@@ -3,6 +3,7 @@
 Pautas de trabajo para Claude en este repo. Adaptadas de las reglas "Karpathy-inspired"
 (github.com/forrestchang/andrej-karpathy-skills) al trabajo con EAs. Siempre en español.
 El método completo está en `metodo/METODO.md`; esto solo dice cómo trabajar.
+Lo que opera en real (EA, símbolo, .set y terminal de cada cuenta): `ea/vivo/cuentas.csv`.
 
 ## 1. Pensar antes de programar
 - Di los supuestos en voz alta. Si hay dos lecturas posibles, nómbralas; no elijas en silencio.

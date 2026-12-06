@@ -1,5 +1,7 @@
 # Laboratorio de Trading
 
+> Este README describe el laboratorio simulado inicial. Para trabajar en el repo, empieza por `CLAUDE.md`; lo que opera en real está en `ea/vivo/cuentas.csv`.
+
 Laboratorio **simulado** para investigar estrategias en acciones/ETFs, cripto y forex. No opera con dinero real y nada de lo que produce es una recomendación de inversión.
 
 ## Qué hay
