@@ -1,0 +1,7 @@
+acciones con datos: 486 de 503
+
+== AJUSTE 2016-2022
+A coste x1 {'ops': 173408, 'ops_año': 24780, 'bruto_pb': 14.59, 'placebo_pb': np.float64(12.82), 'placebo_p95': np.float64(13.36), 'exceso_bruto': np.float64(1.77), 'coste': 7.5, 'exceso_neto': np.float64(-5.73), 'neto_vs_cero': 7.09, 't_exceso': np.float64(-0.27)}
+A coste x2 {'ops': 173408, 'ops_año': 24780, 'bruto_pb': 14.59, 'placebo_pb': np.float64(12.86), 'placebo_p95': np.float64(13.38), 'exceso_bruto': np.float64(1.74), 'coste': 15.0, 'exceso_neto': np.float64(-13.26), 'neto_vs_cero': -0.41, 't_exceso': np.float64(-0.28)}
+B coste x1 {'ops': 83139, 'ops_año': 11880, 'bruto_pb': 56.0, 'placebo_pb': np.float64(37.02), 'placebo_p95': np.float64(38.71), 'exceso_bruto': np.float64(18.98), 'coste': 13.5, 'exceso_neto': np.float64(5.48), 'neto_vs_cero': 42.5, 't_exceso': np.float64(1.95)}
+B coste x2 {'ops': 83139, 'ops_año': 11880, 'bruto_pb': 56.0, 'placebo_pb': np.float64(37.14), 'placebo_p95': np.float64(39.2), 'exceso_bruto': np.float64(18.86), 'coste': 27.0, 'exceso_neto': np.float64(-8.14), 'neto_vs_cero': 29.0, 't_exceso': np.float64(1.94)}
