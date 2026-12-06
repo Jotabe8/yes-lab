@@ -289,6 +289,9 @@ foreach ($t in $terms) {
         if ($ex -and $ex.Line -match 'removed') { $fallos.Add('EA quitado del grafico') }
     }
 }
+# 06-12-2026: alarma de silencio (mas fallos + ping a Healthchecks). En archivo aparte y con try/catch:
+# si alarma.ps1 falla, el resto del estado sigue igual.
+try { . (Join-Path $PSScriptRoot 'alarma.ps1') @args } catch { Add-Content -Path $out -Value ('alarma.ps1 fallo: ' + $_) }
 if ($fallos.Count -gt 0) {
     $titulo = 'Revisa MT5: ' + ($fallos -join ', '); $tags = 'warning'; $prio = 'high'
 } else {
