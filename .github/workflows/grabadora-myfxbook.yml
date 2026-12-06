@@ -1,0 +1,49 @@
+name: Grabadora Myfxbook (posicionamiento minorista)
+
+# Guarda cada hora la foto del posicionamiento minorista de Myfxbook (la API gratis no da historial).
+# Los datos van a la rama datos-grabadora, no a main. Secretos: MYFXBOOK_EMAIL y MYFXBOOK_PASSWORD.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grabadora-myfxbook
+  cancel-in-progress: false
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar rama de datos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin datos-grabadora; then
+            git fetch --depth 1 origin datos-grabadora
+            git worktree add datos FETCH_HEAD
+            git -C datos checkout -B datos-grabadora
+          else
+            git worktree add --detach datos
+            git -C datos checkout --orphan datos-grabadora
+            git -C datos rm -rfq .
+          fi
+      - name: Grabar
+        env:
+          MYFXBOOK_EMAIL: ${{ secrets.MYFXBOOK_EMAIL }}
+          MYFXBOOK_PASSWORD: ${{ secrets.MYFXBOOK_PASSWORD }}
+        run: python -m grabadora.myfxbook datos/myfxbook
+      - name: Guardar
+        run: |
+          cd datos
+          git add myfxbook
+          git commit -qm "Myfxbook $(date -u '+%F %H:%M')"
+          for i in 1 2 3; do git push origin datos-grabadora && break; sleep $((i*10)); git pull --rebase -q origin datos-grabadora; done
