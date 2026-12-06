@@ -9,7 +9,8 @@ pueda comprobar que cada terminal lleva lo que debe. Los EAs se cambian siempre 
 | `huellas.csv` | SHA-256 de cada `.mq5` y `.set` (lo genera `python -m metodo.inventario --escribir`) |
 | `mq5/` | ORB US100 v019 (1-Step real), v024 (2-Step A/B/C) y ORB en juego v005 (A/B/C) |
 | `sets/` | .set de la 1-Step real y de las tres fases de la 2-Step Standard 10K (v024 usa los .set de v023: mismas entradas) |
-| `pc/estado_mt5.ps1` | Informe del PC (8:15 y 22:50) con la comprobación del inventario |
+| `pc/estado_mt5.ps1` | Informe del PC (8:15 y 22:50) con la comprobación del inventario y el resumen de V2 |
+| `pc/alarma.ps1` | Alarma de silencio que llama `estado_mt5.ps1`: MT5 duplicado o cerrado y aviso a Healthchecks |
 | `pc/instalar_ABC.ps1` | Script con el que se instalaron v023 y v005 en A, B y C (referencia) |
 
 ## Qué comprueba
