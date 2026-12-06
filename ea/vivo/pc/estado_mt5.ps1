@@ -197,26 +197,38 @@ $L.Add("Por cuenta (CSV live):")
 foreach ($c in $porCuenta) { $L.Add($c) }
 
 # --- ORB "en juego" V2 v003/v004/v005 (16, 19 y 25-11-2026): CSV ORB_EnJuego_v00[345]_<simbolo>_<cuenta>_ops.csv, columna r_bruto ---
-# Regla de parada: R media de la V2 < 0 tras 100 operaciones -> quitarla; UK100 < 0 tras 40 -> quitar ese grafico.
+# Regla de parada vigente (ruta/REGLA_PARADA_V2.md, 29-11-2026): pausar V2 en una cuenta cuando su suma de R llega a -10 R;
+# a las 232 ops reales (contando una vez la misma operacion repetida en A/B/C) retirar V2 si la R media es < 0.
+# Cada posicion cuenta una vez: con dos MT5 abiertos el EA escribe dos veces el mismo cierre (03-12-2026).
 $L.Add("")
 $L.Add("== ORB en juego V2 (por cuenta y simbolo) ==")
 $v2Files = @(Get-ChildItem $common -Filter 'ORB_EnJuego_v00*_ops.csv' | Where-Object { $_.Name -match '^ORB_EnJuego_v00[345]_.*_\d+_ops\.csv$' } | Sort-Object Name)
 if ($v2Files.Count -eq 0) { $L.Add("  sin operaciones todavia") }
-$v2Todas = @()
+$v2PorCuenta = @{}; $v2Sistema = @{}; $avisosV2 = @()
 foreach ($fi in $v2Files) {
-    $rows = @(Import-Csv $fi.FullName -Delimiter ';' | Where-Object { $_.r_bruto -ne $null -and $_.r_bruto -ne '' } | ForEach-Object { [double]::Parse($_.r_bruto, $inv) })
-    $v2Todas += $rows
+    $m = [regex]::Match($fi.Name, '^ORB_EnJuego_v00[345]_(.+)_(\d+)_ops\.csv$'); $sim = $m.Groups[1].Value.Split('.')[0]; $cta = $m.Groups[2].Value
+    $filas = @(Import-Csv $fi.FullName -Delimiter ';' | Where-Object { $_.r_bruto -ne $null -and $_.r_bruto -ne '' } | Group-Object posicion | ForEach-Object { $_.Group[0] })
+    $rows = @($filas | ForEach-Object { [double]::Parse($_.r_bruto, $inv) })
     if ($rows.Count -gt 0) {
         $sr = ($rows | Measure-Object -Sum).Sum
         $L.Add(("  {0}: {1} ops | suma R {2} | R media {3}" -f $fi.Name, $rows.Count, $sr.ToString('+0.00;-0.00', $inv), ($sr / $rows.Count).ToString('+0.000;-0.000', $inv)))
+        $v2PorCuenta[$cta] = $v2PorCuenta[$cta] + $sr
     }
+    # la misma operacion en A/B/C: mismo simbolo y mismo dia de entrada; vale la primera que se lee
+    foreach ($f in $filas) { $k = $sim + ' ' + $f.apertura.Substring(0, 10); if (-not $v2Sistema.ContainsKey($k)) { $v2Sistema[$k] = [double]::Parse($f.r_bruto, $inv) } }
+}
+foreach ($cta in ($v2PorCuenta.Keys | Sort-Object)) {
+    $sc = $v2PorCuenta[$cta]; $txt = 'seguir'
+    if ($sc -le -10) { $txt = 'PAUSAR V2 en esta cuenta'; $avisosV2 += ("V2 cuenta {0}: suma {1} R, pausar" -f $cta, $sc.ToString('0.0', $inv)) }
+    $L.Add(("  cuenta {0}: suma R {1} (pausa a -10) -> {2}" -f $cta, $sc.ToString('+0.00;-0.00', $inv), $txt))
 }
 $estadoV2 = 'SEGUIR'
-if ($v2Todas.Count -gt 0) {
-    $sv = ($v2Todas | Measure-Object -Sum).Sum
-    $mv = $sv / $v2Todas.Count
-    if ($v2Todas.Count -ge 100 -and $mv -lt 0) { $estadoV2 = 'PARAR V2' }
-    $L.Add(("  TOTAL V2 (todas las cuentas): {0} ops | R media {1} (bruta, sin costes) | esperado +0,10 a +0,16 neta -> {2}" -f $v2Todas.Count, $mv.ToString('+0.000;-0.000', $inv), $estadoV2))
+if ($v2Sistema.Count -gt 0) {
+    $nv = $v2Sistema.Count
+    $sv = ($v2Sistema.Values | Measure-Object -Sum).Sum
+    $mv = $sv / $nv
+    if ($nv -ge 232 -and $mv -lt 0) { $estadoV2 = 'RETIRAR V2' }
+    $L.Add(("  SISTEMA V2 (cada operacion una vez aunque se repita en A/B/C): {0} de 232 ops | suma R {1} | R media {2} (bruta, sin costes) -> {3}" -f $nv, $sv.ToString('+0.00;-0.00', $inv), $mv.ToString('+0.000;-0.000', $inv), $estadoV2))
 }
 if ($avisosInv.Count -gt 0) { $L.Add(""); $L.Add("== AVISOS INVENTARIO (cuentas.csv de yes-lab) =="); foreach ($a in $avisosInv) { $L.Add("  " + $a) } }
 if ($avisosFTMO.Count -gt 0) { $L.Add(""); $L.Add("== AVISOS REGLAS FTMO (inactividad) =="); foreach ($a in $avisosFTMO) { $L.Add("  " + $a) } }
@@ -264,7 +276,8 @@ $prueba = $args -contains '-Prueba'
 $fallos = New-Object System.Collections.Generic.List[string]
 if (-not $procs) { $fallos.Add('MT5 cerrado') }
 if ($estado -eq 'PARAR') { $fallos.Add('SPRT ORB US100: PARAR') }
-if ($estadoV2 -eq 'PARAR V2') { $fallos.Add('V2: R media < 0 tras 100 ops') }
+if ($estadoV2 -eq 'RETIRAR V2') { $fallos.Add('V2: R media < 0 tras 232 ops') }
+foreach ($a in $avisosV2) { $fallos.Add($a) }
 foreach ($a in $avisosFTMO) { $fallos.Add('FTMO: ' + $a) }
 foreach ($a in $avisosInv) { $fallos.Add('Inventario: ' + $a) }
 foreach ($t in $terms) {
