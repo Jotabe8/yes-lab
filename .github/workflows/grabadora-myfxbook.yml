@@ -18,6 +18,8 @@ jobs:
   grabar:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      IG_API_KEY: ${{ secrets.IG_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,9 +43,19 @@ jobs:
           MYFXBOOK_EMAIL: ${{ secrets.MYFXBOOK_EMAIL }}
           MYFXBOOK_PASSWORD: ${{ secrets.MYFXBOOK_PASSWORD }}
         run: python -m grabadora.myfxbook datos/myfxbook
+      - name: Grabar IG (solo si están sus secretos)
+        if: ${{ env.IG_API_KEY != '' }}
+        continue-on-error: true
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_TIPO: ${{ secrets.IG_TIPO }}
+        run: python -m grabadora.ig datos/ig
       - name: Guardar
         run: |
           cd datos
           git add myfxbook
+          [ -d ig ] && git add ig || true
           git commit -qm "Myfxbook $(date -u '+%F %H:%M')"
           for i in 1 2 3; do git push origin datos-grabadora && break; sleep $((i*10)); git pull --rebase -q origin datos-grabadora; done
