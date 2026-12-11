@@ -11,6 +11,7 @@ ajuste y 1 de prueba. El código está en `lab/estrategias.py`.
 
 | Fecha | Estrategia | Mercados | Veredicto |
 | --- | --- | --- | --- |
+| 2026-12-07 | Carry de curva en el crudo: largo del vencimiento 2 en backwardation (C1 > C3), corto en contango, mensual, preregistrado (`darwinex/carry_curva/`) | WTI EIA 1986-2024 (gas informativo) | **Pasa el preregistro, con poca fuerza reciente**: neto +148 pb/mes, Sharpe 0,49, t 3,04 (sin días de vencimiento igual); bate a siempre largo (0,26) y a la señal caducada (0,06). Pero 2005-24 solo t 0,96 y la 2.ª mitad t 1,03; peor mes −62 % (may-2020). Gas no replica (t 0,35). Pendiente del embudo (P4 en el DARWIN) |
 | 2026-12-04 | v25 (`metodo/v25/INFORME.md`): las dos candidatas a cesta de la vigía, preregistradas como cestas: b1 rebalanceo de ETF apalancados al cierre (momentum 15:31-15:59 en días de flujo + reversión al día siguiente) y b2 W del dólar en los fixings (antes/después de Tokio, antes del BCE, antes/después de Londres) | US100, US500 2011-26; EURUSD, GBPUSD, USDJPY, oro 2018-26 | **Descartadas las dos**: b1 bruto 0,1× coste, mecanismo al revés (flujo − resto t −2,0), OOS −0,04 R; b2 patrón real pero 0,3 pb frente a ~2 pb de coste (bruto 0,3×), 0/9 años, OOS −0,05 R. El paper de b1 es de Corea y dice que en EE. UU. el efecto es pequeño |
 | 2026-11-20 | Revisión del filtro de volatilidad p90 del ORB US100 (`metodo/filtro_vol/`), preregistrada, 3 pruebas, t por semana y placebo de racimos | US100 2012-26 | **Mantener filtro y tope de 21 días**: días bloqueados neto −0,010 R (t −0,09, 392 ops), pausas ≥ 10 días −0,02 R; el filtro no sube R/año (+0,3) pero baja el peor DD 48,5 → 37,6 R (más que el placebo p5) |
 | 2026-11-20 | v17 método (`metodo/v17/INFORME.md`): qué métrica del ajuste predice el fuera, en una cohorte de 4.284 reglas diarias reales (9 familias, 37 mercados, cortes 2015 y 2011); ideas de internet: meseta, WFC, ruido OHLC, EB, BHY, familia, PBO | 37 mercados diarios | Sirven: encogimiento (t ≥ 3 retiene 26 %; recorte cuadra solo con N real) y media de la familia (Spearman 0,40-0,60 vs 0,02-0,42); descartadas: ruido, WFC, estabilidad, vol/DD, BHY; meseta marginal; PBO redundante. Avisos nuevos en el embudo |
@@ -42,6 +43,23 @@ ajuste y 1 de prueba. El código está en `lab/estrategias.py`.
 | 2026-10-01 | Cambio de mes | SPY, IBEX, SAN, BTC | Descartada: sin efecto medible en 2016-2026 |
 
 ---
+
+## 2026-12-07 · Carry de curva en el crudo WTI (preregistrada)
+
+- **Preregistro:** `darwinex/carry_curva/PREREGISTRO.md`, en un commit anterior al script. Los datos (`datos_roll/`, EIA) se copian sin cambios de la rama del PR #73, donde solo se había mirado el spread 2.º − 1.º.
+- **Hipótesis:** prima de riesgo de cobertura; la pendiente de la curva predice el retorno del futuro (Gorton, Hayashi y Rouwenhorst).
+- **Regla:** al cierre de cada mes, s = ln(C1/C3). El mes siguiente, largo del vencimiento 2 si s > 0 y corto si s < 0. 6 pb por mes.
+- **Comando:** `python -m darwinex.carry_curva.prueba` (salida en `salida.txt`).
+- **Resultados WTI** (459 meses, 1986-01 → 2024-03):
+  - Neto +148 pb por mes, Sharpe 0,49, t 3,04. Costes ×2: t 2,92.
+  - Placebos: siempre largo Sharpe 0,26 y señal de hace 6 meses 0,06; la regla los bate a los dos.
+  - Antes de 2005: Sharpe 0,78 (t 3,42). 2005-2024: +67 pb por mes, Sharpe 0,22 (t 0,96). Por décadas: 80s +284, 90s +153, 00s +200, 10s +62, 20s +91 pb por mes.
+  - Solo largo en backwardation (informativo): Sharpe 0,60, t 3,69.
+  - Robustez (añadida tras ver el gas): poniendo a cero los días de vencimiento −1 a +2 sale igual (Sharpe 0,49, t 3,04; 2005-24 t 0,72).
+  - Cola: mayo de 2020, −62 % en un mes (corto en contango con el crudo rebotando desde mínimos).
+- **Gas (informativo):** t 0,35. La primera versión daba t 2,25 por un error al fechar el cambio de contrato; corregido con la regla de NYMEX (penúltimo día hábil del mes).
+- **Veredicto: pasa los criterios preregistrados**, pero la fuerza está antes de 2005 y la cola mensual es enorme. No es todavía candidata a dinero: falta el embudo (P4 en el DARWIN con tamaño por volatilidad y Monte Carlo) y una réplica en Brent o gasóleo.
+- **Límites:** EIA hasta abril de 2024; la fecha del cambio de contrato sale de la regla de CME sin festivos propios (~72 % de días coherentes donde se puede comprobar; los errores sesgan contra la regla). FTMO no tiene futuros de crudo; en Darwinex Zero sería CL o MCL.
 
 ## 2026-11-16 · Compras de duración de fin de mes en bonos (preregistrada)
 

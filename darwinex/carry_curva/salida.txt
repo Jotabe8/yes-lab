@@ -1,0 +1,30 @@
+WTI: pendiente ln(C1/C3), se mantiene el vencimiento 2 (cambios de contrato detectados: 472; meses en backwardation: 49%)
+  Principal 1986-01 a 2024-03          n=459  media   +148 pb/mes  Sharpe +0.49  t +3.04
+    1.ª mitad                          n=230  media   +220 pb/mes  Sharpe +0.75  t +3.28
+    2.ª mitad                          n=230  media    +72 pb/mes  Sharpe +0.24  t +1.03
+    2005-2024 (fuera de la literatura) n=231  media    +67 pb/mes  Sharpe +0.22  t +0.96
+    Antes de 2005                      n=228  media   +230 pb/mes  Sharpe +0.78  t +3.42
+    Costes x2                          n=459  media   +142 pb/mes  Sharpe +0.47  t +2.92
+  Placebo a: siempre largo v2          n=459  media    +78 pb/mes  Sharpe +0.26  t +1.59
+  Placebo b: señal de hace 6 meses     n=459  media    +17 pb/mes  Sharpe +0.06  t +0.35
+  Informativo: solo largo en backwardation n=459  media   +116 pb/mes  Sharpe +0.60  t +3.69
+  Por década (pb/mes): 1980s +284  1990s +153  2000s +200  2010s +62  2020s +91
+  Peor mes -6191 pb (2020-05); mejor +5048 pb (1990-09)
+  Abril de 2020: +4057 pb (posición -1)
+  Veredicto principal (WTI): PASA
+
+Gas (informativo): pendiente ln(C1/C2) (cambios de contrato detectados: 364; meses en backwardation: 19%)
+  Principal 1995-01 a 2024-03          n=351  media    +27 pb/mes  Sharpe +0.06  t +0.35
+    1.ª mitad                          n=176  media    +92 pb/mes  Sharpe +0.20  t +0.77
+    2.ª mitad                          n=176  media    -24 pb/mes  Sharpe -0.06  t -0.24
+    2005-2024 (fuera de la literatura) n=231  media    +45 pb/mes  Sharpe +0.11  t +0.50
+    Antes de 2005                      n=120  media     -8 pb/mes  Sharpe -0.02  t -0.05
+    Costes x2                          n=351  media    +21 pb/mes  Sharpe +0.05  t +0.27
+  Placebo a: siempre largo v2          n=351  media    -81 pb/mes  Sharpe -0.19  t -1.04
+  Placebo b: señal de hace 6 meses     n=351  media     -8 pb/mes  Sharpe -0.02  t -0.10
+  Informativo: solo largo en backwardation n=351  media    -24 pb/mes  Sharpe -0.10  t -0.55
+  Por década (pb/mes): 1990s +33  2000s +107  2010s +10  2020s -126
+  Peor mes -4535 pb (2000-11); mejor +5247 pb (2022-07)
+  Abril de 2020: -1052 pb (posición -1)
+
+Robustez WTI sin días de vencimiento (−1 a +2): Sharpe +0.49 t +3.04; 2005-2024 t +0.72; siempre largo Sharpe +0.24
