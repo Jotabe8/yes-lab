@@ -1,0 +1,65 @@
+
+===== H1 MCL solo =====
+incondicional                n  3363 | bruto +0.136 | coste 0.164 R | neto -0.028 (t sem -0.72) | x2 -0.192 | contra -0.187
+EN JUEGO                     n   451 | bruto +0.274 | coste 0.167 R | neto +0.107 (t sem  0.83) | x2 -0.059 | contra -0.126
+  USOIL                      n   451 | bruto +0.274 | coste 0.167 R | neto +0.107 (t sem  0.83) | x2 -0.059 | contra -0.126
+  2012-03 → 2019-06          n   224 | bruto +0.276 | coste 0.188 R | neto +0.088 (t sem  0.53) | x2 -0.100 | contra -0.119
+  2019-07 → 2026-11          n   227 | bruto +0.272 | coste 0.145 R | neto +0.127 (t sem  0.64) | x2 -0.019 | contra -0.133
+  2023-26 (ya visto en v13)  n   125 | bruto +0.053 | coste 0.142 R | neto -0.089 (t sem -0.43) | x2 -0.231 | contra -0.124
+  neto por año: {2012: 0.86, 2013: -0.17, 2014: 0.33, 2015: -0.23, 2016: -0.19, 2017: -0.18, 2018: 0.25, 2019: 0.83, 2020: -0.35, 2021: 0.69, 2022: 0.06, 2023: 0.46, 2024: 0.01, 2025: -0.41, 2026: -0.22}
+  coste medio en $/op por contrato: stop medio 28.2 $ → coste 0.167 R
+  Predicción 1 dosis (quintiles de rango relativo, todos los días ORB): medias [-0.0947, -0.0239, -0.1009, -0.0343, 0.1123] p 0.248 → NO
+  Predicción 2 lado contrario < 0: -0.126 → SÍ
+  Predicción 3 2.ª mitad > 0 y x2 > 0: +0.127 / -0.059 → NO
+ojo libro de pruebas             sin familia=: n_pruebas 4 contado a mano; contar TODO lo mirado (cada casilla de un mapa, mercado y parámetro)
+NO  frecuencia                   31 ops/año (mín 40)
+NO  coste en R                   0.167 R/op (máx 0.1)
+NO  bruto vs coste               bruto +0.274 R = 1.6× coste
+NO  supera placebo p95           bruto +0.274 vs p95 +0.297
+NO  implicaciones del mecanismo  dosis (MR) t 0.00, lado contrario t 1.14 (mín una ≥ 2.0)
+OK  neto ajuste > 0              +0.183 R/op, t 1.14 (por op 1.14)
+NO  coste ×2 > 0                 -0.059 R/op
+NO  años positivos               8/15 años
+ojo explicaciones rivales        pendientes: beta o deriva, timing de volatilidad, rebote bid-ask o precio rancio, horario o DST, régimen único, lookahead, stop mal recorrido
+NO  fuera de muestra             -0.089 R/op, n 125, t -0.43
+ojo t total corregido            t 0.83 (por op 0.82) vs 2.24 (4 pruebas); aviso, lo decide la EV recortada
+ojo PSR / ops mínimas            PSR 80.7%; hacen falta 1625 ops (632 meses) para fiarse
+OK  EV/cuota 2-Step recortada    +2026 € con +0.029 R/op (p pasar 26%) vs control sin edge +1609 €, DD p95 70.6 R
+NO  alfa de expansión            alfa +0.0228 R/día, t 0.80 (NW), betas {'v018': 0.008}, R² 0.00
+NO  posterior por origen         7% con t 0.83 y previa 5% (publicada); hace falta t 2.94 para 80%
+VEREDICTO: DESCARTAR
+  corr diaria con ORB US100 v018: +0.010
+
+===== H2 MCL + MGC (oro sin NFP/IPC) =====
+incondicional                n  6491 | bruto +0.136 | coste 0.162 R | neto -0.026 (t sem -0.91) | x2 -0.187 | contra -0.214
+EN JUEGO                     n   909 | bruto +0.261 | coste 0.163 R | neto +0.098 (t sem  1.11) | x2 -0.065 | contra -0.186
+  USOIL                      n   451 | bruto +0.274 | coste 0.167 R | neto +0.107 (t sem  0.83) | x2 -0.059 | contra -0.126
+  XAUUSD                     n   458 | bruto +0.248 | coste 0.159 R | neto +0.089 (t sem  0.69) | x2 -0.071 | contra -0.245
+  2012-03 → 2019-06          n   452 | bruto +0.252 | coste 0.199 R | neto +0.053 (t sem  0.44) | x2 -0.146 | contra -0.164
+  2019-07 → 2026-11          n   457 | bruto +0.269 | coste 0.127 R | neto +0.142 (t sem  1.11) | x2 +0.015 | contra -0.208
+  2023-26 (ya visto en v13)  n   251 | bruto +0.261 | coste 0.111 R | neto +0.149 (t sem  0.93) | x2 +0.038 | contra -0.178
+  neto por año: {2012: 0.47, 2013: -0.24, 2014: -0.03, 2015: 0.07, 2016: -0.01, 2017: 0.16, 2018: 0.22, 2019: 0.35, 2020: -0.32, 2021: 0.11, 2022: 0.09, 2023: 0.69, 2024: 0.14, 2025: -0.03, 2026: -0.05}
+  coste medio en $/op por contrato: stop medio 32.8 $ → coste 0.163 R
+  Predicción 1 dosis (quintiles de rango relativo, todos los días ORB): medias [-0.0718, -0.0381, -0.0959, 0.0113, 0.0666] p 0.220 → NO
+  Predicción 2 lado contrario < 0: -0.186 → SÍ
+  Predicción 3 2.ª mitad > 0 y x2 > 0: +0.142 / -0.065 → NO
+ojo libro de pruebas             sin familia=: n_pruebas 4 contado a mano; contar TODO lo mirado (cada casilla de un mapa, mercado y parámetro)
+OK  frecuencia                   62 ops/año (mín 40)
+NO  coste en R                   0.163 R/op (máx 0.1)
+NO  bruto vs coste               bruto +0.261 R = 1.6× coste
+OK  supera placebo p95           bruto +0.261 vs p95 +0.249
+OK  implicaciones del mecanismo  dosis (MR) t 0.00, lado contrario t 2.50 (mín una ≥ 2.0)
+OK  neto ajuste > 0              +0.078 R/op, t 0.74 (por op 0.73)
+NO  coste ×2 > 0                 -0.065 R/op
+OK  años positivos               9/15 años
+ojo explicaciones rivales        pendientes: beta o deriva, timing de volatilidad, rebote bid-ask o precio rancio, horario o DST, régimen único, lookahead, stop mal recorrido
+NO  fuera de muestra             +0.149 R/op, n 251, t 0.93
+ojo t total corregido            t 1.11 (por op 1.07) vs 2.24 (4 pruebas); aviso, lo decide la EV recortada
+ojo PSR / ops mínimas            PSR 87.1%; hacen falta 1921 ops (372 meses) para fiarse
+OK  EV/cuota 2-Step recortada    +2201 € con +0.044 R/op (p pasar 27%) vs control sin edge +1401 €, DD p95 92.6 R
+NO  alfa de expansión            alfa +0.0393 R/día, t 1.13 (NW), betas {'v018': 0.0009}, R² 0.00
+NO  posterior por origen         9% con t 1.11 y previa 5% (publicada); hace falta t 2.94 para 80%
+VEREDICTO: DESCARTAR
+  corr diaria con ORB US100 v018: +0.001
+H1: media neta +0.107 R, recorte 0.078 → recortada +0.029 R/op
+H2: media neta +0.098 R, recorte 0.054 → recortada +0.044 R/op
