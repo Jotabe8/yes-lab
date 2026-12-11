@@ -1,0 +1,24 @@
+Abiertas a 20:57 en días de actas:
+2019-05-22 R ahora +0.41 | distancia al stop 1.41 R | peor movimiento 20:58-21:02 0.46 R | final +0.36 HORA | riesgo 1.5
+2019-08-21 R ahora -0.37 | distancia al stop 0.63 R | peor movimiento 20:58-21:02 0.67 R | final -1.00 SL | riesgo 1.5
+2020-02-19 R ahora +1.37 | distancia al stop 2.37 R | peor movimiento 20:58-21:02 0.27 R | final +1.23 HORA | riesgo 1.5
+2020-05-20 R ahora +0.66 | distancia al stop 1.66 R | peor movimiento 20:58-21:02 0.54 R | final +1.20 HORA | riesgo 1.5
+2020-10-07 R ahora +1.61 | distancia al stop 2.61 R | peor movimiento 20:58-21:02 0.24 R | final +1.65 HORA | riesgo 1.5
+2021-05-19 R ahora +3.85 | distancia al stop 3.85 R | peor movimiento 20:58-21:02 0.36 R | final +4.79 HORA | riesgo 1.5
+2021-07-07 R ahora +1.33 | distancia al stop 1.33 R | peor movimiento 20:58-21:02 0.31 R | final +1.33 HORA | riesgo 1.5
+2022-04-06 R ahora +0.98 | distancia al stop 0.98 R | peor movimiento 20:58-21:02 0.87 R | final -0.01 BE | riesgo 1.5
+2022-05-25 R ahora +0.32 | distancia al stop 1.32 R | peor movimiento 20:58-21:02 0.16 R | final +2.26 HORA | riesgo 0.375
+2023-04-12 R ahora +2.19 | distancia al stop 2.19 R | peor movimiento 20:58-21:02 0.51 R | final +5.91 HORA | riesgo 1.5
+2024-11-27 R ahora +1.12 | distancia al stop 1.12 R | peor movimiento 20:58-21:02 0.09 R | final +1.45 HORA | riesgo 1.5
+2025-08-20 R ahora +1.88 | distancia al stop 1.88 R | peor movimiento 20:58-21:02 0.18 R | final +0.71 HORA | riesgo 1.5
+2025-10-08 R ahora +2.84 | distancia al stop 2.84 R | peor movimiento 20:58-21:02 0.10 R | final +3.89 HORA | riesgo 1.5
+2025-12-31 R ahora +0.07 | distancia al stop 1.07 R | peor movimiento 20:58-21:02 -0.00 R | final +3.00 HORA | riesgo 1.5
+Movimiento máximo (peor lado) 20:58-21:02 desde 20:57, en R (ATR aprox. por rango):
+ actas {'count': 69.0, 'mean': 0.55, 'std': 0.33, 'min': 0.12, '50%': 0.52, '90%': 0.88, '95%': 1.01, 'max': 2.23}
+ FOMC  {'count': 70.0, 'mean': 1.45, 'std': 1.02, 'min': 0.25, '50%': 1.2, '90%': 2.69, '95%': 3.35, 'max': 5.88}
+cerrar si el stop está a < 0.5 R: 0 cierres, coste +0.00 R en total = +0.00 R/año
+cerrar si el stop está a < 1 R: 2 cierres, coste -1.60 R en total = -0.20 R/año
+cerrar si el stop está a < 1.5 R: 7 cierres, coste +3.66 R en total = +0.47 R/año
+cerrar si el stop está a < 2 R: 9 cierres, coste +3.05 R en total = +0.39 R/año
+cerrar si el stop está a < 99 R: 14 cierres, coste +8.68 R en total = +1.11 R/año
+Placebo, cerrar a 20:57 cualquier día: n 442, coste +0.167 R por cierre (t 2.72)

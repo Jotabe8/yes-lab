@@ -1,0 +1,181 @@
+Ops generadas: {'US100': 1633, 'XAUUSD': 294, 'UK100': 262, 'GER40': 253, 'JP225': 249}
+
+== Validación ==
+GER40 vs esperado_python: mías 253 ref 269 comunes 248 | mismo lado 100.0% | corr R 0.989 | media R mía/ref +0.252/+0.230
+GER40 vs tester v004: mías 126 ref 134 comunes 125 | mismo lado 100.0% | corr R 0.976 | media R mía/ref +0.064/-0.019 | salida a ±2 min 95.2%
+UK100 vs esperado_python: mías 262 ref 263 comunes 258 | mismo lado 100.0% | corr R 1.000 | media R mía/ref -0.004/-0.004
+UK100 vs tester v004: mías 174 ref 174 comunes 174 | mismo lado 100.0% | corr R 1.000 | media R mía/ref +0.063/+0.063 | salida a ±2 min 100.0%
+JP225 vs esperado_python: mías 249 ref 251 comunes 247 | mismo lado 100.0% | corr R 0.985 | media R mía/ref +0.292/+0.336
+JP225 vs tester v004: mías 159 ref 159 comunes 159 | mismo lado 100.0% | corr R 1.000 | media R mía/ref +0.272/+0.273 | salida a ±2 min 100.0%
+XAUUSD vs esperado_python: mías 294 ref 300 comunes 287 | mismo lado 100.0% | corr R 1.000 | media R mía/ref +0.258/+0.258
+XAUUSD vs tester v004: mías 108 ref 109 comunes 106 | mismo lado 100.0% | corr R 0.994 | media R mía/ref +0.426/+0.416 | salida a ±2 min 88.7%
+US100 vs tester v022 (tester con trailing del reto: la R y la salida no tienen por qué coincidir): mías 980 ref 967 comunes 962 | mismo lado 99.4% | corr R 0.831 | media R mía/ref +0.220/+0.171 | salida a ±2 min 72.2%
+
+Años de muestra:
+{'GER40': 8.66, 'JP225': 8.45, 'UK100': 8.73, 'US100': 7.81, 'XAUUSD': 8.66}
+                       min                 max
+sim                                           
+GER40  2018-02-02 10:10:00 2026-10-01 10:10:00
+JP225  2018-05-07 03:10:00 2026-10-19 03:10:00
+UK100  2018-01-23 10:10:00 2026-10-15 10:10:00
+US100  2019-01-14 16:40:00 2026-11-05 16:40:00
+XAUUSD 2018-02-08 15:30:00 2026-10-07 15:30:00
+
+##### CALENDARIO OFICIAL
+sim                         US100  GER40  UK100  JP225 XAUUSD
+ops                          1633    253    262    249    277
+anios                       7.808  8.660  8.726  8.452  8.660
+ops_anio                  209.135 29.215 30.027 29.461 31.987
+R_op                        0.184  0.169 -0.094  0.186  0.132
+R_anio                     38.385  4.940 -2.831  5.491  4.217
+t                           3.464  0.944 -0.635  1.197  0.778
+afectadas                       1      0      0      0     14
+afec_pct                    0.061  0.000  0.000  0.000  5.054
+dias_calendario_pct         0.049  0.000  0.000  0.000  0.619
+entra_dentro                    0      0      0      0     14
+sale_dentro                     1      0      0      0     11
+abierta_durante_evento         13      0      0      0      0
+R_afec                     -1.000    NaN    NaN    NaN -0.201
+R_resto                     0.185  0.169 -0.094  0.186  0.150
+a_quita                       102      0      0      0     14
+a_R_de_quitadas            -0.106    NaN    NaN    NaN -0.201
+a_coste_op                 -0.008  0.000  0.000  0.000 -0.010
+a_coste_anio               -1.606  0.000  0.000  0.000 -0.325
+b_no_abre                       0      0      0      0     14
+b_cierra                       14      0      0      0      0
+b_coste_op                  0.004  0.000  0.000  0.000 -0.010
+b_coste_anio                0.925  0.000  0.000  0.000 -0.325
+b_infracciones                  0      0      0      0      0
+c_no_abre                       0      0      0      0     14
+c_coste_op                  0.000  0.000  0.000  0.000 -0.010
+c_coste_anio                0.000  0.000  0.000  0.000 -0.325
+c_infracciones                  1      0      0      0      0
+c_infr_anio                 0.128  0.000  0.000  0.000  0.000
+c_tipos                 {'SL': 1}     {}     {}     {}     {}
+riesgo_pct                  1.500  0.500  0.500  0.500  0.500
+
+##### CALENDARIO AMPLIA
+sim                                   US100  GER40  UK100  JP225     XAUUSD
+ops                                    1633    253    262    249        277
+anios                                 7.808  8.660  8.726  8.452      8.660
+ops_anio                            209.135 29.215 30.027 29.461     31.987
+R_op                                  0.184  0.169 -0.094  0.186      0.132
+R_anio                               38.385  4.940 -2.831  5.491      4.217
+t                                     3.464  0.944 -0.635  1.197      0.778
+afectadas                                22      0      0      0         89
+afec_pct                              1.347  0.000  0.000  0.000     32.130
+dias_calendario_pct                   1.080  0.000  0.000  0.000      3.938
+entra_dentro                              0      0      0      0         85
+sale_dentro                              22      0      0      0         28
+abierta_durante_evento                  298      1      2      0         34
+R_afec                               -0.976    NaN    NaN    NaN      0.027
+R_resto                               0.200  0.169 -0.094  0.186      0.182
+a_quita                                 507      7      7      8        152
+a_R_de_quitadas                       0.300  0.490 -0.985 -1.120      0.204
+a_coste_op                            0.093  0.014 -0.026 -0.036      0.112
+a_coste_anio                         19.358  0.396 -0.790 -1.060      3.585
+b_no_abre                                 0      0      0      0         85
+b_cierra                                319      1      2      0         31
+b_coste_op                            0.075  0.010 -0.020  0.000      0.068
+b_coste_anio                         15.615  0.285 -0.586  0.000      2.162
+b_infracciones                            0      0      0      0          0
+c_no_abre                                 0      0      0      0         85
+c_coste_op                            0.000  0.000  0.000  0.000      0.024
+c_coste_anio                          0.000  0.000  0.000  0.000      0.783
+c_infracciones                           22      0      0      0          4
+c_infr_anio                           2.817  0.000  0.000  0.000      0.462
+c_tipos                 {'SL': 21, 'BE': 1}     {}     {}     {}  {'SL': 4}
+riesgo_pct                            1.500  0.500  0.500  0.500      0.500
+
+Tipos de salida (gestión fondeada):
+               count   mean
+sim    tipo               
+GER40  HORA      53  4.804
+       SL       200 -1.059
+JP225  HORA      75  3.190
+       SL       174 -1.108
+UK100  HORA      55  3.630
+       SL       207 -1.084
+US100  BE       166 -0.000
+       FOMC      21  0.922
+       HORA     410  3.140
+       HORA*     24  0.275
+       SL      1012 -1.001
+XAUUSD HORA      64  4.176
+       HORA*      1  0.810
+       SL       212 -1.092
+
+Afectadas, calendario oficial, por evento:
+                     n      R   suma  entra  sale
+sim    ev                                       
+US100  ActasFOMC    1 -1.000 -1.000      0     1
+XAUUSD IPC         11 -0.291 -3.199     11    10
+       PIB_avance   3  0.128  0.383      3     1
+
+Afectadas, calendario amplia, por evento:
+                                   n      R   suma  entra  sale
+sim    ev                                                     
+US100  ActasFOMC                  1 -1.000 -1.000      0     1
+       ConfCB                     2 -1.000 -2.000      0     2
+       ConfCB+JOLTS               1 -1.000 -1.000      0     1
+       ISM_Man                    4 -1.000 -4.000      0     4
+       ISM_Serv                   6 -0.833 -5.000      0     6
+       ISM_Serv+JOLTS             1 -1.000 -1.000      0     1
+       JOLTS                      2 -1.000 -2.000      0     2
+       UMich                      4 -1.120 -4.479      0     4
+       UMich+JOLTS                1 -1.000 -1.000      0     1
+XAUUSD IPC                        8  0.011  0.087      8     7
+       IPC+Peticiones             2 -1.096 -2.191      2     2
+       IPP                        7  1.154  8.079      7     0
+       IPP+Peticiones             4  0.346  1.384      4     0
+       IPP+VentasMin              1 -1.094 -1.094      1     1
+       IPP+VentasMin+Peticiones   1 -1.125 -1.125      1     0
+       ISM_Man                    3 -1.097 -3.291      0     3
+       JOLTS                      1 -1.114 -1.114      0     1
+       PCE                        5 -1.094 -5.471      5     2
+       PIB+Peticiones             3 -1.090 -3.269      3     0
+       PIB_avance                 1  2.550  2.550      1     0
+       PIB_avance+Peticiones      1 -1.087 -1.087      1     0
+       Peticiones                42  0.124  5.222     42     7
+       Peticiones+IPC             1 -1.095 -1.095      1     1
+       Peticiones+PCE             2  4.027  8.054      2     0
+       Peticiones+PIB_avance      1 -1.080 -1.080      1     1
+       Peticiones+VentasMin       1  3.308  3.308      1     0
+       VentasMin                  2 -1.082 -2.165      2     1
+       VentasMin+IPP              1 -1.077 -1.077      1     0
+       VentasMin+Peticiones       2 -1.125 -2.250      2     2
+
+Operaciones afectadas fuera de la entrada (oficial):
+        sim                  te                  tx tipo      r         ev
+138  US100 2019-08-21 16:40:00 2019-08-21 21:00:00   SL -1.000  ActasFOMC
+
+US100 en días de actas: 50 ops, R media -0.084; abiertas a las 20:57: 14; aguantar +1.914 vs cerrar +1.294; dif +0.620 (t 1.63, suma +8.7 R)
+US100 en días FOMC: 52 ops; con cierre 20:55 R -0.128; sin cierre -0.204; coste del cierre ya puesto -0.076 R/op-día (t -0.44) = -0.51 R/año; sin él, ejecuciones en 21:00±2: 6 {'SL': 5, 'BE': 1}
+
+Oro según entre dentro o no:
+        size   mean    sum   std
+en                             
+False   263  0.150 39.339 2.839
+True     14 -0.201 -2.816 2.500
+Oro afectado, por año: {'size': {2018: 3, 2020: 2, 2022: 1, 2023: 2, 2024: 3, 2025: 1, 2026: 2}, 'sum': {2018: 0.3, 2020: -2.2, 2022: 7.8, 2023: -2.2, 2024: -3.3, 2025: -1.1, 2026: -2.1}}
+
+Desde 2022 (US100 y oro, datos recientes):
+  US100: 986 ops, R/op +0.230; afectadas 0; coste R/año: a +0.87, b +1.34, c +0.00
+  XAUUSD: 153 ops, R/op +0.306; afectadas 9; coste R/año: a -0.19, b -0.19, c -0.19
+
+Oro en el tester v004 con ticks FTMO (2023-09 a 2026-11):
+             size   mean    sum
+ev                            
+             106  0.534 56.612
+IPC            5 -1.286 -6.431
+PIB_avance     1 -1.283 -1.283
+                     te                  tx          ev  r_bruto   seg
+8   2024-01-11 15:30:00 2024-01-11 15:30:02         IPC   -1.045 2.000
+26  2024-07-11 15:30:00 2024-07-11 15:30:01         IPC   -1.037 1.000
+28  2024-07-25 15:30:00 2024-07-25 15:30:03  PIB_avance   -1.283 3.000
+64  2025-09-11 15:30:00 2025-09-11 15:30:03         IPC   -1.573 3.000
+99  2026-08-12 15:30:00 2026-08-12 15:30:05         IPC   -1.042 5.000
+103 2026-09-11 15:30:00 2026-09-11 15:30:01         IPC   -1.734 1.000
+US100 en el tester v022 (trailing): salidas en ventana oficial:                      tx Salida      R
+138 2022-11-02 21:01:00     SL -1.000
+164 2022-12-14 21:00:00     SL -1.027
