@@ -1,0 +1,4 @@
+tope  0: ops 1813, forzadas 0, hueco máx 49 días, huecos >= 30: 4
+tope 21: ops 1821, forzadas 8, hueco máx 21 días, huecos >= 30: 0
+  forzadas: 2018-11-09, 2019-01-09, 2020-03-18, 2020-04-08, 2022-05-26, 2024-08-14, 2025-04-24, 2026-07-01
+tope 25: ops 1819, forzadas 6, hueco máx 26 días, huecos >= 30: 0
