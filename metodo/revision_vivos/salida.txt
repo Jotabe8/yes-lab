@@ -1,0 +1,66 @@
+
+==================== ORB US100 ====================
+  I1: {'medias': [-0.0955, 0.2804, 0.0859, 0.2791, 0.3001], 'J': -0.1944251364736313, 'p': 0.677, 'monotono': False}
+  I2: {'medias': [0.21, 0.2005, 0.2669, 0.1753, -0.0028], 'J': -0.1781486064038627, 'p': 0.573, 'monotono': False}
+ojo libro de pruebas             sin familia=: n_pruebas 50 contado a mano; contar TODO lo mirado (cada casilla de un mapa, mercado y parámetro)
+OK  frecuencia                   202 ops/año (mín 40)
+OK  coste en R                   0.038 R/op (máx 0.1)
+OK  bruto vs coste               bruto +0.208 R = 5.4× coste
+NO  implicaciones del mecanismo  I1 rrango MR t 0.00, I2 rvol MR t 0.00 (mín una ≥ 2.0)
+OK  neto ajuste > 0              +0.133 R/op, t 2.64 (por op 2.52)
+OK  coste ×2 > 0                 +0.132 R/op
+OK  años positivos               13/15 años
+ojo explicaciones rivales        pendientes: timing de volatilidad, rebote bid-ask o precio rancio, horario o DST, lookahead, stop mal recorrido
+OK  fuera de muestra             +0.263 R/op, n 814, t 2.97
+OK  t total corregido            t 3.86 (por op 3.71) vs 3.09 (50 pruebas); aviso, lo decide la EV recortada
+OK  antes / después de publicar  antes +0.127 R (n 2139), después +0.295 R (n 733, t 3.05), ratio 2.32 vs 0.42 esperado
+OK  PSR / ops mínimas            PSR 100.0%; hacen falta 478 ops (28 meses) para fiarse
+OK  EV/cuota 2-Step recortada    +4255 € con +0.104 R/op (p pasar 36%) vs control sin edge +1528 €, DD p95 88.4 R
+OK  alfa de expansión            alfa +0.0700 R/día, t 3.71 (NW), betas {'NDX': -0.0119, 'ORB en juego': -0.019, 'Reversión DZ': 0.0067}, R² 0.00
+OK  posterior por origen         99% con t 3.86 y previa 5% (publicada); hace falta t 2.94 para 80%
+VEREDICTO: DESCARTAR
+  t semana 3.86, posterior 99%; sin el mejor año +0.144 R t 3.17
+
+==================== ORB en juego ====================
+  I1: {'medias': [0.0243, 0.019, 0.0188, 0.12, 0.1542], 'J': -0.005314357363042407, 'p': 0.019, 'monotono': False}
+  I2: en juego +0.218 (n 1706) vs rrango<1 +0.018 (n 6986), dif +0.200 t 2.77
+ojo libro de pruebas             sin familia=: n_pruebas 10 contado a mano; contar TODO lo mirado (cada casilla de un mapa, mercado y parámetro)
+OK  frecuencia                   116 ops/año (mín 40)
+OK  coste en R                   0.057 R/op (máx 0.1)
+OK  bruto vs coste               bruto +0.275 R = 4.8× coste
+OK  implicaciones del mecanismo  I1 rrango MR t 0.00, I2 en juego − tranquilos t 2.77 (mín una ≥ 2.0)
+OK  neto ajuste > 0              +0.207 R/op, t 2.42 (por op 2.60)
+OK  coste ×2 > 0                 +0.161 R/op
+OK  años positivos               12/15 años
+ojo explicaciones rivales        pendientes: timing de volatilidad, rebote bid-ask o precio rancio, horario o DST, lookahead, stop mal recorrido
+OK  fuera de muestra             +0.247 R/op, n 475, t 1.90
+OK  t total corregido            t 3.05 (por op 3.24) vs 2.58 (10 pruebas); aviso, lo decide la EV recortada
+OK  antes / después de publicar  antes +0.209 R (n 1364), después +0.255 R (n 342, t 1.73), ratio 1.22 vs 0.42 esperado
+OK  PSR / ops mínimas            PSR 100.0%; hacen falta 393 ops (41 meses) para fiarse
+OK  EV/cuota 2-Step recortada    +5134 € con +0.152 R/op (p pasar 35%) vs control sin edge +1199 €, DD p95 79.5 R
+OK  alfa de expansión            alfa +0.0549 R/día, t 3.19 (NW), betas {'NDX': -0.019, 'ORB US100': -0.0165, 'Reversión DZ': -0.003}, R² 0.00
+OK  posterior por origen         85% con t 3.05 y previa 5% (publicada); hace falta t 2.94 para 80%
+VEREDICTO: sigue al siguiente paso
+  t semana 3.05, posterior 85%; sin el mejor año +0.185 R t 2.72
+
+==================== Reversión DZ ====================
+  I1: {'medias': [0.3509, 0.27, 0.1219, -0.0129, -0.0059], 'J': -0.006980332368177757, 'p': 0.02, 'monotono': False}
+  I2: {'medias': [0.0992, 0.3512, 0.262, 0.2976, 0.3482], 'J': -0.08922315576717343, 'p': 0.204, 'monotono': False}
+ojo libro de pruebas             sin familia=: n_pruebas 10 contado a mano; contar TODO lo mirado (cada casilla de un mapa, mercado y parámetro)
+OK  frecuencia                   88 ops/año (mín 40)
+OK  coste en R                   0.022 R/op (máx 0.1)
+OK  bruto vs coste               bruto +0.293 R = 13.6× coste
+NO  implicaciones del mecanismo  I1 IBS MR (decreciente) t 0.00, I2 VIX MR t 0.00 (mín una ≥ 2.0)
+OK  neto ajuste > 0              +0.263 R/op, t 5.31 (por op 8.17)
+OK  coste ×2 > 0                 +0.250 R/op
+OK  años positivos               22/24 años
+ojo explicaciones rivales        pendientes: timing de volatilidad, rebote bid-ask o precio rancio, horario o DST, lookahead, stop mal recorrido
+OK  fuera de muestra             +0.320 R/op, n 323, t 3.51
+OK  t total corregido            t 6.15 (por op 9.30) vs 2.58 (10 pruebas); aviso, lo decide la EV recortada
+OK  antes / después de publicar  antes +0.255 R (n 589), después +0.278 R (n 1499, t 7.98), ratio 1.09 vs 0.42 esperado
+OK  PSR / ops mínimas            PSR 100.0%; hacen falta 210 ops (29 meses) para fiarse
+OK  EV/cuota 2-Step recortada    +5430 € con +0.231 R/op (p pasar 48%) vs control sin edge +457 €, DD p95 28.8 R
+OK  alfa de expansión            alfa +0.0818 R/día, t 6.05 (NW), betas {'NDX': -0.0358, 'ORB US100': 0.0032, 'ORB en juego': -0.0017}, R² 0.00
+OK  posterior por origen         100% con t 6.15 y previa 5% (publicada); hace falta t 2.94 para 80%
+VEREDICTO: DESCARTAR
+  t semana 6.15, posterior 100%; sin el mejor año +0.261 R t 5.69
