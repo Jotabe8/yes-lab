@@ -45,5 +45,22 @@ Tests: 9 en `tests/test_sim_ftmo.py`, todos pasan.
   0,01-0,06 R. No emparejan las ganadoras: el EA real sale antes (p. ej. +2,4 R a las 18:30 de servidor) y la
   simulación de Python sale siempre a las 15:55. La v018/v019 real lleva una lógica de salida (break-even) que el núcleo
   `rapido.py` no tiene. Veredicto P5: NO coinciden. No es un fallo del comparador: la simulación en M1 no es la del EA
-  en real. Para P5 con el ORB hay que añadir esa salida a la simulación (no lo he hecho: sin permiso para tocar el
-  modelo del EA).
+  en real. (Corregido en la ampliación 2, abajo.)
+
+# Ampliación 2: salida del EA real, FOMC, filtro de volatilidad y noticias de las 10:00 (12-12-2026)
+Con el "hazlo" de Jorge. `dias_orb_us100(salida="ea", fomc=..., filtro_vol=True)` replica la v019: trailing (+3 R,
+stop a 1 R del máximo, paso 0,1 R), cierre a las 13:59 NY los días FOMC (calendario `eventos.csv`, 110 FOMC) y filtro de
+volatilidad p90 (aproximación: ATR de sesión en % del precio, 252 días; el EA usa la barra diaria del bróker; sin tope de 21 días).
+
+- **P5 con las operaciones reales, antes y ahora.** Antes: 8 pares de 15, correlación −0,68. Ahora: 10 pares de 13 en
+  Python y 15 reales, **correlación 0,997**, las horas de salida coinciden al minuto. Sigue marcando NO coinciden
+  (77 % de pares, mínimo 90 %; 70 % con |ΔR| ≤ 0,1, mínimo 90 %). Quedan dos causas que no puedo cerrar sin ticks:
+  (1) las ganadoras salen con +2,4 R reales frente a +3,2 R simulados el mismo minuto: el trailing del EA va tick a tick y
+  el simulador por velas de un minuto; (2) 5 días donde el EA operó y el filtro aproximado de Python los saltó (o
+  al revés). Con 15 operaciones reales es poca muestra para afinar más.
+- **Modelo del EA (2019-2026):** 1.604 ops, R neta +0,107 (más cerca del +0,07 esperado en real que el +0,146 del modelo
+  simple). P(pasar) 49 % a riesgo 1 % y 32 % a riesgo 2 %; retirado/cuota 13,7 y 8,7 (100 K, cuota 540 €).
+- **Noticias en fondeada.** Con NFP/IPC/FOMC reales afectan a 11 de 1.604 ops. Para las de las 10:00, que no tengo
+  en calendario, la **cota superior** (suponiendo noticia a las 10:00 todos los días): 97 ops (6 %) salen a ±2 min de las
+  10:00 y el EV baja de +6.858 € a +5.753 € (riesgo 1 %) y de +4.138 € a +3.601 € (riesgo 2 %). Como las noticias de
+  las 10:00 no caen todos los días, el efecto real es una fracción de eso. No invento fechas que no tengo.

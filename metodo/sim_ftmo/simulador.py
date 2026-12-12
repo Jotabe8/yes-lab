@@ -17,9 +17,51 @@ import pandas as pd
 from metodo import rapido as rp
 
 
-def dias_orb_us100(fechas, x, atr, dist_atr: float = 0.15) -> pd.DataFrame:
-    """r, mae y coste (en R) de cada día operado del ORB US100. r coincide con rapido.orb_r_python."""
-    filas = []
+K_FOMC = 419          # 13:59 NY, minuto desde las 07:00: el EA cierra antes del FOMC (InpFomcClose)
+TRAIL_ACT, TRAIL_DIST, TRAIL_STEP = 3.0, 1.0, 0.1   # InpTrailActR / DistR / StepR de la v019
+
+
+def _recorre(d, lado, ent, dist, fin, ea):
+    """Recorre las velas desde la entrada. ea=False: stop fijo, salida en `fin` (réplica de rapido._un_dia).
+    ea=True: trailing del EA real (se activa a +3 R, stop a 1 R del máximo, solo si mejora 0,1 R). Dentro de una vela
+    se mira primero el stop vigente y luego se actualiza el máximo (orden prudente). Devuelve r, mae, k_salida."""
+    stop = ent - lado * dist
+    mae, mfe = 0.0, 0.0
+    for k in range(rp.K_RANGO_FIN, fin):
+        if not np.isfinite(d[k, 1]):
+            continue
+        peor = d[k, 2] if lado > 0 else d[k, 1]
+        mejor = d[k, 1] if lado > 0 else d[k, 2]
+        mae = min(mae, lado * (peor - ent) / dist)
+        if (lado > 0 and d[k, 2] <= stop) or (lado < 0 and d[k, 1] >= stop):
+            if lado > 0:
+                px = stop if k == rp.K_RANGO_FIN else min(stop, d[k, 0])
+            else:
+                px = stop if k == rp.K_RANGO_FIN else max(stop, d[k, 0])
+            r = lado * (px - ent) / dist
+            return r, min(mae, r), k
+        if ea:
+            mfe = max(mfe, lado * (mejor - ent) / dist)
+            if mfe >= TRAIL_ACT:
+                nuevo = ent + lado * (mfe - TRAIL_DIST) * dist
+                if lado * (nuevo - stop) > TRAIL_STEP * dist:
+                    stop = nuevo
+    px = d[fin, 0]
+    if not np.isfinite(px):
+        return np.nan, mae, fin
+    return lado * (px - ent) / dist, mae, fin
+
+
+def dias_orb_us100(fechas, x, atr, dist_atr: float = 0.15, salida: str = "simple", fomc=None,
+                   filtro_vol: bool = False) -> pd.DataFrame:
+    """r, mae y coste (en R) de cada día operado del ORB US100.
+    salida="simple": stop fijo y cierre 15:55 (coincide con rapido.orb_r_python).
+    salida="ea": lo que hace la v019 real: trailing (+3 R / 1 R / 0,1 R) y cierre a las 13:59 NY los días FOMC (`fomc`:
+    fechas aaaa-mm-dd). filtro_vol: no opera si el ATR de sesión en % del precio supera su p90 de los últimos 252 días
+    con operación posible (aproximación del filtro del EA, que usa la barra diaria del bróker; sin el tope de 21 días)."""
+    ea = salida == "ea"
+    fomc = set([] if fomc is None else fomc)
+    pct_hist, filas = [], []
     for i in range(len(x)):
         d, a = x[i], atr[i]
         if not np.isfinite(a) or a <= 0:
@@ -32,30 +74,20 @@ def dias_orb_us100(fechas, x, atr, dist_atr: float = 0.15) -> pd.DataFrame:
         ent = d[rp.K_RANGO_FIN, 0]
         if h - l <= 0 or not np.isfinite(o) or not np.isfinite(c) or not np.isfinite(ent):
             continue
+        if filtro_vol:
+            pct = a / ent
+            hist = pct_hist[-252:]
+            pct_hist.append(pct)
+            if len(hist) >= 60 and pct > np.percentile(hist, 90):
+                continue
         if abs(c - o) < 0.10 * (h - l):
             continue
         lado = 1.0 if c > o else -1.0
         dist = dist_atr * a
-        stop = ent - lado * dist
-        mae, r, salio, k_sal = 0.0, np.nan, False, rp.K_SALIDA
-        for k in range(rp.K_RANGO_FIN, rp.K_SALIDA):
-            if not np.isfinite(d[k, 1]):
-                continue
-            peor = d[k, 2] if lado > 0 else d[k, 1]
-            mae = min(mae, lado * (peor - ent) / dist)
-            if (lado > 0 and d[k, 2] <= stop) or (lado < 0 and d[k, 1] >= stop):
-                if lado > 0:
-                    px = stop if k == rp.K_RANGO_FIN else min(stop, d[k, 0])
-                else:
-                    px = stop if k == rp.K_RANGO_FIN else max(stop, d[k, 0])
-                r, salio, k_sal = lado * (px - ent) / dist, True, k
-                mae = min(mae, r)
-                break
-        if not salio:
-            px = d[rp.K_SALIDA, 0]
-            if not np.isfinite(px):
-                continue
-            r = lado * (px - ent) / dist
+        fin = K_FOMC if (ea and str(fechas[i]) in fomc) else rp.K_SALIDA
+        r, mae, k_sal = _recorre(d, lado, ent, dist, fin, ea)
+        if not np.isfinite(r):
+            continue
         spr = d[rp.K_RANGO_FIN, 4]
         filas.append((fechas[i], r, mae, (spr if np.isfinite(spr) else 0.0) / dist, lado, rp.K_RANGO_FIN, k_sal))
     return pd.DataFrame(filas, columns=["fecha", "r", "mae", "coste", "lado", "k_ent", "k_sal"])

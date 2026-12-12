@@ -17,9 +17,16 @@ from metodo.comparar_ops import cargar_mt5, comparar
 from metodo.sim_ftmo.simulador import dias_orb_us100
 
 
-def ops_python(ruta_m1: str = "metodo/v9/datos/US100_2019_m1.npz", desde: str | None = None) -> pd.DataFrame:
+EVENTOS = "metodo/sim_ftmo/eventos.csv"
+
+
+def ops_python(ruta_m1: str = "metodo/v9/datos/US100_2019_m1.npz", desde: str | None = None,
+               salida: str = "ea", filtro_vol: bool = True) -> pd.DataFrame:
+    """Por defecto replica la v019 real: trailing, cierre FOMC y filtro de volatilidad p90 (aproximado)."""
     fechas, x = rp.cargar(ruta_m1)
-    d = dias_orb_us100(fechas, x, rp.atr_sesion(x))
+    ev = pd.read_csv(EVENTOS)
+    d = dias_orb_us100(fechas, x, rp.atr_sesion(x), salida=salida, fomc=ev[ev.evento == "FOMC"].fecha,
+                       filtro_vol=filtro_vol)
     base = pd.to_datetime(d["fecha"]) + pd.Timedelta(hours=7)
     out = pd.DataFrame({"hora": base + pd.to_timedelta(d["k_sal"], unit="min"), "lado": d["lado"].astype(int),
                         "r": d["r"]})

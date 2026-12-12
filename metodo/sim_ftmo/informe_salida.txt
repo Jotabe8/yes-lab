@@ -6,3 +6,12 @@ Noticias (solo NFP/IPC 8:30 del archivo eventos.csv, ±2 min): 4 de 1829 operaci
 riesgo 1%: EV sin regla de noticias +6927 € | con regla en fondeada +6927 €
 riesgo 2%: EV sin regla de noticias +3406 € | con regla en fondeada +3406 €
 hueco máximo sin operar: 5 días
+
+--- Modelo del EA real: trailing 3R/1R/0,1R + cierre FOMC 13:59 + filtro vol p90 (aprox.) ---
+1604 ops, R bruta +0.151, neta +0.107, MAE medio -0.94
+riesgo 1%: {'p_pasar': 0.493, 'ev_cuota': 6858.068, 'retirado_por_cuota': 13.7}
+riesgo 2%: {'p_pasar': 0.324, 'ev_cuota': 4137.991, 'retirado_por_cuota': 8.663}
+Noticias NFP/IPC/FOMC ±2 min: 11 de 1604 ops afectadas
+Cota 10:00: ops que salen a ±2 min de las 10:00 (si hubiera noticia ese día): 97 de 1604 (6.0%)
+riesgo 1%: EV +6858 € | con noticias y cota 10:00 en fondeada +5753 €
+riesgo 2%: EV +4138 € | con noticias y cota 10:00 en fondeada +3601 €

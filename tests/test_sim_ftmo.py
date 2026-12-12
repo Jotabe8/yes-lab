@@ -88,5 +88,34 @@ def test_ejecutor_descarta_sin_preregistro_valido(tmp_path):
 
 def test_p5_genera_ops_python_con_hora_de_salida():
     from metodo.sim_ftmo import p5
-    o = p5.ops_python(desde="2026-11-01")
+    o = p5.ops_python(desde="2025-01-01")
     assert {"hora", "lado", "r"} <= set(o.columns) and (o["lado"].abs() == 1).all() and len(o) > 5
+
+
+def _dia(precios):
+    """Matriz de un día: cada minuto con open=high=low=close = precio, desde el minuto de entrada (160)."""
+    d = np.full((600, 5), np.nan)
+    for k, p in precios.items():
+        d[k, :4] = p
+    return d
+
+
+def test_trailing_del_ea_sale_a_1R_del_maximo_y_el_simple_no():
+    ent, dist = 100.0, 1.0
+    ruta = {160: 100.0}
+    for i, p in enumerate([101, 102, 103, 104, 105, 106], start=161):   # sube hasta +6 R
+        ruta[i] = p
+    for i, p in enumerate([105.5, 104.9], start=167):                      # cae: stop del trailing en 105 (máx 106 − 1 R)
+        ruta[i] = p
+    ruta[535] = 100.0
+    d = _dia(ruta)
+    r_ea, mae_ea, k_ea = sm._recorre(d, 1.0, ent, dist, 535, True)
+    assert abs(r_ea - 4.9) < 1e-9 and k_ea == 168 and mae_ea == 0.0
+    r_simple, _, k_s = sm._recorre(d, 1.0, ent, dist, 535, False)
+    assert k_s == 535 and abs(r_simple) < 1e-9
+
+
+def test_cierre_fomc_sale_a_las_1359():
+    d = _dia({160: 100.0, 300: 101.0, sm.K_FOMC: 101.5, 535: 99.0})
+    r, _, k = sm._recorre(d, 1.0, 100.0, 5.0, sm.K_FOMC, True)
+    assert k == sm.K_FOMC and abs(r - 0.3) < 1e-9
