@@ -19,6 +19,7 @@ from metodo.comparar_ops import (MAX_DIF_ABS, MAX_DIF_MEDIA, MAX_DR, MIN_CERCANA
 from metodo.sim_ftmo.simulador import dias_orb_us100
 
 
+REL_DR = 0.20   # misma tolerancia relativa que la R media (comparar_ops.MAX_DIF_MEDIA)
 EVENTOS = "metodo/sim_ftmo/eventos.csv"
 
 
@@ -54,18 +55,19 @@ def p5_por_dia(ruta_mt5: str, desde: str | None = None, desfase: str = "7h") -> 
     mismo = m["lado_py"] == m["lado_mt5"]
     m = m[mismo]
     dr = (m["r_py"] - m["r_mt5"]).abs()
+    tol = np.maximum(MAX_DR, REL_DR * m["r_mt5"].abs())   # relativa: 0,1 R o el 20 % de la R del tester (12-12-2026)
     media_py, media_mt = m["r_py"].mean(), m["r_mt5"].mean()
     res = {"n_python": len(py), "n_mt5": len(mt5), "pares": len(m),
            "emparejadas_py": len(m) / len(py), "emparejadas_mt5": len(m) / len(mt5),
            "media_py": media_py, "media_mt5": media_mt, "dif_abs": abs(media_py - media_mt),
            "dif_rel": abs(media_py - media_mt) / abs(media_py) if media_py else np.inf,
-           "corr_r": m["r_py"].corr(m["r_mt5"]), "cercanas": float((dr <= MAX_DR).mean()),
+           "corr_r": m["r_py"].corr(m["r_mt5"]), "cercanas": float((dr <= tol).mean()), "cercanas_abs": float((dr <= MAX_DR).mean()),
            "dr_stops": float(dr[m["r_mt5"] < -0.9].mean()), "solo_python": len(py) - len(m), "solo_mt5": len(mt5) - len(m)}
     res["criterios"] = {
         "pares ≥ 90 %": min(res["emparejadas_py"], res["emparejadas_mt5"]) >= MIN_EMPAREJADAS,
         "R media ±20 % (o ±0,02)": res["dif_rel"] <= MAX_DIF_MEDIA or res["dif_abs"] <= MAX_DIF_ABS,
         "corr R ≥ 0,9": res["corr_r"] >= MIN_CORR,
-        "≥ 90 % con |ΔR| ≤ 0,1": res["cercanas"] >= MIN_CERCANAS}
+        "≥ 90 % con |ΔR| ≤ máx(0,1; 20 % de R)": res["cercanas"] >= MIN_CERCANAS}
     res["pasa"] = all(res["criterios"].values())
     return res
 

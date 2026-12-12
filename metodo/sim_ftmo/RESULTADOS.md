@@ -85,3 +85,10 @@ trailing real mira ticks y la simulación velas de un minuto, y los datos de pre
 Dukascopy, el tester ticks FTMO). Los 66 días que solo operan en Python y los 38 que solo operan en el tester vienen del
 filtro de volatilidad aproximado. Veredicto estricto: no pasa por un criterio de cuatro; en la media y la dirección
 la simulación es fiel. Convendría decidir si el umbral de 0,1 R es razonable para ganadoras de 3-6 R (aquí no se ha cambiado).
+
+## Ampliación 4: tolerancia relativa en P5 por día (decidida por Jorge el 12-12-2026)
+Regla fijada antes de medir: |ΔR| ≤ máx(0,1 R; 20 % de la R del tester). Una sola pasada, sin ajustar nada después.
+Con el tester v019 (US100_FTMO): **81 %** de los pares dentro de tolerancia (mínimo 90 %; con la tolerancia absoluta, 66 %).
+P5 por día sigue sin pasar por ese criterio; los otros tres pasan. El error es de ruido, no de sesgo: en las 244 ganadoras de
+más de 1,5 R la diferencia media Python − tester es −0,01 R (mediana +0,33), y en conjunto +0,02 R. No se toca el umbral
+otra vez: subirlo hasta que pase sería ajustarlo al resultado.
