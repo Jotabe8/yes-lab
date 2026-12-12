@@ -1,0 +1,3 @@
+ORB US100 2019-2026: 1829 ops, R bruta +0.188, coste 0.041 R, neta +0.146, MAE medio -0.98 R
+riesgo 1%: ftmo_2step p_pasar 42.7% ev +7057 € | nuevo (solo cierre) 48.6% ev +7756 € | nuevo (intradía) 46.8% ev +6927 € retirado/cuota 13.83
+riesgo 2%: ftmo_2step p_pasar 29.0% ev +3960 € | nuevo (solo cierre) 30.8% ev +4701 € | nuevo (intradía) 27.7% ev +3406 € retirado/cuota 7.31
