@@ -25,5 +25,5 @@ corta cada día. Todavía no está medido el efecto en estrategias con stops anc
 ## Límites conocidos
 - Coste = horquilla de la entrada ÷ distancia del stop; sin comisión (el US100 de FTMO no la cobra) y sin horquilla de salida.
 - La serie es la del ORB en bruto con datos Dukascopy, más optimista (+0,146 R neta) que lo esperado en real (+0,07 R).
-- El remuestreo por semanas y el de días dan resultados distintos; falta decidir cuál es el correcto (ver abajo).
+- El remuestreo por semanas y el de días dan resultados distintos; falta decidir cuál es el correcto.
 - No incluye noticias en fondeada, 30 días de activación ni símbolos distintos del US100.
