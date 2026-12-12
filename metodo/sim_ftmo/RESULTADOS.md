@@ -64,3 +64,24 @@ volatilidad p90 (aproximación: ATR de sesión en % del precio, 252 días; el EA
   en calendario, la **cota superior** (suponiendo noticia a las 10:00 todos los días): 97 ops (6 %) salen a ±2 min de las
   10:00 y el EV baja de +6.858 € a +5.753 € (riesgo 1 %) y de +4.138 € a +3.601 € (riesgo 2 %). Como las noticias de
   las 10:00 no caen todos los días, el efecto real es una fracción de eso. No invento fechas que no tengo.
+
+# Ampliación 3: P5 contra el Strategy Tester real (12-12-2026)
+Sin tocar el PC más que leyendo: el CSV del tester v019 con tope de 21 días sobre US100_FTMO (ticks reales de FTMO),
+2022-2026.11, ya estaba en el repo (`metodo/pruebas/orb_v019/datos/v019_test_tope21.csv`, 965 ops).
+La comparación por hora de salida (`comparar_ops`) empareja solo el 67 %, porque con el trailing la salida real y la
+simulada difieren varios minutos. Para sistemas de una operación al día se añadió `p5.p5_por_dia` (empareja por día, mismos
+umbrales de METODO P5).
+
+| Criterio P5 | Resultado | |
+|---|---|---|
+| Pares ≥ 90 % de cada lado | 93 % de Python, 96 % del tester | pasa |
+| R media ±20 % | +0,202 (Python) frente a +0,183 (tester): 10 % | pasa |
+| Correlación de R ≥ 0,9 | 0,926 | pasa |
+| ≥ 90 % de pares con \|ΔR\| ≤ 0,1 | 66 % | **falla** |
+
+Lectura: el lado coincide el 99 % de los días y los stops coinciden a 0,03 R de media. El fallo es solo de las ganadoras: el
+tester cobra de media algo menos que Python en las que activan el trailing (p. ej. +4,89 frente a +6,31 R), porque el
+trailing real mira ticks y la simulación velas de un minuto, y los datos de precio no son los mismos (Python usa M1
+Dukascopy, el tester ticks FTMO). Los 66 días que solo operan en Python y los 38 que solo operan en el tester vienen del
+filtro de volatilidad aproximado. Veredicto estricto: no pasa por un criterio de cuatro; en la media y la dirección
+la simulación es fiel. Convendría decidir si el umbral de 0,1 R es razonable para ganadoras de 3-6 R (aquí no se ha cambiado).

@@ -119,3 +119,16 @@ def test_cierre_fomc_sale_a_las_1359():
     d = _dia({160: 100.0, 300: 101.0, sm.K_FOMC: 101.5, 535: 99.0})
     r, _, k = sm._recorre(d, 1.0, 100.0, 5.0, sm.K_FOMC, True)
     assert k == sm.K_FOMC and abs(r - 0.3) < 1e-9
+
+
+def test_p5_por_dia_pasa_con_el_propio_python_y_falla_si_cambia_el_lado(tmp_path):
+    from metodo.sim_ftmo import p5
+    o = p5.ops_python(desde="2025-01-01")
+    h = o["hora"] + pd.Timedelta("7h")
+    csv = pd.DataFrame({"Fecha": h.dt.strftime("%Y-%m-%d"), "Hora": h.dt.strftime("%H:%M"),
+                        "Lado": o["lado"].map({1: "LONG", -1: "SHORT"}), "R": o["r"]})
+    f = tmp_path / "ok.csv"; csv.to_csv(f, sep=";", index=False)
+    assert p5.p5_por_dia(str(f))["pasa"]
+    csv["Lado"] = csv["Lado"].map({"LONG": "SHORT", "SHORT": "LONG"})
+    g = tmp_path / "mal.csv"; csv.to_csv(g, sep=";", index=False)
+    assert not p5.p5_por_dia(str(g))["pasa"]
