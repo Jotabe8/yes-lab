@@ -27,3 +27,23 @@ corta cada día. Todavía no está medido el efecto en estrategias con stops anc
 - La serie es la del ORB en bruto con datos Dukascopy, más optimista (+0,146 R neta) que lo esperado en real (+0,07 R).
 - El remuestreo por semanas y el de días dan resultados distintos; falta decidir cuál es el correcto.
 - No incluye noticias en fondeada, 30 días de activación ni símbolos distintos del US100.
+
+# Ampliación: C, D, E, F y reglas de firma (12-12-2026)
+Tests: 9 en `tests/test_sim_ftmo.py`, todos pasan.
+
+- **Noticias en fondeada.** Con el archivo `eventos.csv` (solo NFP/IPC de las 8:30) afecta a 4 de 1.829 operaciones del ORB
+  y no cambia el EV. Limitación: no hay calendario de las 10:00 ni de las 14:00 (FOMC, ISM), que sí caen dentro de la
+  ventana del ORB; sin él la cifra infraestima el efecto. Hace falta ese calendario antes de fiarse.
+- **Activación 30 días.** El ORB US100 no tiene huecos de más de 5 días naturales: no aplica. La regla importa para
+  estrategias de pocas operaciones al año.
+- **D, ejecutor, con el ORB US100 (EJEMPLO_PREREGISTRO_ORB.md).** Preregistro OK, walk-forward OK (+0,18 R/op, t 2,51,
+  100 % de años positivos), simulador OK (EV +6.697 € frente a +1.830 € del control), actividad OK. **Veredicto
+  DESCARTAR** por una sola puerta: posterior 75 % con t 2,84 (hace falta 2,94 para 80 %), en 2019-2026 sin
+  `t_historia`. Es coherente con cómo se aprobó el ORB (con historia larga); no es una regresión, pero muestra que el
+  ejecutor es estricto y que hay que pasarle `t_historia` y `implicaciones` cuando existan.
+- **E, P5 automático, con las 15 operaciones reales del US100 (ops_live.csv).** Los 8 stops emparejan al minuto y a
+  0,01-0,06 R. No emparejan las ganadoras: el EA real sale antes (p. ej. +2,4 R a las 18:30 de servidor) y la
+  simulación de Python sale siempre a las 15:55. La v018/v019 real lleva una lógica de salida (break-even) que el núcleo
+  `rapido.py` no tiene. Veredicto P5: NO coinciden. No es un fallo del comparador: la simulación en M1 no es la del EA
+  en real. Para P5 con el ORB hay que añadir esa salida a la simulación (no lo he hecho: sin permiso para tocar el
+  modelo del EA).

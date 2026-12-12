@@ -37,7 +37,7 @@ def dias_orb_us100(fechas, x, atr, dist_atr: float = 0.15) -> pd.DataFrame:
         lado = 1.0 if c > o else -1.0
         dist = dist_atr * a
         stop = ent - lado * dist
-        mae, r, salio = 0.0, np.nan, False
+        mae, r, salio, k_sal = 0.0, np.nan, False, rp.K_SALIDA
         for k in range(rp.K_RANGO_FIN, rp.K_SALIDA):
             if not np.isfinite(d[k, 1]):
                 continue
@@ -48,7 +48,7 @@ def dias_orb_us100(fechas, x, atr, dist_atr: float = 0.15) -> pd.DataFrame:
                     px = stop if k == rp.K_RANGO_FIN else min(stop, d[k, 0])
                 else:
                     px = stop if k == rp.K_RANGO_FIN else max(stop, d[k, 0])
-                r, salio = lado * (px - ent) / dist, True
+                r, salio, k_sal = lado * (px - ent) / dist, True, k
                 mae = min(mae, r)
                 break
         if not salio:
@@ -57,8 +57,8 @@ def dias_orb_us100(fechas, x, atr, dist_atr: float = 0.15) -> pd.DataFrame:
                 continue
             r = lado * (px - ent) / dist
         spr = d[rp.K_RANGO_FIN, 4]
-        filas.append((fechas[i], r, mae, (spr if np.isfinite(spr) else 0.0) / dist))
-    return pd.DataFrame(filas, columns=["fecha", "r", "mae", "coste"])
+        filas.append((fechas[i], r, mae, (spr if np.isfinite(spr) else 0.0) / dist, lado, rp.K_RANGO_FIN, k_sal))
+    return pd.DataFrame(filas, columns=["fecha", "r", "mae", "coste", "lado", "k_ent", "k_sal"])
 
 
 def _semanas(dias: pd.DataFrame) -> list[np.ndarray]:
@@ -83,11 +83,38 @@ def _fase(rng, semanas, riesgo, objetivo, min_dias=4, max_dias=750):
     return False, ops
 
 
+def aplicar_noticias(dias: pd.DataFrame, eventos: pd.DataFrame, ventana_min: int = 2) -> pd.DataFrame:
+    """Fondeada Standard (T&C FTMO, ticket del 08-12): el beneficio de una operación abierta o cerrada a ±2 min de una
+    noticia de alto impacto no cuenta. Se modela de forma prudente: esa operación pierde su ganancia (r > 0 pasa a 0)
+    y conserva su pérdida. eventos: columnas fecha (aaaa-mm-dd) y hora ('HH:MM', hora de Nueva York)."""
+    ev = eventos.copy()
+    ev["fecha"] = pd.to_datetime(ev["fecha"]).dt.strftime("%Y-%m-%d")
+    h = ev["hora"].str.split(":", expand=True).astype(int)
+    ev["k"] = (h[0] - 7) * 60 + h[1]            # minuto desde las 07:00 NY, como las matrices M1
+    por_dia = ev.groupby("fecha")["k"].apply(list).to_dict()
+    d = dias.copy()
+    fechas = pd.to_datetime(d["fecha"]).dt.strftime("%Y-%m-%d")
+    cerca = [any(abs(k - e) <= ventana_min for e in por_dia.get(f, []) for k in (ke, ks))
+             for f, ke, ks in zip(fechas, d["k_ent"], d["k_sal"])]
+    d["noticia"] = cerca
+    d.loc[d["noticia"] & (d["r"] > 0), "r"] = 0.0
+    return d
+
+
+def max_dias_sin_operar(dias: pd.DataFrame) -> int:
+    """Hueco más largo (días naturales) entre dos operaciones de la historia. FTMO cierra la cuenta a los 30 días sin
+    operar (cl. 13.2.3) y cada fase debe activarse en 30 días (cl. 5.8.4): si es > 30 la serie no es operable tal cual."""
+    f = pd.to_datetime(dias["fecha"]).sort_values()
+    return int(f.diff().dt.days.max()) if len(f) > 1 else 0
+
+
 def cuenta_2step(dias: pd.DataFrame, riesgo: float = 0.01, cuota: float = 540.0, capital: float = 100_000,
-                 meses_fondeada: int = 12, reparto: float = 0.8, n: int = 2000, semilla: int = 0) -> dict:
+                 meses_fondeada: int = 12, reparto: float = 0.8, n: int = 2000, semilla: int = 0,
+                 dias_fondeada: pd.DataFrame | None = None) -> dict:
     """p_pasar, ev_cuota (€ por cuota) y retiro por € de cuota. Fondeada: 21 días de calendario ≈ 4 semanas/mes."""
     rng = np.random.default_rng(semilla)
     semanas = _semanas(dias)
+    sem_f = _semanas(dias_fondeada) if dias_fondeada is not None else semanas
     pasa, cobros = 0, np.zeros(n)
     for i in range(n):
         if not all(_fase(rng, semanas, riesgo, obj)[0] for obj in (0.10, 0.05)):
@@ -97,7 +124,7 @@ def cuenta_2step(dias: pd.DataFrame, riesgo: float = 0.01, cuota: float = 540.0,
         for _ in range(meses_fondeada):
             quemada = False
             for _ in range(4):
-                for r, mae, coste in semanas[rng.integers(len(semanas))]:
+                for r, mae, coste in sem_f[rng.integers(len(sem_f))]:
                     if (mae - coste) * riesgo <= -0.05 or eq + (mae - coste) * riesgo <= -0.10:
                         quemada = True
                         break

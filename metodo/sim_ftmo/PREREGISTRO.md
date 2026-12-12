@@ -22,3 +22,14 @@ La prueba 5 es descriptiva: no se ajusta ningún parámetro a su resultado. Regl
 
 ## Fuera de alcance (fases siguientes, si Jorge las aprueba)
 Noticias en fondeada, regla de 30 días de activación, comisiones por símbolo distintos de US100, ejecutor del embudo, P5 automático.
+
+## Ampliación (12-12-2026, "hazlo todo" de Jorge): piezas C, D, E, F + reglas de firma
+Criterios fijados antes de mirar resultados:
+| Pieza | Aprobado si |
+|---|---|
+| Noticias fondeada (`aplicar_noticias`) | Un test con un evento a 1 min de la entrada quita la ganancia y no toca el resto |
+| Activación 30 días (`max_dias_sin_operar`) | Devuelve el hueco máximo en días naturales; > 30 = serie no operable |
+| C Preregistro (`preregistro.py`) | Rechaza fichas sin secciones, con < 2 predicciones u origen no válido |
+| D Ejecutor | Sin preregistro válido devuelve DESCARTAR sin correr nada; con él encadena embudo, walk-forward, simulador y hueco |
+| E P5 (`p5.py`) | Genera ops de Python con hora de salida y las pasa por `comparar_ops` |
+| F Walk-forward | Elige con el pasado: con una variante buena y otra mala, solo opera la buena; con una mala no pasa |

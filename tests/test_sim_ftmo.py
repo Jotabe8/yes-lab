@@ -40,3 +40,53 @@ def test_mas_riesgo_intradia_baja_p_pasar():
     base = sm.cuenta_2step(_serie(media=0.3), riesgo=0.02, n=400)
     peor = sm.cuenta_2step(_serie(media=0.3, mae_extra=2.0), riesgo=0.02, n=400)
     assert peor["p_pasar"] < base["p_pasar"]
+
+
+def test_noticias_quitan_ganancia_solo_cerca_del_evento():
+    d = pd.DataFrame({"fecha": ["2024-01-02", "2024-01-03"], "r": [2.0, 2.0], "mae": [-0.5, -0.5], "coste": 0.0,
+                      "k_ent": [160, 160], "k_sal": [535, 535]})
+    ev = pd.DataFrame({"fecha": ["2024-01-02"], "hora": ["09:41"]})   # minuto 161 = a 1 min de la entrada
+    out = sm.aplicar_noticias(d, ev)
+    assert out["r"].tolist() == [0.0, 2.0] and out["noticia"].tolist() == [True, False]
+
+
+def test_hueco_sin_operar():
+    d = pd.DataFrame({"fecha": ["2024-01-02", "2024-01-05", "2024-03-01"]})
+    assert sm.max_dias_sin_operar(d) == 56
+
+
+def test_preregistro_exige_secciones_y_dos_predicciones(tmp_path):
+    from metodo.sim_ftmo import preregistro as pr
+    ok = ("## Origen\npublicada\n\n## Mecanismo\nAlguien pierde.\n\n## Predicciones\n- a\n- b\n\n"
+          "## Variantes\n3\n\n## Criterio de descarte\nt < 2\n")
+    f = tmp_path / "ok.md"; f.write_text(ok)
+    ficha, fallos = pr.comprobar(f)
+    assert not fallos and ficha["n_variantes"] == 3 and ficha["origen"] == "publicada"
+    mal = tmp_path / "mal.md"; mal.write_text(ok.replace("- b\n", "").replace("publicada", "gurú"))
+    assert len(pr.comprobar(mal)[1]) == 2
+
+
+def test_walk_forward_elige_con_el_pasado():
+    rng = np.random.default_rng(0)
+    f = pd.bdate_range("2015-01-01", "2023-12-31")
+    bueno = pd.DataFrame({"fecha": f, "r_bruto": rng.normal(0.3, 1, len(f)), "coste_r": 0.0})
+    malo = pd.DataFrame({"fecha": f, "r_bruto": rng.normal(-0.3, 1, len(f)), "coste_r": 0.0})
+    from metodo.sim_ftmo import walk_forward as wf
+    w = wf.walk_forward({"bueno": bueno, "malo": malo})
+    assert w["pasa"] and (w["tabla"]["variante"] == "bueno").all()
+    w2 = wf.walk_forward({"malo": malo})
+    assert not w2["pasa"]
+
+
+def test_ejecutor_descarta_sin_preregistro_valido(tmp_path):
+    from metodo.sim_ftmo import ejecutor
+    f = tmp_path / "vacio.md"; f.write_text("## Origen\npropia\n")
+    ops = pd.DataFrame({"fecha": pd.bdate_range("2020-01-01", periods=50), "r_bruto": 0.1, "coste_r": 0.0})
+    v = ejecutor.correr(f, ops, corte_oos="2022-01-01")
+    assert not v.pasa and v.motivos[0][0] == "preregistro"
+
+
+def test_p5_genera_ops_python_con_hora_de_salida():
+    from metodo.sim_ftmo import p5
+    o = p5.ops_python(desde="2026-11-01")
+    assert {"hora", "lado", "r"} <= set(o.columns) and (o["lado"].abs() == 1).all() and len(o) > 5
