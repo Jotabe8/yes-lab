@@ -166,3 +166,8 @@ pruebas con nulo por permutación: 52 celdas |t|≥3 frente a 27,7 del azar (36 
 4 candidatas preregistradas (commit 7f09137) → 0/4 pasan en 2023-26 (mejor: oro largo 06:30 si ayer
 cayó, +0,016 R t 1,42). Único patrón persistente: reloj horario EURUSD (Breedon-Ranaldo), 0,26× coste
 fuera. DESCARTADO todo. Informe: metodo/v16/INFORME.md.
+
+## 2026-12-13 — Cuenta B (321) montada y verificada
+- Convención nueva: las cuentas se nombran solo por sus 3 últimas cifras: piloto 1-Step = 006, A = 505, B = 321; C pendiente. No se escriben logins completos en el repo.
+- B (FTMO 2-Step Standard 10K, 321): perfil de gráficos FTMO_B_EA copiado del de A; 5 EAs: ORB v024 en US100.cash y ORB_EnJuego_v005 en GER40/UK100/JP225/XAUUSD, fase 1; historial D1 OK; trading algorítmico activo. Empieza a operar el lunes 14-12.
+- C: montar la semana que viene, antes del 21-12, con el mismo método (copiar perfil y reiniciar MT5).
