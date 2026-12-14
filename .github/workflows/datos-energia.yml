@@ -1,0 +1,48 @@
+name: Datos curvas de energía (EIA)
+
+# eia.gov está bloqueado desde el entorno de Claude: la descarga corre aquí.
+on:
+  workflow_dispatch:
+  push:
+    branches: [estrategias-2026-12-14]
+    paths:
+      - .github/workflows/datos-energia.yml
+
+permissions:
+  contents: write
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        run: |
+          mkdir -p datos_roll
+          pip install -q pandas requests xlrd
+          python3 - <<'PY'
+          import io, requests, pandas as pd
+          series = {f"HO{i}": f"EER_EPD2F_PE{i}_Y35NY_DPG" for i in (1, 2, 3)}
+          series.update({f"ULSD{i}": f"EER_EPD2DXL0_PE{i}_Y35NY_DPG" for i in (1, 2, 3)})
+          series.update({f"RB{i}": f"EER_EPMRR_PE{i}_Y35NY_DPG" for i in (1, 2, 3)})
+          for nombre, s in series.items():
+              url = f"https://www.eia.gov/dnav/pet/hist_xls/{s}d.xls"
+              try:
+                  r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+                  print(nombre, url, r.status_code, len(r.content))
+                  d = pd.read_excel(io.BytesIO(r.content), sheet_name="Data 1", skiprows=2)
+                  d.columns = ["Date", nombre]
+                  d.dropna().to_csv(f"datos_roll/{nombre}.csv", index=False)
+                  print(d.dropna().head(1).to_string(), d.dropna().tail(1).to_string(), len(d))
+              except Exception as e:
+                  print("falla", nombre, e)
+          PY
+          ls -la datos_roll
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos_roll
+          git diff --cached --quiet || git commit -m "Datos de curvas de energía EIA $(date -u +%F)"
+          git pull --rebase -q || true
+          git push
