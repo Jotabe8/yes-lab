@@ -132,3 +132,39 @@ def test_p5_por_dia_pasa_con_el_propio_python_y_falla_si_cambia_el_lado(tmp_path
     csv["Lado"] = csv["Lado"].map({"LONG": "SHORT", "SHORT": "LONG"})
     g = tmp_path / "mal.csv"; csv.to_csv(g, sep=";", index=False)
     assert not p5.p5_por_dia(str(g))["pasa"]
+
+
+_BASE = ("## Origen\nextension\n\n## Mecanismo\nrango de apertura\n\n## Predicciones\n- vol: crece con la volatilidad\n"
+         "- lado: la vela predice el lado\n\n## Variantes\n1\n\n## Criterio de descarte\nR neta <= 0 fuera de muestra\n")
+
+
+def _ops(semilla, n=400):
+    r = np.random.default_rng(semilla)
+    return pd.DataFrame({"fecha": pd.bdate_range("2019-01-01", periods=n), "r_bruto": r.normal(0.2, 1, n),
+                         "coste_r": 0.03})
+
+
+def test_preregistro_lee_historia_cesta_y_nombres(tmp_path):
+    from metodo.sim_ftmo import preregistro
+    f = tmp_path / "p.md"
+    f.write_text(_BASE + "\n## Historia\nt 3,1 (paper)\n\n## Cesta\n- ger40: extension\n- jp225: publicada\n")
+    ficha, fallos = preregistro.comprobar(f)
+    assert not fallos
+    assert ficha["t_historia"] == 3.1 and ficha["miembros"] == {"ger40": "extension", "jp225": "publicada"}
+    assert ficha["nombres_predicciones"] == ["vol", "lado"]
+    f.write_text(_BASE + "\n## Cesta\n- solo: extension\n")
+    assert any("Cesta" in x for x in preregistro.comprobar(f)[1])
+
+
+def test_ejecutor_cesta_exige_los_miembros_preregistrados_y_rechaza_implicaciones_nuevas(tmp_path):
+    from metodo.sim_ftmo import ejecutor
+    f = tmp_path / "p.md"
+    f.write_text(_BASE + "\n## Cesta\n- ger40: extension\n- jp225: publicada\n")
+    v = ejecutor.correr(f, _ops(1), "2022-01-01", miembros={"ger40": _ops(1)})   # falta jp225: no se quita ni se añade
+    assert not v.pasa and v.motivos[-1][0] == "cesta" and not v.motivos[-1][1]
+    ok = ejecutor.correr(f, _ops(1), "2022-01-01", miembros={"ger40": _ops(1), "jp225": _ops(2)},
+                         implicaciones={"vol": 2.5})
+    assert [m for m in ok.motivos if m[0] == "cesta"][0][1]
+    mal = ejecutor.correr(f, _ops(1), "2022-01-01", miembros={"ger40": _ops(1), "jp225": _ops(2)},
+                          implicaciones={"inventada": 3.0})
+    assert not mal.pasa and mal.motivos[-1][0] == "implicaciones"
