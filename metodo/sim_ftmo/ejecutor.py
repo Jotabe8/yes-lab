@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
+from metodo.cesta import cesta
 from metodo.embudo import embudo
 from metodo.sim_ftmo import preregistro, simulador, walk_forward as wf
 
@@ -34,16 +35,36 @@ class Veredicto:
 
 def correr(ruta_prereg, ops: pd.DataFrame, corte_oos: str, dias: pd.DataFrame | None = None,
            variantes: dict | None = None, riesgo: float = 0.01, cuota: float = 540.0, n_sim: int = 1000,
-           **kw_embudo) -> Veredicto:
+           miembros: dict | None = None, implicaciones: dict | None = None, **kw_embudo) -> Veredicto:
     """ops: fecha, r_bruto, coste_r. dias: fecha, r, mae, coste (si falta, se usa mae = min(r, 0)).
-    variantes: {nombre: ops} para el walk-forward (si falta, la regla fija es su única variante)."""
+    variantes: {nombre: ops} para el walk-forward (si falta, la regla fija es su única variante).
+    Si el preregistro trae `## Cesta`, `miembros` = {nombre: ops} debe tener exactamente esos nombres: se juzgan juntos
+    (metodo.cesta), con la previa más baja y el riesgo repartido. Si trae `## Historia`, su t va al embudo como
+    t_historia. `implicaciones` = {nombre: t}: solo valen los nombres escritos en Predicciones del preregistro."""
     ficha, fallos = preregistro.comprobar(ruta_prereg)
     if fallos:
         return Veredicto(False, [("preregistro", False, "; ".join(fallos))])
     motivos = [("preregistro", True, f"origen {ficha['origen']}, {ficha['n_variantes']} variantes")]
 
-    res = embudo(ops, n_pruebas=max(ficha["n_variantes"], 1), corte_oos=corte_oos, riesgo=riesgo, cuota=cuota,
-                 origen=ficha["origen"], **kw_embudo)
+    origen, riesgo_op = ficha["origen"], riesgo
+    if ficha["miembros"]:
+        try:
+            ops, origen = cesta(miembros or {}, list(ficha["miembros"]), ficha["miembros"])
+        except ValueError as e:
+            return Veredicto(False, motivos + [("cesta", False, str(e))])
+        riesgo_op = riesgo / len(ficha["miembros"])
+        motivos.append(("cesta", True, f"{len(ficha['miembros'])} miembros, origen más bajo: {origen}"))
+    if ficha["t_historia"] is not None:
+        kw_embudo.setdefault("t_historia", ficha["t_historia"])
+    if implicaciones:
+        extra = sorted(set(implicaciones) - set(ficha["nombres_predicciones"]))
+        if extra:
+            return Veredicto(False, motivos + [("implicaciones", False,
+                             f"no están preregistradas como '- nombre: ...' en Predicciones: {extra}")])
+        kw_embudo["implicaciones"] = implicaciones
+
+    res = embudo(ops, n_pruebas=max(ficha["n_variantes"], 1), corte_oos=corte_oos, riesgo=riesgo_op, cuota=cuota,
+                 origen=origen, **kw_embudo)
     motivos.append(("embudo P0-P4", res.pasa, "ver texto del embudo"))
 
     w = wf.walk_forward(variantes or {"regla": ops})
