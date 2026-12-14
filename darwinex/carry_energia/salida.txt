@@ -1,0 +1,47 @@
+Gasóleo: 1980-01-02 a 2024-04-05; RBOB: 2005-10-03 a 2024-04-05
+
+PRUEBA 1 · Carry de curva, largo/corto del vencimiento 2 según ln(C1/C3)
+Gasóleo (principal): cambios 363, pendiente de comprobación del cambio 0.94 (≈1 bien), meses en backwardation 38%, empalmes []
+  Principal 1994-03 a 2024-03              n=361  media    +87 pb/mes  Sharpe +0.33  t +1.81
+    1.ª mitad                              n=181  media   +138 pb/mes  Sharpe +0.51  t +1.96
+    2.ª mitad                              n=181  media    +34 pb/mes  Sharpe +0.13  t +0.51
+    2005-2024                              n=231  media    +87 pb/mes  Sharpe +0.33  t +1.46
+    Antes de 2005                          n=130  media    +88 pb/mes  Sharpe +0.32  t +1.06
+    Costes x2                              n=361  media    +81 pb/mes  Sharpe +0.31  t +1.68
+  Placebo a: siempre largo v2              n=361  media    +82 pb/mes  Sharpe +0.31  t +1.69
+  Placebo b: señal de hace 6 meses         n=356  media     +4 pb/mes  Sharpe +0.01  t +0.08
+  Informativo: solo largo en backwardation n=361  media    +88 pb/mes  Sharpe +0.50  t +2.74
+  Por mes del año (pb): 1:+145 2:+342 3:-307 4:+136 5:+256 6:-56 7:+67 8:+7 9:-73 10:+377 11:-111 12:+279
+  Peor mes -3473 pb (1999-03); mejor +2853 pb (2008-10)
+  Veredicto: NO PASA
+
+RBOB (secundaria): cambios 223, pendiente de comprobación del cambio 1.00 (≈1 bien), meses en backwardation 63%, empalmes []
+  Principal 2006-01 a 2024-03              n=219  media     -7 pb/mes  Sharpe -0.02  t -0.10
+    1.ª mitad                              n=110  media    -17 pb/mes  Sharpe -0.06  t -0.19
+    2.ª mitad                              n=110  media    -13 pb/mes  Sharpe -0.04  t -0.12
+    2005-2024                              n=219  media     -7 pb/mes  Sharpe -0.02  t -0.10
+    Antes de 2005                          n=  0  media   +nan pb/mes  Sharpe  +nan  t  +nan
+    Costes x2                              n=219  media    -13 pb/mes  Sharpe -0.04  t -0.19
+  Placebo a: siempre largo v2              n=219  media    +85 pb/mes  Sharpe +0.29  t +1.24
+  Placebo b: señal de hace 6 meses         n=216  media     -4 pb/mes  Sharpe -0.01  t -0.06
+  Informativo: solo largo en backwardation n=219  media    +34 pb/mes  Sharpe +0.16  t +0.70
+  Por mes del año (pb): 1:+252 2:-358 3:-23 4:-111 5:+72 6:+61 7:+275 8:-139 9:-4 10:-186 11:-25 12:+110
+  Peor mes -3886 pb (2008-10); mejor +5969 pb (2020-03)
+  Veredicto: NO PASA
+
+Cesta informativa (media igual WTI + gasóleo + RBOB desde 2006)
+  Cesta                                    n=361  media    +99 pb/mes  Sharpe +0.49  t +2.67
+    2005-2024                              n=231  media    +48 pb/mes  Sharpe +0.25  t +1.11
+  Correlación WTI-gasóleo de la regla: +0.33
+
+PRUEBA 2 · Momentum de la base (12 meses, r1 − r2), vencimiento 2, cartera WTI + gasóleo
+  Dos lados (principal)                    n=349  media    +34 pb/mes  Sharpe +0.19  t +1.01
+    2010-2024                              n=171  media    +48 pb/mes  Sharpe +0.29  t +1.09
+    Antes de 2010                          n=178  media    +21 pb/mes  Sharpe +0.11  t +0.41
+    Solo WTI                               n=349  media    +61 pb/mes  Sharpe +0.21  t +1.11
+    Solo Gasóleo                           n=349  media     +7 pb/mes  Sharpe +0.03  t +0.15
+  Placebo a: siempre largo                 n=349  media    +79 pb/mes  Sharpe +0.29  t +1.56
+  Placebo b: señal de hace 6 meses         n=349  media    +29 pb/mes  Sharpe +0.15  t +0.81
+  Informativo: asimétrica (largo o fuera)  n=349  media    +59 pb/mes  Sharpe +0.34  t +1.81
+    asimétrica 2010-2024                   n=171  media    +41 pb/mes  Sharpe +0.22  t +0.84
+  Veredicto: NO PASA
