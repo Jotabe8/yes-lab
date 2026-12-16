@@ -1,0 +1,18 @@
+Incondicional 4 mercados     n  7840 | bruto +0.056 (t  2.23) | coste 0.111 | neto -0.055 | contra +0.003
+EN JUEGO 4 mercados          n   962 | bruto +0.068 (t  0.84) | coste 0.115 | neto -0.046 | contra -0.104
+  HK50 en juego              n   200 | bruto +0.252 (t  1.36) | coste 0.101 | neto +0.151 | contra +0.035
+  HK50 incondicional         n  1881 | bruto +0.100 (t  2.00) | coste 0.104 | neto -0.004 | contra +0.057
+  AUS200 en juego            n   240 | bruto -0.055 (t -0.39) | coste 0.082 | neto -0.137 | contra -0.279
+  AUS200 incondicional       n  1904 | bruto +0.056 (t  1.14) | coste 0.082 | neto -0.025 | contra -0.070
+  EU50 en juego              n   270 | bruto -0.080 (t -0.55) | coste 0.154 | neto -0.234 | contra -0.080
+  EU50 incondicional         n  2025 | bruto -0.005 (t -0.09) | coste 0.146 | neto -0.150 | contra +0.030
+  FRA40 en juego             n   252 | bruto +0.200 (t  1.11) | coste 0.116 | neto +0.084 | contra -0.075
+  FRA40 incondicional        n  2030 | bruto +0.077 (t  1.46) | coste 0.112 | neto -0.035 | contra -0.004
+Independientes HK50+AUS200   n   440 | bruto +0.084 (t  0.74) | coste 0.090 | neto -0.006 | contra -0.136
+Ligados EU50+FRA40           n   522 | bruto +0.055 (t  0.48) | coste 0.135 | neto -0.080 | contra -0.078
+Por año bruto: {2018: 0.714, 2019: 0.223, 2020: 0.259, 2021: -0.303, 2022: -0.138, 2023: -0.148, 2024: -0.032, 2025: -0.075, 2026: 0.567}
+  NO  1 bruto > 0 con t ≥ 2
+  NO  2 placebo de días (p95 +0.163)
+  NO  3 mercados bruto > 0 (2/4)
+  SÍ  4 lado contrario bruto < 0
+VEREDICTO: NO PASA
