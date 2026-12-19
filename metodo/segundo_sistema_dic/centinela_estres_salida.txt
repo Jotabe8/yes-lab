@@ -1,0 +1,43 @@
+== C1 deslizamiento real ==
+ORB US100 real, operaciones cerradas en stop: n 15, exceso medio -0.0009 R, peor -0.060 R, mejor +0.066 R
+Centinela EA con ticks reales FTMO (oct-nov 2026): 16 ops, deslizamiento en stops medio 0.23 pb del precio (máx 0.63), en entradas 0.00 pb
+stop mediano de Centinela: 0.247 % del precio -> 0,5 pb por lado = 0.041 R por operación
+
+== C2/C3 Centinela con deslizamiento extra ==
+deslizamiento 0 pb por lado
+  2012-26                        n  2513 neto +0.178 t +5.63 R/año  +30.3 racha  22.9 años+ 15/15
+  2012-19 (no visto por el autor) n  1341 neto +0.184 t +4.14 R/año  +31.1 racha  17.3 años+ 8/8
+  2020-26                        n  1172 neto +0.173 t +3.82 R/año  +29.5 racha  22.9 años+ 7/7
+  2023-26                        n   658 neto +0.145 t +2.38 R/año  +24.7 racha  22.9 años+ 4/4
+deslizamiento 0.25 pb por lado
+  2012-26                        n  2513 neto +0.156 t +4.93 R/año  +26.6 racha  25.0 años+ 14/15
+  2012-19 (no visto por el autor) n  1341 neto +0.158 t +3.56 R/año  +26.8 racha  18.6 años+ 7/8
+  2020-26                        n  1172 neto +0.155 t +3.42 R/año  +26.4 racha  25.0 años+ 7/7
+  2023-26                        n   658 neto +0.126 t +2.07 R/año  +21.4 racha  25.0 años+ 4/4
+deslizamiento 0.5 pb por lado
+  2012-26                        n  2513 neto +0.134 t +4.24 R/año  +22.8 racha  27.5 años+ 14/15
+  2012-19 (no visto por el autor) n  1341 neto +0.132 t +2.98 R/año  +22.4 racha  19.9 años+ 7/8
+  2020-26                        n  1172 neto +0.137 t +3.03 R/año  +23.4 racha  27.5 años+ 7/7
+  2023-26                        n   658 neto +0.106 t +1.75 R/año  +18.2 racha  27.5 años+ 4/4
+deslizamiento 1.0 pb por lado
+  2012-26                        n  2513 neto +0.090 t +2.84 R/año  +15.3 racha  33.6 años+ 12/15
+  2012-19 (no visto por el autor) n  1341 neto +0.080 t +1.81 R/año  +13.6 racha  23.0 años+ 6/8
+  2020-26                        n  1172 neto +0.101 t +2.23 R/año  +17.3 racha  33.6 años+ 6/7
+  2023-26                        n   658 neto +0.068 t +1.12 R/año  +11.6 racha  33.6 años+ 4/4
+R por año con 0,5 pb: {2012: 19.1, 2013: -6.9, 2014: 25.5, 2015: 24.0, 2016: 57.3, 2017: 3.9, 2018: 27.6, 2019: 26.4, 2020: 5.2, 2021: 19.0, 2022: 66.1, 2023: 8.3, 2024: 33.2, 2025: 12.2, 2026: 16.3}
+
+== C4 días malos del ORB ==
+  ORB v024 (tester 2022-26) vs Centinela Python: corr diaria +0.32 | Centinela en días que el ORB pierde (660): media -0.137 R, suma -90.1 | días que gana: +0.649 | días sin ORB: +0.077
+     10 % peores meses del ORB (6): ORB -53.9 R, Centinela +1.9 R (media/mes +0.32 frente a +2.27 todos)
+     ambos pierden el mismo día: 276 de 660 días perdedores del ORB; corr mensual +0.15
+  ORB v024 (tester 2022-26) vs Centinela EA tester: corr diaria +0.32 | Centinela en días que el ORB pierde (660): media -0.143 R, suma -94.6 | días que gana: +0.647 | días sin ORB: +0.110
+     10 % peores meses del ORB (6): ORB -53.9 R, Centinela -4.5 R (media/mes -0.76 frente a +2.34 todos)
+     ambos pierden el mismo día: 282 de 660 días perdedores del ORB; corr mensual +0.21
+  ORB v018 réplica (2012-26) vs Centinela Python: corr diaria +0.42 | Centinela en días que el ORB pierde (2677): media -0.137 R, suma -367.4 | días que gana: +0.990 | días sin ORB: +0.012
+     10 % peores meses del ORB (18): ORB -245.0 R, Centinela -33.5 R (media/mes -1.86 frente a +1.90 todos)
+     ambos pierden el mismo día: 1205 de 2677 días perdedores del ORB; corr mensual +0.43
+
+== C5 cuentas que suspenden a la vez (fase 1: +10 % antes de -10 %; 2022-26, bloques de 10 días) ==
+  C = ORB 2 % (misma estrategia que A)  : A suspende 36%, C suspende 36%, las dos a la vez 36%, C aprueba 64%, al menos una aprueba 64%
+  C = Centinela 0,5 %                   : A suspende 36%, C suspende 7%, las dos a la vez 3%, C aprueba 90%, al menos una aprueba 96%
+  C = Centinela 1 %                     : A suspende 36%, C suspende 21%, las dos a la vez 9%, C aprueba 79%, al menos una aprueba 91%
