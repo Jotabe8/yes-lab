@@ -1,0 +1,52 @@
+US100 2018-01-02 2026-11-06 2206 sesiones
+US500 2018-01-02 2026-10-23 2193 sesiones
+US30 2018-01-02 2026-10-23 2191 sesiones
+
+== D1 en qué días pierde el ORB (réplica v018 2012-26, rasgos conocidos antes de la apertura) ==
+  ibs_ayer: (0.0, 0.2]: n 336 +0.015 | (0.2, 0.5]: n 414 +0.063 | (0.5, 0.8]: n 463 +0.001 | (0.8, 1.0]: n 552 +0.507
+  hueco: (-9.0, -0.5]: n 201 +0.371 | (-0.5, -0.15]: n 315 +0.265 | (-0.15, 0.15]: n 541 -0.110 | (0.15, 0.5]: n 469 +0.279 | (0.5, 9.0]: n 240 +0.338
+  atr_rel: (0.0, 0.8]: n 279 +0.409 | (0.8, 1.0]: n 503 +0.052 | (1.0, 1.25]: n 398 +0.372 | (1.25, 9.0]: n 586 +0.038
+  día semana: 0: +0.157 | 1: +0.205 | 2: +0.072 | 3: +0.349 | 4: +0.097
+
+== R1 reto (fin de semana permitido) ==
+  US100                              n   252 bruto +0.301 coste 0.080 neto +0.221 t(sem) +2.86 t(fecha) +2.88 R/año  +6.4 peor -4.93 años+ 7/9
+  US500                              n   249 bruto +0.313 coste 0.114 neto +0.198 t(sem) +2.48 t(fecha) +2.45 R/año  +5.7 peor -6.02 años+ 8/9
+  US30                               n   237 bruto +0.240 coste 0.122 neto +0.119 t(sem) +1.45 t(fecha) +1.45 R/año  +3.2 peor -4.71 años+ 6/9
+  3 mercados 2012-26                 n   738 bruto +0.286 coste 0.105 neto +0.181 t(sem) +2.71 t(fecha) +2.78 R/año +15.2 peor -6.02 años+ 7/9
+  3 mercados 2023-26                 n   312 bruto +0.325 coste 0.118 neto +0.207 t(sem) +2.20 t(fecha) +2.04 R/año +16.8 peor -4.21 años+ 4/4
+  3 mercados 2012-22                 n   426 bruto +0.256 coste 0.095 neto +0.161 t(sem) +1.74 t(fecha) +1.90 R/año +14.0 peor -6.02 años+ 3/5
+  coste x2                           n   738 bruto +0.286 coste 0.210 neto +0.076 t(sem) +1.10 t(fecha) +0.95 R/año  +6.4 peor -6.27 años+ 7/9
+   sesiones medias 3.01 noches 4.27 | R/año por año: {2018: -22.4, 2019: 21.5, 2020: 47.4, 2021: 24.3, 2022: -2.1, 2023: 12.3, 2024: 11.7, 2025: 16.1, 2026: 24.5}
+
+== R2 fondeada Standard (fuera el viernes) ==
+  US100                              n   250 bruto +0.199 coste 0.038 neto +0.161 t(sem) +2.38 t(fecha) +2.37 R/año  +4.6 peor -2.85 años+ 9/9
+  US500                              n   246 bruto +0.224 coste 0.058 neto +0.166 t(sem) +2.35 t(fecha) +2.35 R/año  +4.7 peor -4.57 años+ 8/9
+  US30                               n   231 bruto +0.142 coste 0.061 neto +0.081 t(sem) +1.06 t(fecha) +1.06 R/año  +2.1 peor -7.58 años+ 6/9
+  3 mercados 2012-26                 n   727 bruto +0.189 coste 0.052 neto +0.137 t(sem) +2.23 t(fecha) +1.68 R/año +11.4 peor -7.58 años+ 8/9
+  3 mercados 2023-26                 n   304 bruto +0.218 coste 0.056 neto +0.162 t(sem) +1.66 t(fecha) +1.56 R/año +12.9 peor -3.38 años+ 4/4
+  3 mercados 2012-22                 n   423 bruto +0.168 coste 0.049 neto +0.119 t(sem) +1.51 t(fecha) +0.87 R/año +10.3 peor -7.58 años+ 4/5
+  coste x2                           n   727 bruto +0.189 coste 0.104 neto +0.085 t(sem) +1.38 t(fecha) +0.77 R/año  +7.1 peor -7.68 años+ 8/9
+   sesiones medias 2.01 noches 2.01 | R/año por año: {2018: -5.1, 2019: 17.3, 2020: 14.9, 2021: 13.1, 2022: 10.1, 2023: 20.9, 2024: 6.7, 2025: 3.7, 2026: 18.0}
+
+== H5 complemento (P&L diario marcado a mercado de la reversión, suma de 3 mercados) ==
+/home/user/yes-lab/metodo/segundo_sistema_dic/reversion_ftmo.py:63: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rev=pd.concat(M,axis=1).fillna(0).sum(1)
+/home/user/yes-lab/metodo/segundo_sistema_dic/reversion_ftmo.py:63: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  rev=pd.concat(M,axis=1).fillna(0).sum(1)
+  R1 vs ORB v024 2022-26: corr diaria -0.03 mensual +0.01 | reversión en días que el ORB pierde +0.036 R (suma +23.7), días que gana -0.018 | 10 % peores meses ORB: ORB -53.9, reversión -2.3
+  R1 vs ORB v018 2012-26: corr diaria -0.06 mensual -0.02 | reversión en días que el ORB pierde +0.057 R (suma +91.0), días que gana +0.007 | 10 % peores meses ORB: ORB -133.2, reversión +4.9
+/home/user/yes-lab/metodo/segundo_sistema_dic/reversion_ftmo.py:63: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rev=pd.concat(M,axis=1).fillna(0).sum(1)
+/home/user/yes-lab/metodo/segundo_sistema_dic/reversion_ftmo.py:63: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  rev=pd.concat(M,axis=1).fillna(0).sum(1)
+  R2 vs ORB v024 2022-26: corr diaria -0.02 mensual -0.01 | reversión en días que el ORB pierde +0.036 R (suma +23.7), días que gana +0.002 | 10 % peores meses ORB: ORB -53.9, reversión -1.5
+  R2 vs ORB v018 2012-26: corr diaria -0.03 mensual +0.01 | reversión en días que el ORB pierde +0.036 R (suma +58.5), días que gana +0.039 | 10 % peores meses ORB: ORB -133.2, reversión +4.9
+
+== H6 cuenta FTMO 2-Step: ORB v024 2 % frente a ORB 2 % + reversión 0,3 % por mercado (2022-26) ==
+/home/user/yes-lab/metodo/segundo_sistema_dic/reversion_ftmo.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rev=pd.concat(M,axis=1).fillna(0).sum(1).reindex(dias,fill_value=0.).to_numpy()
+/home/user/yes-lab/metodo/segundo_sistema_dic/reversion_ftmo.py:85: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  rev=pd.concat(M,axis=1).fillna(0).sum(1).reindex(dias,fill_value=0.).to_numpy()
+  ORB 2 % solo                       %/año +67.1 peor racha  43.3 % ganancia/racha 1.55 peor día -3.33 % | fase 1 63% ambas 44%
+  ORB 2 % + reversión R1 0,3 %       %/año +70.9 peor racha  47.3 % ganancia/racha 1.50 peor día -3.96 % | fase 1 65% ambas 46%
+  reversión R1 0,3 % sola            %/año  +3.8 peor racha   8.4 % ganancia/racha 0.45 peor día -2.56 % | fase 1 73% ambas 46%

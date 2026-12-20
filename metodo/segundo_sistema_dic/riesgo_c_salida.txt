@@ -1,0 +1,15 @@
+== Centinela 2012-26 (3 años máximo por camino) ==
+      pasa_f1  suspende_f1  meses_f1  pasa_ambas  meses_ambas  pasa_f1_3meses  C_y_A_suspenden  A_suspende
+0.50     0.73         0.23      8.79        0.59        13.98            0.08              NaN         NaN
+0.75     0.69         0.31      4.31        0.53         7.31            0.24              NaN         NaN
+1.00     0.64         0.36      2.58        0.48         4.45            0.36              NaN         NaN
+1.50     0.59         0.41      1.25        0.40         2.19            0.50              NaN         NaN
+
+== 2022-26, con A (ORB v024 al 2 %) en las mismas fechas ==
+      pasa_f1  suspende_f1  meses_f1  pasa_ambas  meses_ambas  pasa_f1_3meses  C_y_A_suspenden  A_suspende
+0.50     0.72         0.26      7.52        0.59        11.90            0.11             0.12        0.42
+0.75     0.67         0.33      3.66        0.52         6.19            0.27             0.15        0.42
+1.00     0.63         0.37      2.25        0.47         3.71            0.39             0.18        0.42
+1.50     0.57         0.43      1.12        0.41         1.97            0.50             0.20        0.42
+
+peor día de Centinela (R): -2.02 | peor racha 2012-26 (R): 27.5
