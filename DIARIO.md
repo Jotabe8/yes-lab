@@ -11,6 +11,7 @@ ajuste y 1 de prueba. El código está en `lab/estrategias.py`.
 
 | Fecha | Estrategia | Mercados | Veredicto |
 | --- | --- | --- | --- |
+| 2026-12-14 | Réplica del carry de curva en gasóleo y gasolina RBOB (largo/corto del vencimiento 2 según ln(C1/C3)) y momentum de la base de 12 meses en WTI + gasóleo, preregistrados (`darwinex/carry_energia/`) | Gasóleo EIA 1994-2024, RBOB 2006-2024, WTI | **No pasan**: gasóleo t 1,81 (Sharpe 0,33, igual que siempre largo 0,31; 2.ª mitad t 0,51); RBOB t −0,10 (siempre largo le gana); momentum de la base t 1,01, por debajo de siempre largo. El carry del WTI del 7-12 no se replica: no pasa al embudo |
 | 2026-12-04 | v25 (`metodo/v25/INFORME.md`): las dos candidatas a cesta de la vigía, preregistradas como cestas: b1 rebalanceo de ETF apalancados al cierre (momentum 15:31-15:59 en días de flujo + reversión al día siguiente) y b2 W del dólar en los fixings (antes/después de Tokio, antes del BCE, antes/después de Londres) | US100, US500 2011-26; EURUSD, GBPUSD, USDJPY, oro 2018-26 | **Descartadas las dos**: b1 bruto 0,1× coste, mecanismo al revés (flujo − resto t −2,0), OOS −0,04 R; b2 patrón real pero 0,3 pb frente a ~2 pb de coste (bruto 0,3×), 0/9 años, OOS −0,05 R. El paper de b1 es de Corea y dice que en EE. UU. el efecto es pequeño |
 | 2026-11-20 | Revisión del filtro de volatilidad p90 del ORB US100 (`metodo/filtro_vol/`), preregistrada, 3 pruebas, t por semana y placebo de racimos | US100 2012-26 | **Mantener filtro y tope de 21 días**: días bloqueados neto −0,010 R (t −0,09, 392 ops), pausas ≥ 10 días −0,02 R; el filtro no sube R/año (+0,3) pero baja el peor DD 48,5 → 37,6 R (más que el placebo p5) |
 | 2026-11-20 | v17 método (`metodo/v17/INFORME.md`): qué métrica del ajuste predice el fuera, en una cohorte de 4.284 reglas diarias reales (9 familias, 37 mercados, cortes 2015 y 2011); ideas de internet: meseta, WFC, ruido OHLC, EB, BHY, familia, PBO | 37 mercados diarios | Sirven: encogimiento (t ≥ 3 retiene 26 %; recorte cuadra solo con N real) y media de la familia (Spearman 0,40-0,60 vs 0,02-0,42); descartadas: ruido, WFC, estabilidad, vol/DD, BHY; meseta marginal; PBO redundante. Avisos nuevos en el embudo |
@@ -42,6 +43,21 @@ ajuste y 1 de prueba. El código está en `lab/estrategias.py`.
 | 2026-10-01 | Cambio de mes | SPY, IBEX, SAN, BTC | Descartada: sin efecto medible en 2016-2026 |
 
 ---
+
+## 2026-12-14 · Réplica del carry de curva en gasóleo y RBOB, y momentum de la base (preregistradas)
+
+- **Preregistro:** `darwinex/carry_energia/PREREGISTRO.md`, en un commit anterior a la descarga de datos (workflow `datos-energia.yml`, futuros 1-3 de la EIA) y al script. `datos_roll/` del WTI se copia sin cambios de la rama del PR #87.
+- **Hipótesis:** si el carry del WTI (7-12) es una prima de cobertura y no suerte, debe aparecer en otras curvas de energía. Momentum de la base (Boons y Porras Prado 2019; Jung y Uhl, SSRN 2026): el primer vencimiento que bate al segundo en 12 meses anuncia presión de cobertura.
+- **Reglas:** carry igual que el 7-12 (s = ln(C1/C3) al cierre de mes; largo del vencimiento 2 si s > 0, corto si s < 0; 6 pb/mes). Momentum de la base: largo del vencimiento 2 si Σ12m ln(1+r1) − Σ12m ln(1+r2) > 0, corto si no, cartera WTI + gasóleo.
+- **Comando:** `python -m darwinex.carry_energia.prueba` (salida en `salida.txt`).
+- **Cambio de contrato:** gasóleo y RBOB vencen el último hábil del mes previo, así que el vencimiento 1 cambia el primer hábil del mes. Comprobado: ese día ΔC1 − ΔC2 sigue a la diferencia de spreads con pendiente 0,94 (gasóleo) y 1,00 (RBOB), y ≈ 0 los demás días. La medida de coherencia del preregistro no servía (el spread del gasóleo es de céntimos) y se cambió por esta antes de ver resultados.
+- **Resultados:**
+  - Gasóleo (1994-03 → 2024-03; la EIA solo tiene el 2.º vencimiento desde 1994): +87 pb/mes, Sharpe 0,33, t 1,81. 1.ª mitad t 1,96, 2.ª t 0,51; 2005-24 t 1,46; costes ×2 t 1,68. Siempre largo Sharpe 0,31 (casi igual); señal de hace 6 meses 0,01. Solo largo en backwardation (informativo) t 2,74. Peor mes −35 % (mar-1999).
+  - RBOB (2006-01 → 2024-03): −7 pb/mes, t −0,10; siempre largo le gana (Sharpe 0,29).
+  - Cesta WTI + gasóleo + RBOB (informativa): Sharpe 0,49, t 2,67, pero 2005-24 t 1,11. Correlación WTI-gasóleo 0,33.
+  - Momentum de la base, dos lados: +34 pb/mes, Sharpe 0,19, t 1,01 (2010-24 t 1,09); siempre largo 0,29 le gana. Asimétrica (largo o fuera, informativa) t 1,81.
+- **Veredicto: no pasan.** El carry del gasóleo tiene el signo correcto pero no supera a estar siempre largo, y la gasolina no lo muestra. Esto rebaja el resultado del WTI del 7-12: la prima parece concentrada antes de 2005 y en un solo producto. No pasa a P4. Momentum de la base sin valor sobre siempre largo en dos mercados.
+- **Límites:** EIA hasta abril de 2024, sin tramo posterior a los papers; la pendiente del gasóleo mezcla carry y estación (no se corrigió para no añadir un filtro); la EIA no publica Brent a plazo, así que la réplica en Brent queda sin hacer; momentum de la base en serie temporal y en dos mercados, no en la sección cruzada de 43 del paper.
 
 ## 2026-11-16 · Compras de duración de fin de mes en bonos (preregistrada)
 
