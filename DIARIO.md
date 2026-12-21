@@ -11,6 +11,7 @@ ajuste y 1 de prueba. El código está en `lab/estrategias.py`.
 
 | Fecha | Estrategia | Mercados | Veredicto |
 | --- | --- | --- | --- |
+| 2026-12-21 | Presión del rebalanceo anual de BCOM/GSCI: en los días hábiles 6-10 de enero, largo del tercio que más bajó desde el rebalanceo anterior (lo que el índice compra) y corto del que más subió, preregistrada (`darwinex/rebalanceo_indices/`) | 13 futuros de materias primas (Yahoo continuo) 2002-2026 | **No pasa, signo contrario**: neto −169 pb por enero (t −1,99), enero − placebo t −2,07; 2017-26 −67 pb. En enero lo que más subió sigue subiendo. Darle la vuelta ahora sería un rescate (clase A) |
 | 2026-12-04 | v25 (`metodo/v25/INFORME.md`): las dos candidatas a cesta de la vigía, preregistradas como cestas: b1 rebalanceo de ETF apalancados al cierre (momentum 15:31-15:59 en días de flujo + reversión al día siguiente) y b2 W del dólar en los fixings (antes/después de Tokio, antes del BCE, antes/después de Londres) | US100, US500 2011-26; EURUSD, GBPUSD, USDJPY, oro 2018-26 | **Descartadas las dos**: b1 bruto 0,1× coste, mecanismo al revés (flujo − resto t −2,0), OOS −0,04 R; b2 patrón real pero 0,3 pb frente a ~2 pb de coste (bruto 0,3×), 0/9 años, OOS −0,05 R. El paper de b1 es de Corea y dice que en EE. UU. el efecto es pequeño |
 | 2026-11-20 | Revisión del filtro de volatilidad p90 del ORB US100 (`metodo/filtro_vol/`), preregistrada, 3 pruebas, t por semana y placebo de racimos | US100 2012-26 | **Mantener filtro y tope de 21 días**: días bloqueados neto −0,010 R (t −0,09, 392 ops), pausas ≥ 10 días −0,02 R; el filtro no sube R/año (+0,3) pero baja el peor DD 48,5 → 37,6 R (más que el placebo p5) |
 | 2026-11-20 | v17 método (`metodo/v17/INFORME.md`): qué métrica del ajuste predice el fuera, en una cohorte de 4.284 reglas diarias reales (9 familias, 37 mercados, cortes 2015 y 2011); ideas de internet: meseta, WFC, ruido OHLC, EB, BHY, familia, PBO | 37 mercados diarios | Sirven: encogimiento (t ≥ 3 retiene 26 %; recorte cuadra solo con N real) y media de la familia (Spearman 0,40-0,60 vs 0,02-0,42); descartadas: ruido, WFC, estabilidad, vol/DD, BHY; meseta marginal; PBO redundante. Avisos nuevos en el embudo |
@@ -42,6 +43,21 @@ ajuste y 1 de prueba. El código está en `lab/estrategias.py`.
 | 2026-10-01 | Cambio de mes | SPY, IBEX, SAN, BTC | Descartada: sin efecto medible en 2016-2026 |
 
 ---
+
+## 2026-12-21 · Presión del rebalanceo anual de los índices de materias primas (preregistrada)
+
+- **Preregistro:** `darwinex/rebalanceo_indices/PREREGISTRO.md`, en un commit anterior al script. Datos: `datos_diversificadora/` (continuos de Yahoo), cuyas ventanas de enero no se habían mirado.
+- **Hipótesis:** flujo forzado. El BCOM y el GSCI vuelven a sus pesos objetivo en los días hábiles 5-10 de enero; entre rebalanceos el peso deriva con el rendimiento relativo, así que el índice vende lo que más subió y compra lo que más bajó. Evidencia previa en contra: Yan, Irwin y Sanders (2016) y Schmid et al. (2023) no ven efecto robusto en precios.
+- **Regla:** al cierre del 5.º hábil de enero, deriva = ln(precio hoy / precio al cierre del 10.º hábil de enero del año anterior) menos la media; largo del tercio con menor deriva y corto del tercio con mayor, hasta el cierre del 10.º hábil. 13 mercados (GC, SI, HG, PL, CL, BZ, HO, RB, NG, ZC, KE, HE, LE); soja, harina y aceite excluidos porque su contrato de enero vence dentro de la ventana. Coste 20 pb por enero.
+- **Comando:** `python -m darwinex.rebalanceo_indices.prueba` (salida en `salida.txt`).
+- **Resultados** (25 eneros, 2002-2026):
+  - Neto −169 pb por enero (bruto −149), t −1,99. Costes ×2 t −2,22.
+  - 2002-2016 −236 pb; 2017-2026 −67 pb (t −0,69); 2022-2026 −145 pb.
+  - Placebo (la misma regla en los días 6-10 de los otros 11 meses): +15 pb, t 0,58. Enero − placebo: −184 pb, t −2,07.
+  - Regresión agrupada del retorno sobre −deriva: pendiente −0,048 (t por años −1,61); último día −0,021 (t −1,87).
+  - Antes de ejecutar se revisaron saltos > 4 desviaciones en la ventana: solo días de informe del USDA en el maíz y la caída del cobre de enero de 2015, que son movimientos reales.
+- **Veredicto: no pasa, y el signo sale al revés.** En la ventana del rebalanceo, lo que más subió el año anterior sigue subiendo frente a lo que más bajó, y solo en enero. Darle la vuelta ahora sería un rescate; solo valdría como hipótesis nueva, preregistrada y probada en otros mercados (metales del LME, blandos, soja) o en eneros futuros. Clase A.
+- **Límites:** 25 eventos; sin los pesos objetivo, la deriva es una aproximación del flujo (falta el cambio de objetivo, que en algunos años domina: por ejemplo, el cacao en 2027); los continuos de Yahoo no dicen qué contrato tienen; el BZ entra desde 2008 y el PL no está en el BCOM.
 
 ## 2026-11-16 · Compras de duración de fin de mes en bonos (preregistrada)
 
