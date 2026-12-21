@@ -1,0 +1,19 @@
+Eneros con datos: 25 (2002-2026); mercados por año: 11-13
+
+Largo lo que el índice compra (menor deriva) y corto lo que vende (mayor deriva), días hábiles 6-10
+  Bruto                                        n= 25  media  -148.7 pb  desv  424.7  t -1.75
+  Neto (principal)                             n= 25  media  -168.7 pb  desv  424.7  t -1.99
+    Costes x2                                  n= 25  media  -188.7 pb  desv  424.7  t -2.22
+    2002-2016                                  n= 15  media  -236.2 pb  desv  485.6  t -1.88
+    2017-2026 (tras Yan et al.)                n= 10  media   -67.3 pb  desv  308.6  t -0.69
+    2022-2026 (tras Schmid et al.)             n=  5  media  -145.3 pb  desv  411.6  t -0.79
+  Placebo: otros 11 meses, misma regla         n=274  media   +14.9 pb  desv  423.1  t +0.58
+  Enero − placebo: -183.5 pb, t -2.07
+  Percentil de la media de enero entre los meses placebo: 33%
+  Por año (pb neto): 02:-700 03:-891 04:+971 05:-399 06:-284 07:-928 08:+305 09:+166 10:-91 11:-84 12:-182 13:-430 14:-129 15:-257 16:-611 17:+128 18:+48 19:+179 20:-43 21:-258 22:-532 23:+143 24:+172 25:+146 26:-655
+
+Informativo
+  Pendiente retorno ventana ~ −deriva (agrupada): -0.0478; t por años -1.61
+  Último día de la ventana ~ −deriva: -0.0205; t por años -1.87
+
+Veredicto: NO PASA
