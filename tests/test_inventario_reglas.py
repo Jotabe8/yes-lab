@@ -23,10 +23,10 @@ class TestInventario(unittest.TestCase):
             shutil.copytree(inventario.VIVO, v)
             f = v / "mq5" / "ORB_US100_AGR_v024.mq5"
             f.write_bytes(f.read_bytes() + b"// cambio\n")
-            (v / "sets" / "V2v005_UK100_FTMO_2Step_Standard_10K_fase1.set").unlink()
+            (v / "sets" / "V2v006_UK100_FTMO_2Step_Standard_10K_fase2.set").unlink()
             errores = inventario.comprobar(v)
             self.assertTrue(any("ORB_US100_AGR_v024.mq5" in e for e in errores))
-            self.assertTrue(any("falta sets/V2v005_UK100" in e for e in errores))
+            self.assertTrue(any("falta sets/V2v006_UK100" in e for e in errores))
 
 
 def _vivo(t: Path, filas: str) -> Path:
