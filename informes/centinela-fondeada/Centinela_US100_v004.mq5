@@ -105,6 +105,8 @@ int OnInit()
    if(AccountInfoDouble(ACCOUNT_BALANCE) <= 0) { Print("Cuenta sin balance o sin conexión: vuelve a cargar el EA"); return INIT_FAILED; }
    if(InpVentanaMin < 0 || InpVentanaMin > 30) { Print("InpVentanaMin entre 0 y 30"); return INIT_PARAMETERS_INCORRECT; }
    if(!NoticiasExtraValidas()) return INIT_PARAMETERS_INCORRECT;
+   // El .set admite 255 caracteres por línea: con 238 o más en la lista, lo más probable es que llegue cortada
+   if(StringLen(InpNoticiasExtra) >= 238) Avisar("InpNoticiasExtra puede venir cortada (máx. 14 noticias): revisar la última leída");
    trade.SetExpertMagicNumber(InpMagic);
    trade.SetDeviationInPoints(50);
    trade.SetTypeFillingBySymbol(_Symbol);
@@ -115,6 +117,9 @@ int OnInit()
    if(InpNoticiasFTMO && TimeCurrent() > CAL_HASTA - 45 * 86400) Avisar("El calendario de noticias acaba el 31-12-2027: actualizar el EA");
    NuevoDiaSiToca();
    PrintFormat("Centinela v4 en %s | riesgo %.2f %% | noticias %s (±%d min) | noticias hoy: %d", _Symbol, InpRiesgoPct, InpNoticiasFTMO ? "sí" : "no", InpVentanaMin, ArraySize(g_noticias));
+   string extra[];
+   int nExtra = StringSplit(InpNoticiasExtra, ';', extra);
+   if(nExtra > 0) PrintFormat("Centinela v4: %d noticias extra leídas, la última \"%s\"", nExtra, extra[nExtra - 1]);
    if(InpTramos) PrintFormat("Centinela v4: tramos %.2f %% hasta -%.1f %% | %.2f %% hasta -%.1f %% | %.2f %% hasta la parada -%.1f %% | inicial %.2f | riesgo vigente %.2f %%",
                              InpRiesgoPct, InpTramo1Pct, InpTramo1Riesgo, InpTramo2Pct, InpTramo2Riesgo, InpPerdidaTotalPct, g_inicial, RiesgoVigente());
    return INIT_SUCCEEDED;
