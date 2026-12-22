@@ -1,0 +1,37 @@
+# FundingPips Labs001 (100.000 $ por 99 $): simulación con nuestros EAs — 22-12-2026
+
+## Reglas usadas
+La web oficial (fundingpips.com, help.fundingpips.com) está bloqueada desde la nube; reglas de la lectura del coordinador
+desde el PC + reseñas (propfirmcircle, propfirmxl, cryptoslate):
+- Evaluación de 1 fase: +5 %. Pérdida diaria 1 % (contada intradía; tocar −1 % = suspendida). Pérdida máxima 3 % que sube con el saldo al cierre de cada día.
+- Master: mismas pérdidas. Cobro cuando el saldo está ≥ +3 % y el día gana ≥ 200 $; se retira lo que pase de +2 %, máx. 1.000 $ por petición; reparto 85 %. Cierre obligado cada día (nuestros EAs ya son intradía).
+- **Duda que cambia el resultado:** si el límite del 3 % deja de subir al llegar a 100.000 $.
+  - Caso A (cryptoslate): se fija en 100.000 $ para siempre.
+  - Caso B (peor): nunca se fija; sube con cada máximo y no baja al cobrar.
+
+## Método
+Series diarias en R: ORB US100 v018 (2018-26), ORB con −0,05 R de estrés (≈ referencia real +0,07 R), Centinela (tester 2021-26, y con 1 pb de deslizamiento),
+V2 en juego (2012-26), ORB+Centinela en la misma cuenta. Bootstrap por bloques de 20 días hábiles, 4.000 caminos de 12 meses desde la compra.
+Script: `sim_labs001.py`; tablas: `resultados.csv`, `salida.txt`, `salida_riesgo_bajo.txt`.
+
+## Resultado por UNA compra de 99 $ (12 meses), caso A / caso B
+| Sistema | Riesgo/op | Aprueba | Llega a cobrar | Cobro medio | Neto medio |
+|---|---|---|---|---|---|
+| ORB US100 v018 | 0,25 % | 50 / 43 % | 28 / 25 % | 1.050 / 790 $ | +950 / +690 $ |
+| ORB con estrés −0,05 R | 0,25 % | 37 / 34 % | 18 / 16 % | 540 / 460 $ | +440 / +365 $ |
+| Centinela | 0,25 % | 73 / 71 % | 52 / 50 % | 2.230 / 1.950 $ | +2.130 / +1.855 $ |
+| Centinela con 1 pb | 0,25 % | 56 / 51 % | 33 / 30 % | 1.125 / 900 $ | +1.025 / +800 $ |
+| V2 en juego | 0,25 % | 45 / 44 % | 23 / 22 % | 1.000 / 590 $ | +900 / +490 $ |
+| ORB + Centinela | 0,15 % cada uno | 78 / 72 % | 60 / 55 % | 2.850 / 2.300 $ | +2.750 / +2.200 $ |
+
+- El riesgo bueno es muy bajo: 0,2-0,25 % por operación (0,15 % si van dos EAs juntos). Con 0,5 % o más, dos pérdidas el mismo día o un hueco tocan el −1 % diario y la probabilidad cae (V2 y ORB+Centinela se hunden a 0,5 %).
+- Por debajo de 0,15 % la evaluación tarda más de 8 meses y no da tiempo a cobrar en el año.
+- La cuenta Master casi nunca sobrevive 12 meses: con el saldo en +2 % tras cada cobro solo quedan 8 R de margen, y nuestras rachas malas llegan a −20 R. Es una máquina de cobrar 1-3 retiros y morir.
+- El resultado típico (mediana) de una compra suelta es perder los 99 $; la ganancia viene de que, cuando sale bien, se cobran varios miles. EV positivo con todos los sistemas a 0,25 %.
+- Recomprar al suspender sube el EV (p. ej. ORB 0,5 %: +4.400 $ en A con ~8 compras al año), pero exige 500-1.000 $ de cuotas al año.
+
+## Lo que no está modelado
+- Beneficio anulado ±5 min de noticias fuertes en Master (podría tocar algún cierre a las 16:00 Madrid).
+- Posible plazo de 6 meses por fase (una reseña lo cita): castigaría los riesgos bajos.
+- Diferencias de horquilla/contrato US100 de FundingPips frente a FTMO; prohibición de VPS (MT5 en el PC).
+- Centinela es reciente (hallado el 16-12): su backtest es la cifra más optimista. La referencia honesta es "ORB con estrés" y "Centinela con 1 pb".
