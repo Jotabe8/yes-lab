@@ -117,9 +117,11 @@ int OnInit()
    if(InpNoticiasFTMO && TimeCurrent() > CAL_HASTA - 45 * 86400) Avisar("El calendario de noticias acaba el 31-12-2027: actualizar el EA");
    NuevoDiaSiToca();
    PrintFormat("Centinela v4 en %s | riesgo %.2f %% | noticias %s (±%d min) | noticias hoy: %d", _Symbol, InpRiesgoPct, InpNoticiasFTMO ? "sí" : "no", InpVentanaMin, ArraySize(g_noticias));
-   string extra[];
-   int nExtra = StringSplit(InpNoticiasExtra, ';', extra);
-   if(nExtra > 0) PrintFormat("Centinela v4: %d noticias extra leídas, la última \"%s\"", nExtra, extra[nExtra - 1]);
+   string extra[], ultima = "";
+   int nExtra = 0;
+   for(int i = StringSplit(InpNoticiasExtra, ';', extra) - 1; i >= 0; i--)
+      if(StringLen(extra[i]) >= 16) { nExtra++; if(ultima == "") ultima = extra[i]; }
+   if(nExtra > 0) PrintFormat("Centinela v4: %d noticias extra leídas, la última \"%s\"", nExtra, ultima);
    if(InpTramos) PrintFormat("Centinela v4: tramos %.2f %% hasta -%.1f %% | %.2f %% hasta -%.1f %% | %.2f %% hasta la parada -%.1f %% | inicial %.2f | riesgo vigente %.2f %%",
                              InpRiesgoPct, InpTramo1Pct, InpTramo1Riesgo, InpTramo2Pct, InpTramo2Riesgo, InpPerdidaTotalPct, g_inicial, RiesgoVigente());
    return INIT_SUCCEEDED;
