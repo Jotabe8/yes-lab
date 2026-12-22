@@ -90,6 +90,9 @@ def decisiones(lineas: list[str], ea: str, simbolo: str, dia: pd.Timestamp) -> l
     marca = f"{ea} ({simbolo},"
     if ea.startswith("ORB_US100"):
         return [l for l in lineas if marca in l and "\tORB: " in l]
+    if ea.startswith("Centinela"):
+        # Centinela no escribe una línea diaria fija: vale cualquier línea suya de ese día
+        return [l for l in lineas if marca in l]
     return [l for l in lineas if marca in l and f"{simbolo} {dia:%Y.%m.%d}: " in l]
 
 
