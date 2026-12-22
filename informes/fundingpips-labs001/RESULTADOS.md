@@ -46,3 +46,20 @@ Script: `sim_labs001.py`; tablas: `resultados.csv`, `salida.txt`, `salida_riesgo
 - Posible plazo de 6 meses por fase (una reseña lo cita): castigaría los riesgos bajos.
 - Diferencias de horquilla/contrato US100 de FundingPips frente a FTMO; prohibición de VPS (MT5 en el PC).
 - Centinela es reciente (hallado el 16-12): su backtest es la cifra más optimista. La referencia honesta es "ORB con estrés" y "Centinela con 1 pb".
+
+## Dos cuentas escalonadas (22-12, `sim_dos_cuentas.py`)
+Misma configuración (ORB + Centinela 0,15 %, prudente, noticias central); 2.ª cuenta k días hábiles después; 198 $ de cuotas.
+| Retraso | Alguna cobra | Las dos cobran | Neto medio total |
+|---|---|---|---|
+| mismo día | 35 % | 35 % | +2.300 $ |
+| 1 mes | 42 % | 29 % | +2.240 $ |
+| 3 meses | 46 % | 23 % | +2.160 $ |
+| 6 meses | 54 % | 17 % | +2.230 $ |
+Escalonar no cambia la media pero sube la probabilidad de cobrar algo; mismo día = dos copias de la misma suerte.
+
+## Preparación de los EAs (22-12, `sets/`)
+- FundingPips permite EAs propios; los de terceros solo si gestionan riesgo u órdenes. Copy trading con otros y cobertura entre cuentas, prohibidos.
+- .set nuevos (sin tocar el código): ORB v024 en modo 1-Step (diaria 1 %, máx 3 % que sigue al máximo, objetivo 5 %, sin regla del mejor día, sin subir riesgo cerca del objetivo, colchón 0,3 %) y Centinela v003 (cortes internos 0,9 % / 2,9 %, sin tramos, para en +5,1 % en evaluación). Riesgo 0,15 % cada uno, números mágicos distintos.
+- Pendiente de comprobar al abrir la cuenta: hora del servidor de FundingPips (ORB `InpSessionStart`, Centinela `InpDesfaseNY`).
+- **Fallo encontrado (Master):** el ORB v024 compara la equidad con el saldo del inicio del día; un cobro de 1.000 $ a mitad de día lo leería como −1 % y daría la cuenta por perdida (deja de operar). No afecta a la evaluación. Arreglo: versión nueva que no cuente los retiros, o pedir los cobros con el EA parado y reiniciarlo.
+- Noticias: en evaluación no hay regla. En Master, el filtro que tienen es el de FTMO (±2 min, lista de FTMO); no cubre la regla de FundingPips (±5 min, todas las noticias fuertes). Pérdida estimada ya incluida en la cifra honesta.
