@@ -1,5 +1,16 @@
 # FundingPips Labs001 (100.000 $ por 99 $): simulación con nuestros EAs — 22-12-2026
 
+## CIFRA HONESTA (actualizado 22-12, reglas confirmadas desde el PC)
+El límite del 3 % se fija para siempre en 100.000 $ (caso A) y no hay plazo de 6 meses. ORB con −0,05 R + Centinela con 1 pb en la misma cuenta,
+al 0,15 % cada uno, por una compra de 99 $ en 12 meses (`sim_honesto.py`, `salida_honesto.txt`):
+| Noticias en Master | Aprueba | Llega a cobrar | Cobros si cobra | Neto medio |
+|---|---|---|---|---|
+| Sin recorte | 61 % | 39 % | 4,4 | +1.350 $ |
+| Central (≈22 % de días con noticia fuerte a las 10:00 ET) | 61 % | 35 % | 4,1 | +1.145 $ |
+| Techo (noticia todos los días) | 62 % | 23 % | 3,1 | +500 $ |
+Noticias: el 15 % de las ops del ORB y el 22 % de las de Centinela cierran a ±5 min de las 14:30/16:00/20:00 Madrid; si todas tuvieran noticia
+se perderían 0,087 R/op (ORB) y 0,138 R/op (Centinela). El 0,2 % da casi lo mismo (+1.230 $ central); 0,1 % y 0,25 % peor.
+
 ## Reglas usadas
 La web oficial (fundingpips.com, help.fundingpips.com) está bloqueada desde la nube; reglas de la lectura del coordinador
 desde el PC + reseñas (propfirmcircle, propfirmxl, cryptoslate):
