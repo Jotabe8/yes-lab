@@ -1,0 +1,12 @@
+periodos: 2021-10-04–2024-04-01 | 2024-04-02–2026-09-30
+base 0,15/0,15                                todo: aprueba 63% cobra 36% neto +1135 | 1.ª mitad: aprueba 61% cobra 35% neto +1010 | 2.ª mitad: aprueba 60% cobra 35% neto +1165  (cuotas 99 $)
+evaluación 0,2/0,2, Master 0,15               todo: aprueba 55% cobra 33% neto +1195 | 1.ª mitad: aprueba 52% cobra 32% neto +1067 | 2.ª mitad: aprueba 55% cobra 34% neto +1278  (cuotas 99 $)
+evaluación 0,15, Master 0,1/0,1               todo: aprueba 63% cobra 31% neto +610 | 1.ª mitad: aprueba 61% cobra 29% neto +525 | 2.ª mitad: aprueba 60% cobra 31% neto +637  (cuotas 99 $)
+evaluación 0,2, Master 0,1                    todo: aprueba 55% cobra 33% neto +740 | 1.ª mitad: aprueba 52% cobra 31% neto +643 | 2.ª mitad: aprueba 55% cobra 33% neto +791  (cuotas 99 $)
+freno: mitad de riesgo a <1 % del límite      todo: aprueba 64% cobra 35% neto +1046 | 1.ª mitad: aprueba 61% cobra 32% neto +854 | 2.ª mitad: aprueba 64% cobra 37% neto +1180  (cuotas 99 $)
+freno: mitad de riesgo a <1,5 % del límite    todo: aprueba 64% cobra 33% neto +874 | 1.ª mitad: aprueba 61% cobra 29% neto +671 | 2.ª mitad: aprueba 64% cobra 35% neto +981  (cuotas 99 $)
+colchón: cobrar solo por encima de 103.000    todo: aprueba 63% cobra 36% neto +1028 | 1.ª mitad: aprueba 61% cobra 35% neto +909 | 2.ª mitad: aprueba 60% cobra 35% neto +1053  (cuotas 99 $)
+colchón: cobrar solo por encima de 104.000    todo: aprueba 63% cobra 30% neto +810 | 1.ª mitad: aprueba 61% cobra 29% neto +681 | 2.ª mitad: aprueba 60% cobra 30% neto +833  (cuotas 99 $)
+reparto ORB 0,1 / Centinela 0,2               todo: aprueba 63% cobra 36% neto +1175 | 1.ª mitad: aprueba 65% cobra 40% neto +1371 | 2.ª mitad: aprueba 58% cobra 30% neto +849  (cuotas 99 $)
+reparto ORB 0,2 / Centinela 0,1               todo: aprueba 58% cobra 32% neto +1068 | 1.ª mitad: aprueba 53% cobra 28% neto +744 | 2.ª mitad: aprueba 61% cobra 38% neto +1473  (cuotas 99 $)
+recomprar 1 vez si suspende                   todo: aprueba 63% cobra 45% neto +1363 | 1.ª mitad: aprueba 61% cobra 44% neto +1199 | 2.ª mitad: aprueba 60% cobra 45% neto +1408  (cuotas 134 $)

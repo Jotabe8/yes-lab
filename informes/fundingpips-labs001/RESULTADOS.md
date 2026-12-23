@@ -63,3 +63,10 @@ Escalonar no cambia la media pero sube la probabilidad de cobrar algo; mismo dí
 - Pendiente de comprobar al abrir la cuenta: hora del servidor de FundingPips (ORB `InpSessionStart`, Centinela `InpDesfaseNY`).
 - **Fallo encontrado (Master):** el ORB v024 compara la equidad con el saldo del inicio del día; un cobro de 1.000 $ a mitad de día lo leería como −1 % y daría la cuenta por perdida (deja de operar). No afecta a la evaluación. Arreglo: versión nueva que no cuente los retiros, o pedir los cobros con el EA parado y reiniciarlo.
 - Noticias: en evaluación no hay regla. En Master, el filtro que tienen es el de FTMO (±2 min, lista de FTMO); no cubre la regla de FundingPips (±5 min, todas las noticias fuertes). Pérdida estimada ya incluida en la cifra honesta.
+
+## Variantes de gestión (23-12, `sim_gestion.py`, `salida_gestion.txt`)
+Base: ORB+Centinela 0,15 %, prudente, noticias central: aprueba 63 %, cobra 36 %, neto +1.135 $. Validado en 2021-10→2024-03 y 2024-04→2026-09 por separado.
+- **Recomprar una vez si suspende: única mejora clara en las dos mitades** → cobra 45 %, neto +1.360 $ (cuota media 134 $).
+- Evaluación al 0,2 %: +60 $ de media pero aprueba y cobra menos; empate.
+- Menos riesgo en Master, freno cerca del límite, más colchón antes de cobrar: empeoran.
+- Reparto desigual ORB/Centinela: gana en una mitad y pierde en la otra → azar.
