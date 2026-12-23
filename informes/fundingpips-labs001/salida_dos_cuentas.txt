@@ -1,0 +1,5 @@
+retraso   0 días hábiles: alguna cobra 35%, las dos 35%, neto medio total 2297 $, pierde las dos cuotas 65%, p90 8302
+retraso  21 días hábiles: alguna cobra 42%, las dos 29%, neto medio total 2243 $, pierde las dos cuotas 58%, p90 8302
+retraso  42 días hábiles: alguna cobra 44%, las dos 26%, neto medio total 2178 $, pierde las dos cuotas 56%, p90 8302
+retraso  63 días hábiles: alguna cobra 46%, las dos 23%, neto medio total 2164 $, pierde las dos cuotas 54%, p90 7452
+retraso 126 días hábiles: alguna cobra 54%, las dos 17%, neto medio total 2229 $, pierde las dos cuotas 46%, p90 6602

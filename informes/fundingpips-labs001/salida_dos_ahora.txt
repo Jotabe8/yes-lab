@@ -1,0 +1,9 @@
+ORB+Cen 0,15/0,15 | ORB+Cen 0,15/0,15 | retraso  0: alguna cobra 35%, las dos 35%, neto medio 2204 $, pierde todo 65%
+ORB+Cen 0,15/0,15 | ORB+Cen 0,15/0,15 | retraso 10: alguna cobra 40%, las dos 31%, neto medio 2221 $, pierde todo 60%
+ORB+Cen 0,15/0,15 | ORB+Cen 0,15/0,15 | retraso 20: alguna cobra 42%, las dos 29%, neto medio 2246 $, pierde todo 58%
+ORB+Cen 0,15/0,15 | Cen 0,25 | retraso  0: alguna cobra 45%, las dos 20%, neto medio 2000 $, pierde todo 55%
+ORB+Cen 0,15/0,15 | Cen 0,25 | retraso 10: alguna cobra 46%, las dos 19%, neto medio 1996 $, pierde todo 54%
+ORB+Cen 0,15/0,15 | Cen 0,25 | retraso 20: alguna cobra 46%, las dos 20%, neto medio 2064 $, pierde todo 54%
+ORB 0,25 | Cen 0,25 | retraso  0: alguna cobra 46%, las dos 9%, neto medio 1723 $, pierde todo 54%
+ORB 0,25 | Cen 0,25 | retraso 10: alguna cobra 48%, las dos 10%, neto medio 1704 $, pierde todo 52%
+ORB 0,25 | Cen 0,25 | retraso 20: alguna cobra 47%, las dos 10%, neto medio 1832 $, pierde todo 53%
